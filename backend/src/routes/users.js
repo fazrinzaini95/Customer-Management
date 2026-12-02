@@ -10,7 +10,7 @@ router.use(requireAuth, requireRole('admin'));
 function publicUser(u) {
   return {
     id: u.id, name: u.username || u.name, username: u.username || null, fullName: u.name, initials: u.initials || null,
-    email: u.email, role: u.role, isTemp: u.is_temp, mustChangePassword: !!u.must_change_password, createdAt: u.created_at,
+    email: u.email, role: u.role, isTemp: u.is_temp, mustChangePassword: !!u.must_change_password, createdAt: u.created_at, lastLoginAt: u.last_login_at || null,
   };
 }
 function makeInitials(s) {

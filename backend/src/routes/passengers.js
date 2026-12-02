@@ -30,6 +30,8 @@ function mapPassenger(row) {
     bookingReference: row.booking_reference,
     picName: row.pic_name || null,
     notes: row.notes,
+    groupName: row.group_name || '',
+    groupType: row.group_type || '',
     submittedAt: row.submitted_at,
     addedAt: row.added_at,
   };
@@ -54,6 +56,8 @@ const passengerSchema = z.object({
   airline: z.string().optional().or(z.literal('')),
   bookingReference: z.string().optional().or(z.literal('')),
   notes: z.string().optional().or(z.literal('')),
+  groupName: z.string().trim().max(80).optional().or(z.literal('')),
+  groupType: z.enum(['Family', 'Friends', 'Couple', 'Company', 'Other']).optional().or(z.literal('')),
 });
 
 router.get('/trips/:tripId/passengers', asyncHandler(async (req, res) => {
@@ -75,13 +79,14 @@ router.post('/trips/:tripId/passengers', asyncHandler(async (req, res) => {
   const { rows } = await query(
     `INSERT INTO passengers
        (trip_id, name, dob, phone, id_number, medical_condition, passport_number, passport_expiry,
-        amount, deposit_amount, balance_paid, payment_status, ticket_purchaser, ticket_status, airline, booking_reference, pic_id, notes)
-     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18) RETURNING *`,
+        amount, deposit_amount, balance_paid, payment_status, ticket_purchaser, ticket_status, airline, booking_reference, pic_id, notes, group_name, group_type)
+     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20) RETURNING *`,
     [
       req.params.tripId, d.name, d.dob || null, digits(d.phone) || null, d.idNumber || null,
       d.medicalCondition || null, d.passportNumber || null, d.passportExpiry || null,
       d.amount, d.depositAmount, d.balancePaid, d.paymentStatus, d.ticketPurchaser || null, d.ticketStatus,
       d.airline || null, d.bookingReference || null, req.user.id, d.notes || null,
+      d.groupName || null, d.groupType || null,
     ]
   );
   res.status(201).json({ ...mapPassenger(rows[0]), picName: req.user.name });
@@ -96,7 +101,7 @@ router.put('/passengers/:id', asyncHandler(async (req, res) => {
     amount: 'amount', depositAmount: 'deposit_amount', balancePaid: 'balance_paid',
     paymentStatus: 'payment_status', ticketPurchaser: 'ticket_purchaser',
     ticketStatus: 'ticket_status', airline: 'airline', bookingReference: 'booking_reference',
-    notes: 'notes',
+    notes: 'notes', groupName: 'group_name', groupType: 'group_type',
     // pic_id is deliberately NOT here — PIC reflects who originally
     // registered this passenger, not who last edited their details.
   };

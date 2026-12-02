@@ -164,6 +164,12 @@
   .pl-who{min-width:190px;max-width:300px;} .pl-who .cust-name{line-height:1.25;align-items:flex-start;}
   .pl-ids{display:flex;flex-wrap:wrap;gap:2px 10px;margin-top:2px;} .pl-ids span{white-space:nowrap;}
   .pl-ids .pp-soon{color:#B7791F;font-weight:600;} .pl-ids .pp-expired{color:var(--coral);font-weight:700;}
+  .grp-tag{display:inline-block;font-size:10px;font-weight:800;border-radius:99px;padding:1px 8px;margin-left:6px;vertical-align:middle;letter-spacing:.2px;}
+  .pl-pass{white-space:nowrap;font-size:12.5px;} .pl-pass .pp-soon{color:#B7791F;font-weight:600;} .pl-pass .pp-expired{color:var(--coral);font-weight:700;}
+  @media (max-width:760px){ .pl-table tr.pl-row td.pl-notes{grid-column:1 / -1;width:auto;max-width:none;} }
+  .pl-notes{width:170px;max-width:170px;} .pl-note-txt{font-size:12px;color:var(--ink-soft);line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word;}
+  .pl-grp td{background:var(--paper-dim);font-size:12.5px;padding:7px 12px;border-top:2px solid var(--line);}
+  .pl-grpbar{display:inline-flex;gap:6px;align-items:center;margin-left:auto;}
   .pl-contact{white-space:nowrap;} .pl-wa{display:inline-block;margin-left:4px;font-size:10.5px;font-weight:700;color:var(--green);background:rgba(46,139,87,.12);padding:1px 7px;border-radius:99px;text-decoration:none;}
   .pl-wa:hover{background:rgba(46,139,87,.22);}
   .pl-num{white-space:nowrap;font-variant-numeric:tabular-nums;}
@@ -346,6 +352,10 @@
   .preview-table-wrap{max-height:220px;overflow:auto;border:1px solid var(--line);border-radius:9px;}
   .preview-table-wrap table{font-size:12px;}
   .preview-table-wrap th,.preview-table-wrap td{padding:7px 10px;white-space:nowrap;}
+  #ops-pop{position:fixed;top:78px;right:20px;z-index:1200;width:370px;max-width:calc(100vw - 32px);background:#fff;border:1.5px solid var(--line);border-left:5px solid var(--coral);border-radius:14px;box-shadow:0 12px 34px rgba(15,44,76,.22);padding:12px 14px;}
+  #ops-pop .op-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;color:#B3401F;font-size:13.5px;margin-bottom:6px;} #ops-pop .op-x{border:0;background:none;font-size:15px;color:var(--ink-soft);cursor:pointer;}
+  #ops-pop .op-row{display:flex;width:100%;justify-content:space-between;gap:8px;align-items:center;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:8px 2px;cursor:pointer;font-size:12.5px;color:var(--ink);} #ops-pop .op-row:hover{background:rgba(15,44,76,.04);}
+  #ops-pop .op-row small{display:block;color:var(--ink-soft);font-size:11.5px;margin-top:1px;} #ops-pop .op-more{font-size:12px;color:var(--ink-soft);padding:6px 2px;} #ops-pop .op-foot{display:flex;gap:8px;margin-top:8px;}
   .toast{
     position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--navy-deep);color:#fff;
     padding:11px 20px;border-radius:10px;font-size:13.5px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.3);
@@ -527,6 +537,9 @@
   .cl-rem-h,.cl-rem{min-width:240px;}
   .cl-wrap.full{position:fixed;inset:0;z-index:950;background:#fff;overflow:auto;padding:16px 22px;border:0;display:flex;flex-direction:column;}
   .cl-wrap.full .cl-scroll{max-height:none;flex:1;}
+  .cl-colmenu{position:absolute;right:0;top:34px;z-index:20;background:#fff;border:1.5px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:12px 14px;width:270px;font-size:12.5px;line-height:1.9;text-align:left;}
+  .cl-colmenu label{display:block;cursor:pointer;} .cl-colgrp{font-size:10px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--ink-soft);margin-top:6px;line-height:1.4;} .cl-colhint{font-size:11px;color:var(--ink-soft);line-height:1.35;margin-bottom:2px;}
+  .cl-xt{font-size:12.5px;padding:6px 8px;white-space:nowrap;} .cl-xt.cl-xw{white-space:normal;min-width:130px;max-width:220px;}
   /* filter bar */
   .cl-filter{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px;font-size:13px;color:var(--ink-soft);}
   .cl-filter .cl-search{width:230px;max-width:100%;}
@@ -619,7 +632,7 @@
   .cl-lrow{display:flex;gap:6px;align-items:flex-end;margin-bottom:8px;}
   .cl-lrow input{font:inherit;font-size:13px;padding:6px 9px;border:1px solid var(--line);border-radius:8px;min-width:0;flex:1;box-sizing:border-box;background:#fff;}
   .cl-lrow.cl-flight{flex-wrap:wrap;border-bottom:1px dashed var(--line);padding-bottom:8px;}
-  .cl-lrow.cl-flight input[data-lf="airline"],.cl-lrow.cl-flight input[data-lf="ref"]{flex:1 1 120px;}
+  .cl-lrow.cl-flight input[data-lf="airline"],.cl-lrow.cl-flight input[data-lf="ref"],.cl-lrow.cl-flight input[data-lf="ticketRef"]{flex:1 1 120px;}
   .cl-lrow label{display:flex;flex-direction:column;font-size:11px;color:var(--ink-soft);flex:1 1 150px;}
   .cl-x{border:0;background:none;color:var(--coral);cursor:pointer;font-size:15px;padding:4px 6px;}
   .refund-due{margin-top:4px;font-size:11.5px;font-weight:700;color:var(--coral);white-space:nowrap;}
@@ -900,7 +913,7 @@ async function demoFetchInner(path, options = {}){
   function requireRoleIn(...roles){ const u = requireAuthed(); if(!roles.includes(u.role)) fail(403,'You do not have permission to perform this action'); return u; }
   function uname(u){ return u.username || String(u.email||'').split('@')[0] || u.name; }
   function mkInitials(v){ const w = String(v||'').replace(/[^A-Za-z ]/g,' ').trim().split(/\s+/).filter(Boolean); return ((w[0]||'').charAt(0)+(w[1]||'').charAt(0)).toUpperCase() || String(v||'?').charAt(0).toUpperCase(); }
-  function publicUser(u){ return { id:u.id, name:uname(u), username:uname(u), fullName:u.name, initials:u.initials || mkInitials(u.name), email:u.email, role:u.role, isTemp:!!u.isTemp, mustChangePassword:!!u.mustChangePassword, createdAt:u.createdAt }; }
+  function publicUser(u){ return { id:u.id, name:uname(u), username:uname(u), fullName:u.name, initials:u.initials || mkInitials(u.name), email:u.email, role:u.role, isTemp:!!u.isTemp, mustChangePassword:!!u.mustChangePassword, createdAt:u.createdAt, lastLoginAt:u.lastLoginAt||null }; }
   function badUsername(v){ return !/^[A-Za-z0-9._-]{2,}$/.test(String(v||'').trim()) ? 'Username must be at least 2 characters (letters, numbers, dot, dash, underscore)' : ''; }
   function tempPw(){ return Math.random().toString(36).slice(2,10); }
   function adminCount(){ return state.users.filter(u=>u.role==='admin').length; }
@@ -924,6 +937,7 @@ async function demoFetchInner(path, options = {}){
     const u = state.users.find(x=>x.email.toLowerCase()===key || uname(x).toLowerCase()===key);
     if(!u) fail(401,'Incorrect username or password');
     if(await demoHash(password||'') !== u.passwordHash) fail(401,'Incorrect username or password');
+    u.lastLoginAt = new Date().toISOString();
     return { token:u.id, user:publicUser(u) };
   }
   if(path==='/auth/change-password' && method==='POST'){
@@ -1428,6 +1442,8 @@ let passengerSort = { col:null, dir:'asc' };    // which passenger-table column 
 let tripListSort = { col:null, dir:'asc' };     // same, for the trip list-view table
 let pendingPassengerEdits = {}; // { [passengerId]: { paymentStatus?, ticketStatus? } } — draft dropdown values not yet saved
 let passengerStatusFilter = 'All'; // status chip above the passenger table
+let passengerGroupFilter = 'All'; // 'All' | '' (no group) | a group name
+let passengerGroupBy = false;     // gather each family / group under one header
 let passengerFilterKeyword = ''; // live keyword filter for the passenger table
 let numberSettings = { prefix:'EXC', includeYear:true, padding:3, runningNumber:0, nextNumber:1 }; // from GET /settings
 let activityLog = []; // fetched fresh each time the Activity log panel opens
@@ -1454,6 +1470,7 @@ async function loadBootstrap(){
     opsLists = data.lists || [];
     holds = data.holds || [];
     numberSettings = Object.assign({prefix:'EXC',includeYear:true,padding:3,runningNumber:0,nextNumber:1}, data.settings || {});
+    setTimeout(showOpsPopup, 900);
   }catch(e){
     showToast(e.message || 'Could not load data from the server');
   }
@@ -1467,6 +1484,19 @@ async function loadBootstrap(){
    ========================================================= */
 function isAdmin(){ return !!currentUser && currentUser.role==='admin'; }
 function isApproverOrAdmin(){ return !!currentUser && (currentUser.role==='approver' || currentUser.role==='admin'); }
+// "Last login" cell for Manage users: friendly text, exact time on hover, red after 30 days.
+function lastLoginHTML(u){
+  if(!u.lastLoginAt) return '<span class="cust-sub" title="No sign-in recorded yet">—</span>';
+  const d = new Date(u.lastLoginAt); if(isNaN(d)) return '<span class="cust-sub">—</span>';
+  const now = new Date(), t0 = new Date(now.getFullYear(),now.getMonth(),now.getDate()), d0 = new Date(d.getFullYear(),d.getMonth(),d.getDate());
+  const days = Math.round((t0-d0)/86400000);
+  const time = d.toLocaleTimeString('en-MY',{hour:'numeric',minute:'2-digit'});
+  const dateTxt = d.toLocaleDateString('en-MY',{day:'numeric',month:'short'});
+  const exact = d.toLocaleString('en-MY',{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'});
+  if(days<=0) return `<b title="${esc(exact)}">Today, ${esc(time)}</b>`;
+  if(days===1) return `<b title="${esc(exact)}">Yesterday, ${esc(time)}</b>`;
+  return `<span title="${esc(exact)}" style="${days>=30?'color:#B3401F;font-weight:700;':''}">${days} days ago <span class="cust-sub">· ${esc(dateTxt)}</span></span>`;
+}
 function roleLabel(r){ return r.charAt(0).toUpperCase()+r.slice(1); }
 function adminCount(){ return users.filter(u=>u.role==='admin').length; }
 
@@ -2096,7 +2126,7 @@ function bindDashboardEvents(app){
     render();
   });
   app.querySelectorAll('[data-dash-open-trip]').forEach(el=>el.addEventListener('click', ()=>{
-    view.mode = 'detail'; view.tripId = el.dataset.dashOpenTrip; view.returnTo = 'dashboard'; passengerFilterKeyword = ''; passengerStatusFilter='All'; render();
+    view.mode = 'detail'; view.tripId = el.dataset.dashOpenTrip; view.returnTo = 'dashboard'; passengerFilterKeyword = ''; passengerStatusFilter='All'; passengerGroupFilter='All'; render();
   }));
 
   // Chart tooltip: value first, then what it is, then context. textContent only.
@@ -2368,14 +2398,14 @@ function bindCalendarEvents(app){
   const openHold = app.querySelector('[data-action="open-hold"]');
   if(openHold) openHold.addEventListener('click', ()=>{ editingHoldId = 'new'; render(); openOverlay('overlay-hold'); });
   app.querySelectorAll('[data-cal-trip]').forEach(el=>el.addEventListener('click', ()=>{
-    view.mode = 'detail'; view.tripId = el.dataset.calTrip; view.returnTo = 'calendar'; passengerFilterKeyword = ''; passengerStatusFilter='All'; render();
+    view.mode = 'detail'; view.tripId = el.dataset.calTrip; view.returnTo = 'calendar'; passengerFilterKeyword = ''; passengerStatusFilter='All'; passengerGroupFilter='All'; render();
   }));
 }
 
 /* =========================================================
    Render: list view
    ========================================================= */
-// Creator (initials circle) + travel lead (first name from Supplier Readiness).
+// Creator (initials circle) + tour leader (first name from Supplier Readiness).
 function userInitialsFor(name, fallback){
   if(fallback) return String(fallback).toUpperCase();
   const u = (users||[]).find(x=>x.name===name || x.username===name);
@@ -2386,7 +2416,7 @@ function tripLeadFirst(t){ const n = String((((t.opsChecklist||{}).supplier)||{}
 function leadCellHTML(t){
   const lead = tripLeadFirst(t);
   const av = t.createdByName ? `<span class="av-ini" title="Created by ${esc(t.createdByName)}">${esc(userInitialsFor(t.createdByName, t.createdByInitials))}</span>` : '<span class="av-ini av-none" title="Creator unknown">–</span>';
-  return `<span class="lead-wrap">${av}${lead ? `<b title="Travel lead">${esc(lead)}</b>` : '<span class="cust-sub" title="No travel lead entered yet in Supplier Readiness">no lead yet</span>'}</span>`;
+  return `<span class="lead-wrap">${av}${lead ? `<b title="Tour leader">${esc(lead)}</b>` : '<span class="cust-sub" title="No tour leader entered yet in Supplier Readiness">no lead yet</span>'}</span>`;
 }
 // ---- Trips list: stage tabs (with counts) + payment chips + live "Showing x of y" ----
 const STAGES = [
@@ -2563,21 +2593,45 @@ function passportFlag(c, t){
   if(exp < ref) return 'expired';
   return exp < need ? 'soon' : '';
 }
+// ---- Passenger groups (family / friends) and age ----
+const GROUP_TYPES = ['Family','Friends','Couple','Company','Other'];
+const GROUP_COLORS = ['#E8913A','#4A8FD6','#D9548C','#3E9E6B','#8A63C9','#C2A12A','#2C9AA3','#C0563B'];
+function groupColor(name){ let h=0; String(name||'').toLowerCase().split('').forEach(ch=>{ h=(h*31+ch.charCodeAt(0))>>>0; }); return GROUP_COLORS[h%GROUP_COLORS.length]; }
+function groupTagHTML(c){
+  if(!c.groupName) return '';
+  const col = groupColor(c.groupName);
+  return `<span class="grp-tag" style="background:${col}22;color:${col};" title="${esc((c.groupType||'Group')+': '+c.groupName)}">${esc(c.groupType ? c.groupType.toUpperCase()+' · ' : '')}${esc(c.groupName)}</span>`;
+}
+function tripGroupNames(tripId){ return [...new Set(custByTrip(tripId).map(c=>String(c.groupName||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b)); }
+function groupTypeOf(tripId, name){ const m = custByTrip(tripId).find(c=>c.groupName===name && c.groupType); return m ? m.groupType : ''; }
+// Age from date of birth, as of today. Babies under 2 show months.
+function ageLabel(dob){
+  if(!dob) return '';
+  const d = new Date(String(dob).slice(0,10)+'T00:00:00'); if(isNaN(d)) return '';
+  const n = new Date(); let y = n.getFullYear()-d.getFullYear(); const m0 = n.getMonth()-d.getMonth();
+  if(m0<0 || (m0===0 && n.getDate()<d.getDate())) y--;
+  if(y<0) return '';
+  if(y<2){ let mo = (n.getFullYear()-d.getFullYear())*12 + n.getMonth()-d.getMonth(); if(n.getDate()<d.getDate()) mo--; return Math.max(0,mo)+' mth'+(mo===1?'':'s'); }
+  return y+' yrs';
+}
 function passengerRowsHTML(t){
   const showTicketCols = ticketColsTrip(t);
-  const colCount = 9;
+  const colCount = 10;
   const allCs = custByTrip(t.id).sort((a,b)=>(b.addedAt||'').localeCompare(a.addedAt||''));
 
   const kw = passengerFilterKeyword.trim().toLowerCase();
-  const byStatus = passengerStatusFilter==='All' ? allCs : allCs.filter(c=>paxStatus(c)===passengerStatusFilter);
+  const byStatus0 = passengerStatusFilter==='All' ? allCs : allCs.filter(c=>paxStatus(c)===passengerStatusFilter);
+  const byStatus = passengerGroupFilter==='All' ? byStatus0 : byStatus0.filter(c=>String(c.groupName||'')===passengerGroupFilter);
   const filteredCs = kw ? byStatus.filter(c =>
-    [c.name, c.phone, c.idNumber, c.passportNumber, paxStatus(c), c.picName, c.ticketPurchaser, c.airline, c.bookingReference, c.ticketStatus, c.notes]
+    [c.name, c.phone, c.idNumber, c.passportNumber, paxStatus(c), c.picName, c.ticketPurchaser, c.airline, c.bookingReference, c.ticketStatus, c.notes, c.groupName]
       .some(v => v && String(v).toLowerCase().includes(kw))
   ) : byStatus;
 
   const passengerSortExtractors = {
     name: c=>(c.name||'').toLowerCase(),                                          // alphabetical
     contact: c=>{ const digits=(c.phone||'').replace(/\D/g,''); return digits ? Number(digits) : 0; }, // numerical
+    passport: c=>(c.passportNumber||'').toLowerCase(),                            // alphabetical
+    group: c=>(c.groupName||'').toLowerCase(),                                    // alphabetical
     amount: c=>pkgOf(c),                                               // numerical
     deposit: c=>Number(c.depositAmount)||0,                                       // numerical
     paid: c=>paidOf(c),                                                           // numerical — combined Paid column
@@ -2589,14 +2643,29 @@ function passengerRowsHTML(t){
     airline: c=>(c.airline||'').toLowerCase(),                                    // alphabetical
     ticketStatus: c=>(c.ticketStatus||'').toLowerCase(),                          // alphabetical
   };
-  const sortedCs = applySort(filteredCs, passengerSort, passengerSortExtractors);
+  let sortedCs = applySort(filteredCs, passengerSort, passengerSortExtractors);
+  if(passengerGroupBy){   // keep the chosen sort inside each group; named groups first (A–Z), then people with no group
+    const order = [...new Set(sortedCs.map(c=>String(c.groupName||'')))].sort((a,b)=>a===''?1:b===''?-1:a.localeCompare(b));
+    sortedCs = order.flatMap(g=>sortedCs.filter(c=>String(c.groupName||'')===g));
+  }
 
   if(!sortedCs.length){
     const msg = allCs.length ? 'No passengers match your filter.' : 'No passengers yet. Add one or bulk-upload an Excel sheet.';
     return `<tr><td colspan="${colCount}" style="text-align:center;color:var(--ink-soft);padding:28px;">${msg}</td></tr>`;
   }
 
+  let prevGroup = null;
   return sortedCs.map((c, idx)=>{
+    let grpHead = '';
+    if(passengerGroupBy){
+      const g = String(c.groupName||'');
+      if(g!==prevGroup){
+        prevGroup = g;
+        const mem = sortedCs.filter(x=>String(x.groupName||'')===g), live = mem.filter(x=>!payIsCancelled(x));
+        const pk = live.reduce((n,x)=>n+pkgOf(x),0), pd = live.reduce((n,x)=>n+paidOf(x),0), bl = live.reduce((n,x)=>n+paxBalance(x),0);
+        grpHead = g ? `<tr class="pl-grp"><td colspan="${colCount}"><span class="grp-tag" style="background:${groupColor(g)}22;color:${groupColor(g)};">${esc(groupTypeOf(t.id,g) ? groupTypeOf(t.id,g).toUpperCase() : 'GROUP')}</span> <b>${esc(g)}</b> · ${mem.length} pax · Package ${fmtMoney(pk)} · Paid ${fmtMoney(pd)} · ${bl>0 ? `<span style="color:var(--coral);font-weight:700;">Balance ${fmtMoney(bl)}</span>` : '<span style="color:var(--green);font-weight:700;">Settled</span>'}</td></tr>` : `<tr class="pl-grp"><td colspan="${colCount}" style="color:var(--ink-soft);">No group · ${mem.length} pax</td></tr>`;
+      }
+    }
     const draft = pendingPassengerEdits[c.id];
     const isDirty = !!draft;
     const ticketVal = (draft && draft.ticketStatus!==undefined) ? draft.ticketStatus : c.ticketStatus;
@@ -2606,14 +2675,16 @@ function passengerRowsHTML(t){
     const pf = passportFlag(c, t);
     const bal = paxBalance(c);
     const payLabel = led.length ? led.length + (payIsCancelled(c) ? (led.length===1?' entry':' entries') : (led.length===1?' payment':' payments')) : '+ Add payment';
-    return `
-    <tr class="pl-row" data-cust-row="${c.id}" ${isDirty ? 'style="background:rgba(244,185,60,0.10);"' : ''}>
+    const gcol = c.groupName ? groupColor(c.groupName) : '';
+    return grpHead + `
+    <tr class="pl-row" data-cust-row="${c.id}" style="${gcol?`box-shadow:inset 4px 0 0 ${gcol};`:''}${isDirty ? 'background:rgba(244,185,60,0.10);' : ''}">
       <td class="pl-no" data-label="#">${idx+1}</td>
       <td class="pl-who" data-label="Passenger">
-        <div class="cust-name">${esc(c.name)} ${c.medicalCondition ? `<span class="med-flag" title="${esc(c.medicalCondition)}">⚠</span>` : ''}</div>
-        <div class="cust-sub pl-ids">${c.idNumber ? `<span>IC ${esc(c.idNumber)}</span>` : ''}${c.passportNumber ? `<span class="${pf?'pp-'+pf:''}" title="${pf==='expired'?'Passport expires before the trip':pf==='soon'?'Passport valid for less than 6 months after the trip':''}">🛂 ${esc(c.passportNumber)}${c.passportExpiry ? ' · exp '+esc(fmtDate(c.passportExpiry)) : ''}${pf?' ⚠':''}</span>` : ''}${!c.idNumber && !c.passportNumber ? '<span>—</span>' : ''}</div>
+        <div class="cust-name">${esc(c.name)} ${c.medicalCondition ? `<span class="med-flag" title="${esc(c.medicalCondition)}">⚠</span>` : ''}${groupTagHTML(c)}</div>
+        <div class="cust-sub pl-ids"><span>${c.phone ? esc(c.phone) : '—'}</span>${c.dob && ageLabel(c.dob) ? `<span title="Born ${esc(fmtDate(c.dob))}">Age ${esc(ageLabel(c.dob))}</span>` : ''}</div>
       </td>
-      <td class="pl-contact" data-label="Contact">${c.phone ? `<span>${esc(c.phone)}</span>` : '<span class="cust-sub">—</span>'}</td>
+      <td class="pl-pass" data-label="Passport no.">${c.passportNumber ? `<span class="${pf?'pp-'+pf:''}" title="${pf==='expired'?'Passport expires before the trip':pf==='soon'?'Passport valid for less than 6 months after the trip':''}">${esc(c.passportNumber)}</span>${c.passportExpiry ? `<div class="cust-sub ${pf?'pp-'+pf:''}">exp ${esc(fmtDate(c.passportExpiry))}${pf?' ⚠':''}</div>` : ''}` : '<span class="cust-sub">—</span>'}</td>
+      <td class="pl-notes" data-label="Notes">${c.notes ? `<div class="pl-note-txt" title="${esc(c.notes)}">${esc(c.notes)}</div>` : '<span class="cust-sub">—</span>'}</td>
       <td class="pl-num" data-label="Package">${amt>0 ? fmtRM(amt) : '<span class="cust-sub">—</span>'}${adLines ? `<div class="cust-sub">${fmtNum(Number(c.amount)||0)} ${adn<0?'−':'+'} ${fmtNum(Math.abs(adn))} add-ons</div>` : ''}<button type="button" class="pay-link" data-addon-cust="${esc(c.id)}" title="Extras requested by the customer / discounts">${adLines ? '＋ Add-ons ('+adLines+')' : '＋ Add-ons'}</button></td>
       <td class="pl-paid" data-label="Paid">
         <div class="pl-paid-top"><b>${paidTotal>0 ? fmtRM(paidTotal) : '—'}</b></div>
@@ -2695,16 +2766,18 @@ function detailHTML(){
         <button class="btn btn-sm btn-ghost" data-action="share-registration-link" data-trip-token="${esc(t.publicToken||'')}">🔗 Share registration link</button>
         <button class="btn btn-sm btn-ghost" data-action="open-pricing" ${cs.length ? '' : 'disabled'}>💲 Set prices</button>
         <button class="btn btn-sm btn-ghost" data-action="open-upload-for-trip">Bulk upload here</button>
+        <button class="btn btn-sm btn-ghost" data-action="open-add-group">+ Add family / group</button>
         <button class="btn btn-sm btn-primary" data-action="open-add-customer">+ Add passenger</button>
       </div>
     </div>
     <div class="pl-bar">
-      <input class="search" id="passenger-filter-input" placeholder="Filter passengers by name, IC, passport, phone…" value="${esc(passengerFilterKeyword)}">
+      <input class="search" id="passenger-filter-input" placeholder="Filter passengers by name, passport, phone, group…" value="${esc(passengerFilterKeyword)}">
       ${statusChips}
+      ${tripGroupNames(t.id).length ? `<span class="pl-grpbar"><select id="pl-group-filter" class="status-select" title="Show one family / group"><option value="All" ${passengerGroupFilter==='All'?'selected':''}>All groups</option>${tripGroupNames(t.id).map(g=>`<option value="${esc(g)}" ${passengerGroupFilter===g?'selected':''}>${esc(g)}</option>`).join('')}<option value="" ${passengerGroupFilter===''?'selected':''}>No group</option></select><button class="chip ${passengerGroupBy?'active':''}" data-pl-groupby title="Gather each family / group under one header">${passengerGroupBy?'Grouped':'Group by'}</button></span>` : ''}
     </div>
     <div style="overflow-x:auto;">
       <table class="pl-table">
-        <thead><tr><th class="pl-no">#</th>${sortHeader('Passenger','name',passengerSort)}${sortHeader('Contact','contact',passengerSort)}${sortHeader('Package','amount',passengerSort)}${sortHeader('Paid','paid',passengerSort)}${sortHeader('Balance','balanceAmount',passengerSort)}${sortHeader('Status','paymentStatus',passengerSort)}${ticketHeaderCells}${sortHeader('PIC','pic',passengerSort)}<th></th></tr></thead>
+        <thead><tr><th class="pl-no">#</th>${sortHeader('Passenger','name',passengerSort)}${sortHeader('Passport no.','passport',passengerSort)}<th>Notes</th>${sortHeader('Package','amount',passengerSort)}${sortHeader('Paid','paid',passengerSort)}${sortHeader('Balance','balanceAmount',passengerSort)}${sortHeader('Status','paymentStatus',passengerSort)}${ticketHeaderCells}${sortHeader('PIC','pic',passengerSort)}<th></th></tr></thead>
         <tbody id="passenger-tbody">${rows}</tbody>
       </table>
     </div>
@@ -2715,7 +2788,7 @@ function detailHTML(){
    Modals
    ========================================================= */
 function modalsHTML(){
-  return tripModal() + holdModal() + customerModal() + paymentsModal() + addonsModal() + opsReasonModal() + uploadModal() + pricingModal();
+  return tripModal() + holdModal() + customerModal() + groupAddModal() + paymentsModal() + addonsModal() + opsReasonModal() + uploadModal() + pricingModal();
 }
 
 /* =========================================================
@@ -2988,6 +3061,7 @@ function manageUsersModalHTML(){
         <td><input class="um-in" id="ue-email" type="email" value="${esc(u.email)}" placeholder="Email"></td>
         <td><input class="um-in" id="ue-initials" value="${esc(userInitialsOf(u))}" maxlength="4" style="width:58px;text-transform:uppercase;"></td>
         <td>${roleLabel(u.role)}</td>
+        <td>${lastLoginHTML(u)}</td>
         <td><div class="row-actions" style="gap:6px;"><button class="btn btn-sm btn-primary" data-save-user="${u.id}">Save</button><button class="btn btn-sm btn-ghost" data-cancel-user>Cancel</button></div></td>
       </tr>`;
     }
@@ -3001,6 +3075,7 @@ function manageUsersModalHTML(){
           ${['user','approver','admin'].map(r=>`<option value="${r}" ${u.role===r?'selected':''}>${roleLabel(r)}</option>`).join('')}
         </select>
       </td>
+      <td>${lastLoginHTML(u)}</td>
       <td>
         <div class="row-actions" style="gap:6px;white-space:nowrap;">
           <button class="btn btn-sm btn-ghost" data-edit-user="${u.id}" title="Edit username, name, email and initials">Edit</button>
@@ -3021,7 +3096,7 @@ function manageUsersModalHTML(){
         ${manageUsersError ? `<p style="color:var(--coral);font-size:13px;margin:0 0 10px;font-weight:600;">${esc(manageUsersError)}</p>` : ''}
         <div style="overflow-x:auto;margin-bottom:20px;">
           <table class="um-table">
-            <thead><tr><th>Username</th><th>Full name</th><th>Email</th><th>Initials</th><th>Role</th><th></th></tr></thead>
+            <thead><tr><th>Username</th><th>Full name</th><th>Email</th><th>Initials</th><th>Role</th><th>Last login</th><th></th></tr></thead>
             <tbody>${rows}</tbody>
           </table>
         </div>
@@ -3321,6 +3396,35 @@ function tripOpsStatus(t){
   if(clFilledCount(t) >= 2) return 'Ongoing';
   return 'Pending Ops';
 }
+// ---- Pop-up (top right): trips leaving within 30 days that are not Ready yet. Operations team only (approvers / admins). ----
+function tripsNotReadySoon(){
+  const today = todayYmd(), limit = addDaysYmd(today, 30);
+  return trips.filter(t=>{
+    if(!isSubmittedTrip(t)) return false;
+    const st = ymd(t.startDate); if(!st || st < today || st > limit) return false;
+    return !['Ready','Departed','Completed','Rejected'].includes(tripOpsStatus(t));
+  }).sort((a,b)=>ymd(a.startDate).localeCompare(ymd(b.startDate)));
+}
+function opsPopupClose(){ const el = document.getElementById('ops-pop'); if(el) el.remove(); }
+function showOpsPopup(){
+  if(!currentUser || !isApproverOrAdmin()) return;
+  try{ if(sessionStorage.getItem('excapism_ops_pop')==='1') return; if((localStorage.getItem('excapism_ops_pop_snooze')||'') > todayYmd()) return; }catch(e){}
+  const list = tripsNotReadySoon(); if(!list.length || document.getElementById('ops-pop')) return;
+  try{ sessionStorage.setItem('excapism_ops_pop','1'); }catch(e){}
+  const today = new Date(todayYmd()+'T00:00:00');
+  const rows = list.slice(0,6).map(t=>{ const days = Math.round((new Date(ymd(t.startDate)+'T00:00:00')-today)/86400000), st = tripOpsStatus(t);
+    return `<button type="button" class="op-row" data-op-trip="${esc(t.id)}"><span><b>${esc(tripCode(t))}</b> ${esc(t.name)}<small>Departs ${esc(fmtDate(t.startDate))} · ${days===0?'today':days===1?'tomorrow':'in '+days+' days'}</small></span><span class="pill s-${esc(st.replace(/\s+/g,''))}">${esc(st==='Onhold'?'On hold':st)}</span></button>`; }).join('');
+  const el = document.createElement('div'); el.id = 'ops-pop'; el.setAttribute('role','alert');
+  el.innerHTML = `<div class="op-head"><b>⚠ ${list.length} trip${list.length===1?'':'s'} leaving within 30 days ${list.length===1?'is':'are'} not Ready</b><button type="button" class="op-x" data-op-close aria-label="Close">✕</button></div>${rows}${list.length>6?`<div class="op-more">+ ${list.length-6} more</div>`:''}<div class="op-foot"><button type="button" class="btn btn-primary btn-sm" data-op-view>View trips</button><button type="button" class="btn btn-ghost btn-sm" data-op-snooze>Remind me tomorrow</button></div>`;
+  document.body.appendChild(el);
+  el.addEventListener('click', e=>{
+    const tr = e.target.closest('[data-op-trip]');
+    if(tr){ view.mode='detail'; view.tripId = tr.dataset.opTrip; view.returnTo = ''; opsPopupClose(); render(); return; }
+    if(e.target.closest('[data-op-view]')){ view.mode='list'; view.tripId=null; opsPopupClose(); render(); return; }
+    if(e.target.closest('[data-op-snooze]')){ try{ localStorage.setItem('excapism_ops_pop_snooze', addDaysYmd(todayYmd(),1)); }catch(err){} opsPopupClose(); return; }
+    if(e.target.closest('[data-op-close]')) opsPopupClose();
+  });
+}
 function opsClosed(t){ return isSubmittedTrip(t) && ['Completed','Rejected'].includes(tripOpsStatus(t)); }
 // Ticket columns (purchaser / airline / ticket status) belong to the older ticket-tracking flow. New trips use the
 // Operations checklist instead, so these only stay visible on trips that already hold ticket data.
@@ -3363,7 +3467,52 @@ function clTripOf(){ return trips.find(x=>x.id===view.tripId); }
 let clFilter = { q:'', hotel:'', to:'', ret:'', prog:'', ticket:'' }, clSort = { key:'', dir:1 }, clGroup = '', clTripId = null;
 const clLastOps = {};
 const CL_REQ = ['hotelDone','toDone','retDone'];            // always required; Add-ons only when it has a note
-const CL_FIELDS = ['hotelId','roomNumber','toId','toLuggage','retId','retLuggage','addons'];
+const CL_FIELDS = ['hotelId','roomNumber','roomType','toId','toLuggage','retId','retLuggage','addons'];
+// Full-screen only: extra columns the team can show / hide (remembered on this browser).
+const CL_ROOM_TYPES = ['Single','Twin','Double','Triple','Quad','Family','Other'];
+const CL_EXTRA = [
+  { k:'roomType', label:'Room type (Twin / Single…)', th:'Room type', def:true, grp:'Checklist' },
+  { k:'toTicket', label:'Ticket ref. — flight to', th:'Ticket ref. (to)', def:true, grp:'Checklist' },
+  { k:'retTicket', label:'Ticket ref. — flight return', th:'Ticket ref. (return)', def:true, grp:'Checklist' },
+  { k:'rem', label:'Remarks', th:'Remarks', def:true, grp:'Checklist' },
+  { k:'contact', label:'Contact no.', th:'Contact no.', def:true, grp:'From the passenger' },
+  { k:'passport', label:'Passport no.', th:'Passport no.', def:false, grp:'From the passenger' },
+  { k:'ppExp', label:'Passport expiry', th:'Passport expiry', def:false, grp:'From the passenger' },
+  { k:'age', label:'Date of birth / age', th:'Age', def:false, grp:'From the passenger' },
+  { k:'medical', label:'Medical / dietary', th:'Medical', def:false, grp:'From the passenger' },
+  { k:'group', label:'Family / group', th:'Group', def:false, grp:'From the passenger' },
+  { k:'pnotes', label:'Passenger notes', th:'Notes', def:false, grp:'From the passenger' },
+  { k:'pic', label:'PIC', th:'PIC', def:false, grp:'From the passenger' },
+  { k:'pay', label:'Payment status', th:'Payment', def:false, grp:'From the passenger' },
+];
+let clColsOpen = false;
+function clColPrefs(){ try{ return JSON.parse(localStorage.getItem('excapism_cl_cols')||'{}') || {}; }catch(e){ return {}; } }
+function clColOn(k){ const p = clColPrefs(); if(k in p) return !!p[k]; const c = CL_EXTRA.find(x=>x.k===k); return !!(c && c.def); }
+function clColSet(k, on){ const p = clColPrefs(); p[k] = !!on; try{ localStorage.setItem('excapism_cl_cols', JSON.stringify(p)); }catch(e){} }
+function clExtraCols(){ return CL_EXTRA.filter(c=>clColOn(c.k)); }
+function clColsMenuHTML(){
+  const groups = [...new Set(CL_EXTRA.map(c=>c.grp))];
+  return `<div class="cl-colmenu" id="cl-colmenu"><b>Choose columns</b><div class="cl-colhint">Passenger, Ticket by, Stay, Flight to and Flight return are always shown.</div>${groups.map(g=>`<div class="cl-colgrp">${esc(g)}</div>${CL_EXTRA.filter(c=>c.grp===g).map(c=>`<label><input type="checkbox" data-cl-col="${c.k}" ${clColOn(c.k)?'checked':''}> ${esc(c.label)}</label>`).join('')}`).join('')}<div style="margin-top:8px;display:flex;gap:6px;"><button type="button" class="btn btn-ghost btn-sm" data-cl-colall="1">Show all</button><button type="button" class="btn btn-ghost btn-sm" data-cl-colall="0">Reset</button></div></div>`;
+}
+function clExtraCell(k, c, r, d, I){
+  const dash = '<span class="cust-sub">—</span>';
+  switch(k){
+    case 'roomType': return `<td class="cl-sec"><select class="cl-in ${r.roomType?'':'is-empty'}" style="min-width:96px;max-width:130px;" data-cl-field="roomType" data-pid="${esc(c.id)}" ${isApproverOrAdmin()?'':'disabled'} aria-label="Room type"><option value="">—</option>${CL_ROOM_TYPES.map(x=>`<option ${r.roomType===x?'selected':''}>${x}</option>`).join('')}${r.roomType && !CL_ROOM_TYPES.includes(r.roomType) ? `<option selected>${esc(r.roomType)}</option>` : ''}</select></td>`;
+    case 'toTicket': { const f = I.fTo(r.toId); return `<td class="cl-xt">${f && f.ticketRef ? esc(f.ticketRef) : dash}</td>`; }
+    case 'retTicket': { const f = I.fRet(r.retId); return `<td class="cl-xt">${f && f.ticketRef ? esc(f.ticketRef) : dash}</td>`; }
+    case 'rem': return `<td class="cl-sec cl-rem"><input class="cl-in" data-cl-field="addons" data-pid="${esc(c.id)}" value="${esc(r.addons||'')}" placeholder="Remarks" aria-label="Remarks" ${isApproverOrAdmin()?'':'disabled'}></td>`;
+    case 'contact': return `<td class="cl-xt">${c.phone ? esc(c.phone) : dash}</td>`;
+    case 'passport': return `<td class="cl-xt">${c.passportNumber ? esc(c.passportNumber) : dash}</td>`;
+    case 'ppExp': return `<td class="cl-xt">${c.passportExpiry ? esc(fmtDate(c.passportExpiry)) : dash}</td>`;
+    case 'age': return `<td class="cl-xt">${c.dob ? esc(fmtDate(c.dob)) + (ageLabel(c.dob) ? ' <span class="cust-sub">· ' + esc(ageLabel(c.dob)) + '</span>' : '') : dash}</td>`;
+    case 'medical': return `<td class="cl-xt cl-xw">${c.medicalCondition ? esc(c.medicalCondition) : dash}</td>`;
+    case 'group': return `<td class="cl-xt">${c.groupName ? groupTagHTML({ groupName:c.groupName, groupType:c.groupType }).replace('margin-left:6px;','') : dash}</td>`;
+    case 'pnotes': return `<td class="cl-xt cl-xw">${c.notes ? esc(c.notes) : dash}</td>`;
+    case 'pic': return `<td class="cl-xt">${c.picName ? esc(c.picName) : dash}</td>`;
+    case 'pay': return `<td class="cl-xt"><span class="badge ${paxStatus(c)}">${paxStatus(c)}</span></td>`;
+  }
+  return '<td></td>';
+}
 // A tick box can only be ticked once its details are filled in.
 function clCanTick(r, k){ r = r||{}; if(k==='hotelDone') return !!(r.hotelId && String(r.roomNumber||'').trim()); if(k==='toDone') return !!r.toId; if(k==='retDone') return !!r.retId; return true; }
 const CL_NEED = { hotelDone:'Pick a hotel and fill in the room number first', toDone:'Pick the flight first', retDone:'Pick the return flight first' };
@@ -3442,7 +3591,7 @@ async function clSetTicket(t, ids, value){
 const CL_TK_LABEL = { Excapism:'Excapism buys', Self:'Self-purchase', '':'Not set' };
 function clHotelLabel(h){ return h.name || '(unnamed hotel)'; }
 function clFlightShort(f){ return [f.airline || '(airline)', f.ref].filter(Boolean).join(' · '); }
-function clFlightLabel(f){ return [f.airline || '(airline)', f.ref].filter(Boolean).join(' · ') + (f.departure ? ' · ' + clFmtDT(f.departure) : ''); }
+function clFlightLabel(f){ return [f.airline || '(airline)', f.ref, f.ticketRef ? 'Ticket ' + f.ticketRef : ''].filter(Boolean).join(' · ') + (f.departure ? ' · ' + clFmtDT(f.departure) : ''); }
 
 function clSetupHTML(t){
   const d = clDoc(t), can = isApproverOrAdmin(), dis = can ? '' : 'disabled';
@@ -3451,7 +3600,8 @@ function clSetupHTML(t){
   const flightRows = key => d[key].length ? d[key].map(f=>`
     <div class="cl-lrow cl-flight">
       <input data-cl-list="${key}" data-lid="${esc(f.id)}" data-lf="airline" placeholder="Airline" list="cl-airline-dl" autocomplete="off" value="${esc(f.airline||'')}" ${dis}>
-      <input data-cl-list="${key}" data-lid="${esc(f.id)}" data-lf="ref" placeholder="Ref / booking" value="${esc(f.ref||'')}" ${dis}>
+      <input data-cl-list="${key}" data-lid="${esc(f.id)}" data-lf="ref" placeholder="Booking ref." value="${esc(f.ref||'')}" ${dis}>
+      <input data-cl-list="${key}" data-lid="${esc(f.id)}" data-lf="ticketRef" placeholder="Ticket ref." value="${esc(f.ticketRef||'')}" ${dis}>
       <label>Departure<input type="datetime-local" data-cl-list="${key}" data-lid="${esc(f.id)}" data-lf="departure" value="${esc(f.departure||'')}" ${dis}></label>
       <label>Arrival<input type="datetime-local" data-cl-list="${key}" data-lid="${esc(f.id)}" data-lf="arrival" value="${esc(f.arrival||'')}" ${dis}></label>
       ${del(key,f.id)}
@@ -3537,7 +3687,7 @@ function clTableHTML(t){
   const sel = (f,c,r,arr,lab,item) => `<select class="cl-in ${r[f]?'':'is-empty'}" ${item&&(item.departure||item.arrival)?`title="${esc(clFlightLabel(item))}${item.arrival?' → '+esc(clFmtDT(item.arrival)):''}"`:''} data-cl-field="${f}" data-pid="${esc(c.id)}" ${dis}>${opts(arr,r[f],lab)}</select>`;
   const selCount = rows.filter(c=>clSel.has(c.id)).length;
   const selAll = `<th class="cl-sel"><input type="checkbox" class="cl-box" data-cl-selall ${selCount===rows.length?'checked':''} ${can?'':'disabled'} aria-label="Select all shown" title="Select everyone shown"></th>`;
-  const head = `<tr>${selAll}${sortTh('name','Passenger','cl-name')}${sortTh('ticket','Ticket by','cl-tk-h')}${secHead('hotelDone','Stay','hotel')}${secHead('toDone','Flight to','to')}${secHead('retDone','Flight return','ret')}${clFull ? '<th class="cl-sec-h cl-rem-h">Remarks</th>' : ''}</tr>`;
+  const head = `<tr>${selAll}${sortTh('name','Passenger','cl-name')}${sortTh('ticket','Ticket by','cl-tk-h')}${secHead('hotelDone','Stay','hotel')}${secHead('toDone','Flight to','to')}${secHead('retDone','Flight return','ret')}${clFull ? clExtraCols().map(x=>`<th class="cl-sec-h cl-rem-h">${esc(x.th)}</th>`).join('') : ''}</tr>`;
   const flightSub = f => { if(!f || !(f.departure || f.arrival)) return '';
     const dep = clFmtDT(f.departure), same = f.departure && f.arrival && String(f.departure).slice(0,10)===String(f.arrival).slice(0,10);
     const arr = f.arrival ? (same ? new Date(f.arrival).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',hour12:false}) : clFmtDT(f.arrival)) : '';
@@ -3548,16 +3698,16 @@ function clTableHTML(t){
     return `<tr class="${comp?'cl-complete':''} ${clSel.has(c.id)?'cl-picked':''}">${selTd}
       <td class="cl-name"><span class="cl-nm">${esc(c.name)}</span> <span class="cl-n ${comp?'ok':''}">${comp?'✓ ':''}${n}/${keys.length}</span></td>
       <td class="cl-tk"><select class="cl-in cl-tksel tk-${(clTicketOf(c,r)||'none').toLowerCase()}" data-cl-field="ticketBy" data-pid="${esc(c.id)}" ${dis} aria-label="Who buys the ticket"><option value="" ${clTicketOf(c,r)===''?'selected':''}>—</option><option value="Excapism" ${clTicketOf(c,r)==='Excapism'?'selected':''}>Excapism</option><option value="Self" ${clTicketOf(c,r)==='Self'?'selected':''}>Self</option></select></td>
-      ${optTd('hotelDone',c,r, sel('hotelId',c,r,d.hotels,clHotelLabel) + inp('roomNumber',c,r,'Room','class-x="w-room"'))}
+      ${optTd('hotelDone',c,r, sel('hotelId',c,r,d.hotels,clHotelLabel) + inp('roomNumber',c,r,'Room No.','class-x="w-room"'))}
       ${optTd('toDone',c,r, sel('toId',c,r,d.flightsTo,clFlightShort,to) + inp('toLuggage',c,r,'Luggage'))}
       ${optTd('retDone',c,r, sel('retId',c,r,d.flightsReturn,clFlightShort,rt) + inp('retLuggage',c,r,'Luggage'))}
-      ${clFull ? `<td class="cl-sec cl-rem">${inp('addons',c,r,'Remarks')}</td>` : ''}</tr>`; };
+      ${clFull ? clExtraCols().map(x=>clExtraCell(x.k, c, r, d, I)).join('') : ''}</tr>`; };
   let body;
   if(groups){
     body = groups.map(g=>{
       const ids = g.list.map(c=>c.id), allSel = ids.every(id=>clSel.has(id));
       const doneN = g.list.filter(c=>clPaxComplete(d.pax[c.id])).length;
-      return `<tr class="cl-grp"><td class="cl-sel"><input type="checkbox" class="cl-box" data-cl-selgrp="${esc(ids.join(','))}" ${allSel?'checked':''} ${can?'':'disabled'} title="Select this group"></td><td colspan="${clFull?7:6}"><b>${esc(g.name)}</b><span class="cl-gcount">${g.list.length} pax · ${doneN} complete</span></td></tr>` + g.list.map(rowHTML).join('');
+      return `<tr class="cl-grp"><td class="cl-sel"><input type="checkbox" class="cl-box" data-cl-selgrp="${esc(ids.join(','))}" ${allSel?'checked':''} ${can?'':'disabled'} title="Select this group"></td><td colspan="${6 + (clFull ? clExtraCols().length : 0)}"><b>${esc(g.name)}</b><span class="cl-gcount">${g.list.length} pax · ${doneN} complete</span></td></tr>` + g.list.map(rowHTML).join('');
     }).join('');
   } else body = rows.map(rowHTML).join('');
   return `<div class="cl-scroll"><table class="cl-table"><thead>${head}</thead><tbody>${body}</tbody></table></div>
@@ -3626,6 +3776,7 @@ function clBlockHTML(t){
   const tools = clOpen ? `<div class="cl-tools">
       <button type="button" class="btn btn-ghost btn-sm" data-cl-setup>${clSetup?'Hide':'Edit'} hotels &amp; flights</button>
       <button type="button" class="btn btn-ghost btn-sm" data-cl-export title="Download this table (and Supplier Readiness) as an Excel file">⬇ Export Excel</button>
+      ${clFull ? `<span style="position:relative;display:inline-block;"><button type="button" class="btn btn-ghost btn-sm" data-cl-cols title="Show or hide columns">▦ Columns (${clExtraCols().length} of ${CL_EXTRA.length})</button>${clColsOpen ? clColsMenuHTML() : ''}</span>` : ''}
       <button type="button" class="btn btn-ghost btn-sm" data-cl-full>${clFull?'✕ Exit full screen':'⤢ Full screen'}</button>
     </div>` : '';
   const head = `<div class="cl-head"><button type="button" class="cl-toggle" data-cl-toggle aria-expanded="${clOpen}"><span class="cl-caret">${clOpen?'▾':'▸'}</span> Operations checklist <span class="cl-prog" id="cl-prog">${prog}</span><span class="cl-meter" aria-hidden="true"><i id="cl-meter-i" style="width:${pct}%"></i></span></button>${tools}</div>`;
@@ -3708,7 +3859,10 @@ function bindChecklist(){
     if(q('[data-cl-toggle]')){ clOpen = !clOpen; if(!clOpen) clFull = false; render(); return; }
     let b;
     if(q('[data-cl-setup]')){ clSetup = !clSetup; render(); return; }
-    if(q('[data-cl-full]')){ clFull = !clFull; render(); return; }
+    if(q('[data-cl-full]')){ clFull = !clFull; clColsOpen = false; render(); return; }
+    if(q('[data-cl-cols]')){ clColsOpen = !clColsOpen; render(); return; }
+    const colAll = q('[data-cl-colall]'); if(colAll){ CL_EXTRA.forEach(c=>clColSet(c.k, colAll.dataset.clColall==='1' ? true : c.def)); render(); return; }
+    const colBox = q('[data-cl-col]'); if(colBox && e.target.matches('input')){ clColSet(colBox.dataset.clCol, e.target.checked); render(); return; }
     if(q('[data-cl-export]')){ clExportXlsx(t); return; }
     if((b = q('[data-cl-sort]'))){
       const k = b.dataset.clSort;
@@ -3746,7 +3900,7 @@ function bindChecklist(){
     }
     if((b = q('[data-cl-add]'))){
       const key = b.dataset.clAdd, d = clDoc(t);
-      d[key].push(key==='hotels' ? { id: clNewId('h'), name:'' } : { id: clNewId('f'), airline:'', ref:'', departure:'', arrival:'' });
+      d[key].push(key==='hotels' ? { id: clNewId('h'), name:'' } : { id: clNewId('f'), airline:'', ref:'', ticketRef:'', departure:'', arrival:'' });
       clQueueList(t, key);
       document.getElementById('cl-setup-host').innerHTML = clSetupHTML(t);
       const last = document.querySelectorAll(`#cl-setup-host [data-cl-list="${key}"]`); const target = key==='hotels' ? last[last.length-1] : last[last.length-4]; if(target) target.focus();
@@ -3865,8 +4019,8 @@ function supHeadMeta(t){
 function supBodyHTML(t){
   const s = supDoc(t), can = isApproverOrAdmin(), rd = s.readiness, all = supAllDone(s);
   const by = rd.done && rd.by ? `Ticked by ${esc(rd.by)}${rd.at ? ' · ' + esc(new Date(rd.at).toLocaleString('en-GB',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:false})) : ''} · untick to reopen` : (all ? 'All checkpoints verified — tick to confirm' : 'Tick once all suppliers are verified');
-  return `<div class="sup-lead"><label>Travel Lead<input class="cl-in" data-sup-lead="leadName" value="${esc(s.leadName)}" placeholder="Name" ${can?'':'disabled'}></label>
-      <label>Travel Lead contact<input class="cl-in" data-sup-lead="leadContact" value="${esc(s.leadContact)}" placeholder="Phone" ${can?'':'disabled'}></label></div>
+  return `<div class="sup-lead"><label>Tour Leader<input class="cl-in" data-sup-lead="leadName" value="${esc(s.leadName)}" placeholder="Name" ${can?'':'disabled'}></label>
+      <label>Tour Leader contact<input class="cl-in" data-sup-lead="leadContact" value="${esc(s.leadContact)}" placeholder="Phone" ${can?'':'disabled'}></label></div>
     <div class="cl-scroll"><table class="cl-table sup-table"><thead><tr><th class="sup-c">✓</th><th>Checkpoint</th><th>Supplier / name</th><th>Contact</th><th>Notes</th><th></th></tr></thead>
       <tbody id="sup-rows">${s.items.map(i=>supRowHTML(i, can)).join('') || '<tr><td colspan="6" class="hint">No checkpoints — add one below.</td></tr>'}</tbody></table></div>
     <div class="sup-foot">${can?'<button type="button" class="btn btn-ghost btn-sm" data-sup-add>＋ Add checkpoint</button>':''}
@@ -3951,12 +4105,12 @@ async function clExportXlsx(t){
   const data = list.map((c,i)=>{ const r = d.pax[c.id] || {}, h = I.hotel(r.hotelId), a = flight(I.fTo(r.toId)), b = flight(I.fRet(r.retId)), n = CL_REQ.filter(k=>r[k]).length;
     return { '#': i+1, 'Passenger': c.name || '', 'Contact': c.phone || '', 'Ticket by': CL_TK_LABEL[clTicketOf(c, r)], 'Hotel': h ? clHotelLabel(h) : '', 'Room': r.roomNumber || '',
       'Flight to': a.name, 'Flight to time': a.time, 'Luggage (to)': r.toLuggage || '', 'Flight return': b.name, 'Flight return time': b.time, 'Luggage (return)': r.retLuggage || '',
-      'Remarks': r.addons || '', 'Stay done': r.hotelDone ? 'Yes' : 'No', 'Flight to done': r.toDone ? 'Yes' : 'No', 'Return done': r.retDone ? 'Yes' : 'No', 'Complete': n===CL_REQ.length ? 'Yes' : `${n}/${CL_REQ.length}` }; });
+      'Room type': r.roomType || '', 'Ticket ref (to)': (I.fTo(r.toId)||{}).ticketRef || '', 'Ticket ref (return)': (I.fRet(r.retId)||{}).ticketRef || '', 'Remarks': r.addons || '', 'Stay done': r.hotelDone ? 'Yes' : 'No', 'Flight to done': r.toDone ? 'Yes' : 'No', 'Return done': r.retDone ? 'Yes' : 'No', 'Complete': n===CL_REQ.length ? 'Yes' : `${n}/${CL_REQ.length}` }; });
   const ws = XLSX.utils.json_to_sheet(data);
   ws['!cols'] = [{wch:4},{wch:28},{wch:14},{wch:14},{wch:22},{wch:8},{wch:18},{wch:24},{wch:10},{wch:18},{wch:24},{wch:10},{wch:34},{wch:10},{wch:12},{wch:12},{wch:10}];
   const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Passengers');
   const s = supDoc(t);
-  const sup = [{ 'Checkpoint':'Travel Lead', 'Supplier / name': s.leadName, 'Contact': s.leadContact, 'Notes':'', 'Verified':'' }]
+  const sup = [{ 'Checkpoint':'Tour Leader', 'Supplier / name': s.leadName, 'Contact': s.leadContact, 'Notes':'', 'Verified':'' }]
     .concat(s.items.map(i=>({ 'Checkpoint': i.label, 'Supplier / name': i.supplier, 'Contact': i.contact, 'Notes': i.notes, 'Verified': i.done ? 'Yes' : 'No' })))
     .concat([{ 'Checkpoint':'Readiness Check', 'Supplier / name': s.readiness.done ? 'Confirmed' : 'Pending', 'Contact': s.readiness.by || '', 'Notes': s.readiness.at ? new Date(s.readiness.at).toLocaleString('en-GB') : '', 'Verified': s.readiness.done ? 'Yes' : 'No' }]);
   const ws2 = XLSX.utils.json_to_sheet(sup); ws2['!cols'] = [{wch:22},{wch:26},{wch:22},{wch:40},{wch:10}];
@@ -4309,6 +4463,29 @@ const AD_KINDS = { addon:'Add-on', discount:'Discount' };
 function adRowHTML(e, i){
   return `<tr data-ad-row="${i}"><td><input type="date" class="ad-date" value="${esc(e.date)}"></td><td><select class="ad-kind" onchange="adRecalc()">${Object.entries(AD_KINDS).map(([k,l])=>`<option value="${k}" ${e.kind===k?'selected':''}>${l}</option>`).join('')}</select></td><td><input class="ad-desc" value="${esc(e.description||'')}" placeholder="e.g. Single room supplement, travel insurance"></td><td><input type="number" class="ad-amt" min="0" step="0.01" value="${e.amount||''}" placeholder="0.00" oninput="adRecalc()"></td><td><button type="button" class="cl-x" data-ad-del="${i}" title="Remove">✕</button></td></tr>`;
 }
+// Items from the quotation Item List (Presets & prices). The price is copied into the add-on line, not linked.
+// Fill the package amount from a preset (price per pax) or a priced package item. Copied, not linked.
+function pkgPickHTML(){
+  if(!qBundle){ prefetchLibrary(); return ''; }
+  const s = qSettings(), opts = [];
+  (s.presets||[]).forEach(p=>{ const v = presetPerPax(p); if(v>0) opts.push([v, `${p.name} — RM ${fmt2(v)}`]); });
+  (s.items||[]).filter(i=>/^(GRD|ALL)-/.test(i.code||'') && i.price>0).forEach(i=>opts.push([Number(i.price), `${i.description} — RM ${fmt2(i.price)}`]));
+  if(!opts.length) return '';
+  return `<select class="status-select" style="margin-top:5px;max-width:100%;" onchange="if(this.value!==''){ document.getElementById('cu-amount').value=this.value; recalcBalanceField(); } this.value=''" title="Fill the amount from Presets &amp; prices (you can still type any amount)"><option value="">Fill from a preset…</option>${opts.map(([v,l])=>`<option value="${v}">${esc(l)}</option>`).join('')}</select>`;
+}
+function adItems(){ return (qSettings().items||[]).filter(i=>i && i.code && !/^(GRD|ALL)-/.test(i.code)); }
+function adPickOptions(){
+  if(!qBundle){ prefetchLibrary(); return '<option value="" disabled>(item list is still loading — reopen in a moment)</option>'; }
+  return adItems().map(i=>`<option value="${esc(i.code)}">${esc(i.code)} · ${esc(i.description)}${i.price!=null?' — RM '+Number(i.price).toLocaleString('en-MY',{minimumFractionDigits:2}):''}</option>`).join('');
+}
+function adPick(code){
+  const it = adItems().find(i=>i.code===code); if(!it) return;
+  const disc = /^DISC/i.test(it.code) || /discount/i.test(it.description);
+  adDraft = adReadDraft();
+  adDraft.push({ id:'', date:todayYmd(), kind: disc?'discount':'addon', description: String(it.description||'').replace(/^Add-on:\s*/i,''), amount: it.price!=null ? Number(it.price) : 0 });
+  adRefreshRows();
+  if(it.price==null) showToast('This item has no price yet — type the amount');
+}
 function addonsModal(){
   const c = adEditId ? customers.find(x=>x.id===adEditId) : null;
   return `<div class="overlay" id="overlay-addons"><div class="modal" style="max-width:700px;">
@@ -4318,7 +4495,7 @@ function addonsModal(){
       ${c ? `<p class="hint" style="margin:0 0 10px;">Record extras the customer asked for after booking (extra night, room upgrade, insurance…) or a discount. The package total, balance and payment status update from this list.</p>
       <table class="pay-table"><thead><tr><th>Date</th><th>Type</th><th>Description</th><th>Amount (RM)</th><th></th></tr></thead>
         <tbody id="ad-rows">${adDraft.map(adRowHTML).join('')}</tbody></table>
-      <div style="margin-top:10px;"><button type="button" class="btn btn-ghost btn-sm" data-ad-add>+ Add line</button></div>
+      <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;"><select id="ad-pick" onchange="adPick(this.value);this.value=''" class="status-select" style="max-width:340px;" title="Fill the description and price from the quotation Item List"><option value="">＋ Add from item list…</option>${adPickOptions()}</select><button type="button" class="btn btn-ghost btn-sm" data-ad-add>+ Custom line</button><span class="hint" style="margin:0;">The price is copied — change the amount if the customer takes more than one.</span></div>
       <div class="ad-tot"><span>Base package</span><b id="ad-base">RM 0.00</b><span>Add-ons net</span><b id="ad-net">RM 0.00</b><span><b style="text-align:left;">Package total</b></span><b id="ad-total">RM 0.00</b><span>Deposit + payments</span><b id="ad-paid">RM 0.00</b><span class="due"><b style="text-align:left;">Balance due</b></span><b class="due" id="ad-bal">RM 0.00</b></div>
       <p class="hint" id="ad-warn" style="color:var(--coral);display:none;margin-top:8px;"></p>` : ''}
     </div>
@@ -4390,6 +4567,59 @@ function bindPaymentEvents(root){
   root.querySelectorAll('[data-addon-cust]').forEach(el=>el.addEventListener('click', ()=>openAddons(el.dataset.addonCust)));
 }
 
+// When an existing group name is typed / picked, fill its type automatically.
+function grpAutoType(inp){
+  const sel = document.getElementById('cu-group-type') || document.getElementById('ga-type'); if(!sel || sel.value) return;
+  const t = groupTypeOf(view.tripId, inp.value.trim()); if(t) sel.value = t;
+}
+// ---- "Add a family / group": several people in one go, sharing a group name and contact number ----
+let gaDraft = null;
+function gaNewRow(){ return { name:'', dob:'', passport:'', amount:'' }; }
+function gaRead(){
+  if(!document.getElementById('ga-name')) return;
+  if(!gaDraft) gaDraft = { name:'', type:'Family', phone:'', rows:[] };
+  gaDraft.name = document.getElementById('ga-name').value; gaDraft.type = document.getElementById('ga-type').value; gaDraft.phone = document.getElementById('ga-phone').value;
+  gaDraft.rows = [...document.querySelectorAll('#ga-rows tr')].map(tr=>({ name:tr.querySelector('.ga-n').value, dob:tr.querySelector('.ga-d').value, passport:tr.querySelector('.ga-p').value, amount:tr.querySelector('.ga-a').value }));
+}
+function groupAddModal(){
+  const d = gaDraft || { name:'', type:'Family', phone:'', rows:[gaNewRow(),gaNewRow()] };
+  const names = d.rows.filter(r=>r.name.trim()).length;
+  return `<div class="overlay" id="overlay-group"><div class="modal" style="max-width:860px;">
+    <div class="modal-head"><h3>Add a family / group</h3><button class="modal-close" data-close="overlay-group">✕</button></div>
+    <div class="modal-body">
+      <p class="hint" style="margin:0 0 10px;">Everyone below is saved as a separate passenger, with the same group name and contact number. You can fill in the rest (medical notes, payments…) later by editing each person.</p>
+      <div class="field-row">
+        <div class="field"><label>Group name</label><input id="ga-name" list="cu-group-list" autocomplete="off" placeholder="e.g. Family Rahman" value="${esc(d.name)}" oninput="grpAutoType(this)"></div>
+        <div class="field"><label>Group type</label><select id="ga-type">${GROUP_TYPES.map(k=>`<option ${d.type===k?'selected':''}>${k}</option>`).join('')}</select></div>
+        <div class="field"><label>Contact number (shared)</label><input id="ga-phone" data-digits inputmode="numeric" placeholder="Numbers only" value="${esc(d.phone)}"></div>
+      </div>
+      <table class="pay-table" style="margin-top:6px;"><thead><tr><th>#</th><th>Full name</th><th>Date of birth</th><th>Passport no.</th><th>Package (RM)</th><th></th></tr></thead>
+        <tbody id="ga-rows">${d.rows.map((r,i)=>`<tr><td>${i+1}</td><td><input class="ga-n" value="${esc(r.name)}" placeholder="Full name"></td><td><input class="ga-d" type="date" value="${esc(r.dob)}"></td><td><input class="ga-p" value="${esc(r.passport)}"></td><td><input class="ga-a" inputmode="decimal" value="${esc(r.amount)}" placeholder="0"></td><td><button type="button" class="icon-btn danger" data-ga-del="${i}" title="Remove this row">✕</button></td></tr>`).join('')}</tbody></table>
+      <div style="margin-top:10px;"><button type="button" class="btn btn-ghost btn-sm" data-ga-add>＋ Add another member</button></div>
+    </div>
+    <div class="modal-foot"><span></span><div style="display:flex;gap:10px;"><button class="btn btn-ghost" data-close="overlay-group">Cancel</button><button class="btn btn-primary" data-ga-save>Save ${names||''} passenger${names===1?'':'s'}</button></div></div>
+  </div></div>`;
+}
+async function gaSave(){
+  gaRead(); const d = gaDraft; if(!d) return;
+  const rows = d.rows.filter(r=>r.name.trim());
+  if(!d.name.trim()){ showToast('Please enter a group name'); return; }
+  if(!rows.length){ showToast('Add at least one passenger name'); return; }
+  const btn = document.querySelector('[data-ga-save]'); if(btn){ btn.disabled = true; btn.textContent = 'Saving…'; }
+  let ok = 0, fail = 0;
+  for(const r of rows){
+    try{
+      const created = await apiFetch(`/trips/${view.tripId}/passengers`, { method:'POST', body: JSON.stringify({
+        name:r.name.trim(), dob:r.dob||'', phone:String(d.phone||'').replace(/\D+/g,''), passportNumber:r.passport.trim(), amount:Number(r.amount)||0,
+        groupName:d.name.trim(), groupType:d.type, balancePaid:0 }) });
+      customers.push(created); ok++;
+    }catch(e){ fail++; }
+  }
+  const t = trips.find(x=>x.id===view.tripId); if(t) t.passengerCount = (t.passengerCount||0) + ok;
+  gaDraft = null; closeOverlay('overlay-group');
+  showToast(fail ? `${ok} added, ${fail} could not be saved` : `${ok} passenger${ok===1?'':'s'} added to ${d.name.trim()}`);
+  render();
+}
 function customerModal(){
   const editing = editingCustomerId ? customers.find(c=>c.id===editingCustomerId) : null;
   const v = editing || {name:'',dob:'',phone:'',idNumber:'',medicalCondition:'',passportNumber:'',passportExpiry:'',amount:0,depositAmount:0,balancePaid:0,paymentStatus:'Pending',ticketPurchaser:'',ticketStatus:'Pending',airline:'',bookingReference:'',notes:''};
@@ -4402,19 +4632,22 @@ function customerModal(){
     <div class="modal">
       <div class="modal-head"><h3>${editing ? 'Edit passenger' : 'Add passenger'}</h3><button class="modal-close" data-close="overlay-customer">✕</button></div>
       <div class="modal-body">
-        <div class="field"><label>Full name (as per IC)</label><input id="cu-name" placeholder="As per IC / passport" value="${esc(v.name)}"></div>
+        <div class="field"><label>Full name (as per passport)</label><input id="cu-name" placeholder="As per passport" value="${esc(v.name)}"></div>
         <div class="field-row">
           <div class="field"><label>Date of birth</label><input type="date" id="cu-dob" value="${esc(v.dob)}"></div>
           <div class="field"><label>Contact number</label><input id="cu-phone" data-digits inputmode="numeric" autocomplete="off" placeholder="Numbers only" value="${esc(v.phone)}"></div>
         </div>
-        <div class="field"><label>IC no. <span style="font-weight:400;">(optional)</span></label><input id="cu-idnum" value="${esc(v.idNumber)}"></div>
+        <div class="field-row">
+          <div class="field"><label>Family / group <span style="font-weight:400;">(optional)</span></label><input id="cu-group" list="cu-group-list" autocomplete="off" placeholder="e.g. Family Rahman" value="${esc(v.groupName||'')}" oninput="grpAutoType(this)"><datalist id="cu-group-list">${tripGroupNames(trip ? trip.id : view.tripId).map(g=>`<option value="${esc(g)}">`).join('')}</datalist></div>
+          <div class="field"><label>Group type</label><select id="cu-group-type"><option value="">—</option>${GROUP_TYPES.map(k=>`<option value="${k}" ${v.groupType===k?'selected':''}>${k}</option>`).join('')}</select></div>
+        </div>
         <div class="field"><label>Medical condition / history <span style="font-weight:400;">(if applicable)</span></label><textarea id="cu-medical" rows="2" placeholder="Leave blank if none">${esc(v.medicalCondition)}</textarea></div>
         <div class="field-row">
           <div class="field"><label>Passport number <span style="font-weight:400;">(optional)</span></label><input id="cu-passport-number" placeholder="e.g. A12345678" value="${esc(v.passportNumber)}"></div>
           <div class="field"><label>Passport expiry date</label><input type="date" id="cu-passport-expiry" value="${esc(v.passportExpiry)}"></div>
         </div>
         <div class="field-row">
-          <div class="field"><label>Package amount (RM)</label><input type="number" id="cu-amount" min="0" step="0.01" value="${v.amount||0}" oninput="recalcBalanceField()"></div>
+          <div class="field"><label>Package amount (RM)</label><input type="number" id="cu-amount" min="0" step="0.01" value="${v.amount||0}" oninput="recalcBalanceField()">${pkgPickHTML()}</div>
           <div class="field"><label>Deposit paid (RM)</label><input type="number" id="cu-deposit" min="0" step="0.01" value="${v.depositAmount||0}" oninput="recalcBalanceField()"></div>
         </div>
         <div class="field-row">
@@ -4504,7 +4737,7 @@ function pvRowHTML(r){
     const dateFix = ['dob','passportExpiry'].filter(has).map(f=>`<div class="pv-fix">${f==='dob'?'Date of birth':'Passport expiry'}: ${pvInput(r,f,f==='dob'?r.dobBad:r.passportExpiryBad,'DD/MM/YYYY',104)}</div>`).join('');
     status = `<span class="pv-warn">${pr.map(p=>esc(p.msg)).join(' · ')}</span>${dateFix}`;
   } else status = payStatusFor(r.amount,r.deposit);
-  return `<tr class="${r.dup?'pv-dup':pr.length?'pv-bad':''}"><td>${r.dup?'':pr.length?'⚠ ':''}${esc(r.name)}</td><td>${esc(r.idNumber||r.passportNumber||'')}</td><td class="num">${amountCell}</td><td class="num">${depositCell}</td><td>${status}</td></tr>`;
+  return `<tr class="${r.dup?'pv-dup':pr.length?'pv-bad':''}"><td>${r.dup?'':pr.length?'⚠ ':''}${esc(r.name)}</td><td>${esc(r.passportNumber||r.idNumber||'')}</td><td class="num">${amountCell}</td><td class="num">${depositCell}</td><td>${status}</td></tr>`;
 }
 function pvBannerHTML(){
   const bad = uploadProblemRows();
@@ -4542,7 +4775,7 @@ function uploadModal(){
             <div class="preview-sums">Package <b>${fmtRM(g.sumAmount)}</b> · Deposit <b>${fmtRM(g.sumDeposit)}</b> · Balance <b>${fmtRM(Math.max(0,g.sumAmount-g.sumDeposit))}</b>${g.issues?` · <span class="pv-warn">⚠ ${g.issues} to check</span>`:''}</div>
             <details class="preview-det" ${(g.issues||g.dups||uploadCtx.touched)?'open':''}><summary>${g.issues?'Passengers':'Show passengers'}</summary>
               <div class="preview-table-wrap"><table>
-                <thead><tr><th>Name</th><th>IC/Passport</th><th class="num">Package</th><th class="num">Deposit</th><th>Status</th></tr></thead>
+                <thead><tr><th>Name</th><th>Passport no.</th><th class="num">Package</th><th class="num">Deposit</th><th>Status</th></tr></thead>
                 <tbody>${g.rows.map(pvRowHTML).join('')}</tbody>
               </table></div>
             </details>
@@ -4554,7 +4787,7 @@ function uploadModal(){
         <p class="preview-note"><b>${uploadCtx.parsedRows.length}</b> row(s) detected — preview:</p>
         <div class="preview-table-wrap">
           <table>
-            <thead><tr><th>Name</th><th>IC/Passport</th><th class="num">Package</th><th class="num">Deposit</th><th>Status</th></tr></thead>
+            <thead><tr><th>Name</th><th>Passport no.</th><th class="num">Package</th><th class="num">Deposit</th><th>Status</th></tr></thead>
             <tbody>${uploadCtx.parsedRows.map(pvRowHTML).join('')}</tbody>
           </table>
         </div>`;
@@ -4579,7 +4812,7 @@ function uploadModal(){
               `<p><strong>Click to browse</strong> or drag a file here<br>.xlsx, .xls or .csv</p>`}
           </div>
           <input type="file" id="file-input" accept=".xlsx,.xls,.csv" style="display:none;">
-          <p class="hint">Recognised columns: Full Name, Date of Birth, IC/Passport, Contact Number, Passport Number, Passport Expiry, Trip Type, Country, Route, Package Amount, Deposit Paid, Ticket Purchaser, Medical Condition, Notes. If Trip Type + Country are present, passengers are grouped into trips automatically.</p>
+          <p class="hint">Recognised columns: Full Name, Date of Birth, Contact Number, Passport Number, Passport Expiry, Trip Type, Country, Route, Package Amount, Deposit Paid, Ticket Purchaser, Medical Condition, Notes. If Trip Type + Country are present, passengers are grouped into trips automatically.</p>
         </div>
 
         ${needsTargetPicker ? `
@@ -4639,9 +4872,8 @@ async function exportTripToExcel(tripId){
   if(!cs.length){ showToast('No passengers to export yet'); return; }
 
   const rows = cs.map(c=>({
-    'Full Name (As per IC)': c.name || '',
+    'Full Name (As per passport)': c.name || '',
     'Date of Birth': c.dob || '',
-    'IC/Passport': c.idNumber || '',
     'Contact Number': c.phone || '',
     'Trip Type': t.type === 'private' ? 'Private Trip' : 'Open Trip',
     'Location': t.destination || '',
@@ -4855,9 +5087,9 @@ function parseWorkbookFile(file){
             route: routeCell || loc.route,
             ticketPurchaser: map.ticketPurchaser!==undefined ? normTicketPurchaser(r[map.ticketPurchaser]) : '',
             medicalCondition: map.medicalCondition!==undefined ? String(r[map.medicalCondition]||'').trim() : '',
-            passportNumber: map.passportNumber!==undefined ? String(r[map.passportNumber]||'').trim() : '',
+            passportNumber: map.passportNumber!==undefined ? String(r[map.passportNumber]||'').trim() : (map.idNumber!==undefined ? String(r[map.idNumber]||'').trim() : ''),   // an old "IC/Passport" column is read as the passport number
             passportExpiry: ppP.iso, passportExpiryBad: ppP.bad,
-            idNumber: map.idNumber!==undefined ? String(r[map.idNumber]||'').trim() : '',
+            idNumber: '',
             notes: map.notes!==undefined ? String(r[map.notes]||'').trim() : ''
           });
         }
@@ -4984,6 +5216,7 @@ async function handleLogin(){
 
 function handleLogout(){
   authToken = null;
+  try{ sessionStorage.removeItem('excapism_ops_pop'); }catch(e){} opsPopupClose();
   currentUser = null;
   authView = 'login';
   authError = '';
@@ -5135,7 +5368,7 @@ function bindEvents(){
   const openApprovals = app.querySelector('[data-action="open-approvals"]');
   if(openApprovals) openApprovals.addEventListener('click', ()=>{
     view = { mode:'list', tripId:null, search:'', statusFilter:'All', opsFilter:'Action', typeFilter:'All', layout:view.layout };
-    passengerFilterKeyword=''; passengerStatusFilter='All';
+    passengerFilterKeyword=''; passengerStatusFilter='All'; passengerGroupFilter='All';
     render();
   });
 
@@ -5181,10 +5414,10 @@ function bindEvents(){
   if(applyNextNumberBtn) applyNextNumberBtn.addEventListener('click', handleApplyNextNumber);
 
   app.querySelectorAll('[data-open-trip]').forEach(el=>{
-    el.addEventListener('click', ()=>{ view.mode='detail'; view.tripId = el.dataset.openTrip; view.returnTo = null; passengerFilterKeyword=''; passengerStatusFilter='All'; render(); });
+    el.addEventListener('click', ()=>{ view.mode='detail'; view.tripId = el.dataset.openTrip; view.returnTo = null; passengerFilterKeyword=''; passengerStatusFilter='All'; passengerGroupFilter='All'; render(); });
   });
   const back = app.querySelector('[data-action="back-to-list"]');
-  if(back) back.addEventListener('click', ()=>{ view.mode = view.returnTo || 'list'; view.returnTo = null; passengerFilterKeyword=''; passengerStatusFilter='All'; render(); });
+  if(back) back.addEventListener('click', ()=>{ view.mode = view.returnTo || 'list'; view.returnTo = null; passengerFilterKeyword=''; passengerStatusFilter='All'; passengerGroupFilter='All'; render(); });
 
   const searchInput = app.querySelector('#search-input');
   if(searchInput){
@@ -5224,6 +5457,14 @@ function bindEvents(){
 
   const openAddCust = app.querySelector('[data-action="open-add-customer"]');
   if(openAddCust) openAddCust.addEventListener('click', ()=>{ editingCustomerId=null; render(); openOverlay('overlay-customer'); });
+
+  const openAddGrp = app.querySelector('[data-action="open-add-group"]');
+  if(openAddGrp) openAddGrp.addEventListener('click', ()=>{ gaDraft = null; render(); openOverlay('overlay-group'); });
+  const gaAdd = app.querySelector('[data-ga-add]');
+  if(gaAdd) gaAdd.addEventListener('click', ()=>{ gaRead(); if(!gaDraft) return; gaDraft.rows.push(gaNewRow()); render(); openOverlay('overlay-group'); });
+  app.querySelectorAll('[data-ga-del]').forEach(b=>b.addEventListener('click', ()=>{ gaRead(); if(!gaDraft) return; gaDraft.rows.splice(Number(b.dataset.gaDel),1); if(!gaDraft.rows.length) gaDraft.rows.push(gaNewRow()); render(); openOverlay('overlay-group'); }));
+  const gaSaveBtn = app.querySelector('[data-ga-save]');
+  if(gaSaveBtn) gaSaveBtn.addEventListener('click', gaSave);
 
   const openUpload = app.querySelector('[data-action="open-upload"]');
   if(openUpload) openUpload.addEventListener('click', ()=>{ uploadCtx = {mode: trips.length?'existing':'new', targetTripId:null, parsedRows:[], fileName:'', groups:[], hasTripColumns:false}; render(); openOverlay('overlay-upload'); });
@@ -5307,6 +5548,8 @@ function bindEvents(){
   if(passengerFilterInput){
     passengerFilterInput.addEventListener('input', ()=>{ passengerFilterKeyword = passengerFilterInput.value; renderPassengerTableOnly(); });
     document.querySelectorAll('[data-pl-status]').forEach(b=>b.addEventListener('click', ()=>{ passengerStatusFilter = b.dataset.plStatus; render(); }));
+    const gf = document.getElementById('pl-group-filter'); if(gf) gf.addEventListener('change', ()=>{ passengerGroupFilter = gf.value; render(); });
+    document.querySelectorAll('[data-pl-groupby]').forEach(b=>b.addEventListener('click', ()=>{ passengerGroupBy = !passengerGroupBy; render(); }));
   }
 
   // Upload modal
@@ -5413,7 +5656,7 @@ function renderListOnly(){
     // — otherwise trip cards/rows shown after typing a search become
     // unclickable (they exist in the DOM but nothing is listening).
     newGrid.querySelectorAll('[data-open-trip]').forEach(el=>{
-      el.addEventListener('click', ()=>{ view.mode='detail'; view.tripId = el.dataset.openTrip; view.returnTo = null; passengerFilterKeyword=''; passengerStatusFilter='All'; render(); });
+      el.addEventListener('click', ()=>{ view.mode='detail'; view.tripId = el.dataset.openTrip; view.returnTo = null; passengerFilterKeyword=''; passengerStatusFilter='All'; passengerGroupFilter='All'; render(); });
     });
     newGrid.querySelectorAll('[data-action="open-new-trip"]').forEach(btn=>{
       btn.addEventListener('click', ()=>{ editingTripId=null; render(); openOverlay('overlay-trip'); });
@@ -5555,7 +5798,8 @@ async function handleSaveCustomer(){
     name,
     dob: document.getElementById('cu-dob').value,
     phone: document.getElementById('cu-phone').value.replace(/\D+/g,''),
-    idNumber: document.getElementById('cu-idnum').value.trim(),
+    groupName: document.getElementById('cu-group').value.trim(),
+    groupType: document.getElementById('cu-group').value.trim() ? document.getElementById('cu-group-type').value : '',
     medicalCondition: document.getElementById('cu-medical').value.trim(),
     passportNumber: document.getElementById('cu-passport-number').value.trim(),
     passportExpiry: document.getElementById('cu-passport-expiry').value,
@@ -5785,12 +6029,11 @@ function publicPassengerBlockHTML(p, i, total){
       <span style="font-family:var(--font-display);font-weight:600;font-size:13.5px;color:var(--navy-deep);">Passenger ${i+1}</span>
       ${total>1 ? `<button type="button" class="icon-btn danger" data-remove-passenger="${i}" title="Remove this passenger">✕ Remove</button>` : ''}
     </div>
-    <div class="field"><label>Full name (as per IC)</label><input id="pr-name-${i}" style="text-transform:uppercase;" placeholder="AS PER IC / PASSPORT" value="${esc(p.name)}"></div>
+    <div class="field"><label>Full name (as per passport)</label><input id="pr-name-${i}" style="text-transform:uppercase;" placeholder="AS PER PASSPORT" value="${esc(p.name)}"></div>
     <div class="field-row">
       <div class="field"><label>Date of birth</label><input type="date" id="pr-dob-${i}" value="${esc(p.dob)}"></div>
       <div class="field"><label>Contact number</label><input id="pr-phone-${i}" data-digits inputmode="numeric" autocomplete="off" placeholder="Numbers only" value="${esc(p.phone)}"></div>
     </div>
-    <div class="field"><label>IC no. <span style="font-weight:400;">(optional)</span></label><input id="pr-idnum-${i}" value="${esc(p.idNumber)}"></div>
     <div class="field"><label>Medical condition / history <span style="font-weight:400;">(if applicable)</span></label><textarea id="pr-medical-${i}" rows="2" placeholder="Leave blank if none">${esc(p.medicalCondition)}</textarea></div>
     <div class="field" style="margin-bottom:${p.wantsFlight?'10px':'0'};">
       <label style="display:flex;align-items:center;gap:8px;font-weight:600;cursor:pointer;">
@@ -5848,7 +6091,7 @@ function publicRegistrationHTML(){
       <div style="border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px;">
         <div style="font-family:var(--font-display);font-weight:700;font-size:14px;color:var(--navy-deep);margin-bottom:6px;">${i+1}. ${esc((p.name||'').toUpperCase())}</div>
         <div class="cust-sub">${[p.dob?('DOB '+fmtDate(p.dob)):'', p.phone].filter(Boolean).join(' · ')||'—'}</div>
-        ${p.idNumber ? `<div class="cust-sub">IC/Passport no.: ${esc(p.idNumber)}</div>` : ''}
+        ${p.passportNumber ? `<div class="cust-sub">Passport no.: ${esc(p.passportNumber)}</div>` : ''}
         ${p.medicalCondition ? `<div class="cust-sub">Medical: ${esc(p.medicalCondition)}</div>` : ''}
         <div class="cust-sub">Flight: ${p.wantsFlight ? 'Requested — Excapism to arrange' : 'Not requested'}</div>
         ${p.wantsFlight ? `<div class="cust-sub">Passport: ${esc(p.passportNumber)} · exp ${fmtDate(p.passportExpiry)}</div>` : ''}
@@ -5900,7 +6143,6 @@ function syncPublicFormFromDOM(){
     p.name = nameEl.value;
     p.dob = document.getElementById(`pr-dob-${i}`).value;
     p.phone = document.getElementById(`pr-phone-${i}`).value.replace(/\D+/g,'');
-    p.idNumber = document.getElementById(`pr-idnum-${i}`).value;
     p.medicalCondition = document.getElementById(`pr-medical-${i}`).value;
     const flightEl = document.getElementById(`pr-wants-flight-${i}`);
     if(flightEl) p.wantsFlight = flightEl.checked;
@@ -6001,7 +6243,7 @@ let libPacks = [], libLoaded = false, libLoading = false;
 let qBundle = null; // { settings, nextNumber, drafts }
 function libPref(k, d){ try{ return localStorage.getItem('excapism_'+k) || d; }catch(e){ return d; } }
 function libSetPref(k, v){ try{ localStorage.setItem('excapism_'+k, v); }catch(e){} }
-let libUI = { sub:'refs', layout: libPref('lib_layout','tiles'), search:'', country:'All', archived:false, qsub:'drafts', tplId:'', open:{}, fill:{} };
+let libUI = { sub:'refs', layout: libPref('lib_layout','tiles'), search:'', country:'All', ttype:'All', archived:false, qsub:'drafts', tplId:'', open:{}, fill:{} };
 let packEdit = null;   // { id:'new'|uuid, d:{...fields}, files:[], pending:[] }
 let qe = null;         // quotation editor state { id, number, d, dirty, termsOpen }
 let qPrevHTML = '';
@@ -6135,11 +6377,14 @@ function libTileBg(p){
   const h = libHue(p.country+p.place);
   return `background:linear-gradient(135deg,hsl(${h},45%,38%),hsl(${(h+40)%360},55%,64%))`;
 }
+// Open / Private / '' (not set). Older free-text values: anything with "private" -> private, "open" -> open.
+function packKind(p){ const t = String((p&&p.tripType)||''); return /private/i.test(t) ? 'private' : /open/i.test(t) ? 'open' : ''; }
 function libVisible(){
   const q = libUI.search.trim().toLowerCase();
   return libPacks.filter(p=>{
     if(!!p.archived !== libUI.archived) return false;
     if(libUI.country!=='All' && p.country!==libUI.country) return false;
+    if(libUI.ttype!=='All' && packKind(p)!==libUI.ttype) return false;
     if(!q) return true;
     const hay = [p.title,p.place,p.country,p.tags,p.tripType].concat((p.messages||[]).map(m=>(m.label||'')+' '+(m.text||''))).join(' ').toLowerCase();
     return q.split(/\s+/).every(w=>hay.includes(w));
@@ -6163,6 +6408,8 @@ function libRefsHTML(){
     <input class="search" id="lib-search" placeholder="Search packs, places, messages…" value="${esc(libUI.search)}">
     <button class="lib-chip ${libUI.country==='All'?'on':''}" data-lib-country="All">All</button>
     ${countries.map(c=>`<button class="lib-chip ${libUI.country===c?'on':''}" data-lib-country="${esc(c)}">${esc(c)}<b>${base.filter(p=>p.country===c).length}</b></button>`).join('')}
+    <span class="lib-sep" style="width:1px;height:20px;background:var(--line);display:inline-block;margin:0 4px;"></span>
+    ${[['All','Any type'],['open','Open'],['private','Private'],['','Not set']].map(([k,l])=>`<button class="lib-chip ${libUI.ttype===k?'on':''}" data-lib-ttype="${k}" title="Show ${l==='Any type'?'all trip types':l.toLowerCase()+' trips'}">${l}<b>${k==='All'?base.length:base.filter(p=>packKind(p)===k).length}</b></button>`).join('')}
     <button class="lib-chip ${libUI.archived?'on':''}" data-action="lib-toggle-archived">Archived${archivedCount?`<b>${archivedCount}</b>`:''}</button>
     <span style="margin-left:auto;display:flex;gap:6px;align-items:center;">
       <button class="lib-chip ${libUI.layout==='table'?'on':''}" data-lib-layout="table" title="Table view">☰ Table</button>
@@ -6254,7 +6501,7 @@ function packModalHTML(){
         </div>
         <div class="field"><label>Title</label><input id="pk-title" value="${esc(d.title)}" placeholder="e.g. Bromo–Malang 4D3N"></div>
         <div class="form-grid">
-          <div class="field"><label>Trip type <span style="font-weight:400;">(optional)</span></label><input id="pk-type" list="pk-types" value="${esc(d.tripType)}" placeholder="Open trip / Private"><datalist id="pk-types"><option value="Open trip"><option value="Private"><option value="Ground"><option value="All-in"></datalist></div>
+          <div class="field"><label>Trip type</label><select id="pk-type">${(()=>{ const k = packKind(d), legacy = (d.tripType && !k) ? d.tripType : ''; return `<option value="" ${!k&&!legacy?'selected':''}>Not set</option><option value="Open" ${k==='open'?'selected':''}>Open</option><option value="Private" ${k==='private'?'selected':''}>Private</option>${legacy?`<option value="${esc(legacy)}" selected>${esc(legacy)} (old value)</option>`:''}`; })()}</select></div>
           <div class="field"><label>Price from (RM per pax) <span style="font-weight:400;">(optional)</span></label><input id="pk-price" inputmode="decimal" value="${d.price==null?'':esc(d.price)}" placeholder="e.g. 889"></div>
         </div>
         <div class="field"><label>Tags <span style="font-weight:400;">(comma separated — helps searching)</span></label><input id="pk-tags" value="${esc(d.tags)}" placeholder="e.g. volcano, sunrise, malang"></div>
@@ -6552,7 +6799,7 @@ function companyModalHTML(){
         <div class="q-sec">Quotation defaults</div>
         <div class="q-g4"><div class="field"><label>Number prefix</label><input id="co-prefix" value="${esc(d.prefix)}" maxlength="12"></div><div class="field"><label>Next number</label><input id="co-next" inputmode="numeric" value="${esc(qBundle.nextNumber)}"></div><div class="field"><label>Valid for (days)</label><input id="co-valid" inputmode="numeric" value="${esc(d.validDays)}"></div><div class="field"><label>Footer line</label><input id="co-footer" value="${esc(d.footer)}"></div></div>
         <div class="field" style="margin-top:6px;"><label>Estimate note — printed under the total when a line is marked Estimate</label><textarea id="co-estnote" style="min-height:62px;">${esc(d.estimateNote!=null?d.estimateNote:EST_NOTE_DEFAULT)}</textarea><div class="hint" style="font-size:12px;">{date} becomes the quotation date. Leave empty to print no note. Each quotation can still change it.</div></div>
-        <div class="q-g4"><div class="field"><label>Deposit (RM per pax)</label><input id="co-dep" inputmode="decimal" value="${esc(d.depositPerPax)}"></div><div class="field"><label>Balance due (days before travel)</label><input id="co-bal" inputmode="numeric" value="${esc(d.balanceDays)}"></div></div>
+        <div class="q-g4"><div class="field"><label>Deposit (RM)</label><div style="display:flex;gap:6px;"><input id="co-dep" inputmode="decimal" value="${esc(d.depositPerPax)}" style="flex:1;min-width:0;"><select id="co-depmode" style="width:98px;"><option value="pax" ${d.depositMode!=='total'?'selected':''}>Per pax</option><option value="total" ${d.depositMode==='total'?'selected':''}>Total</option></select></div></div><div class="field"><label>Balance due (days before travel)</label><input id="co-bal" inputmode="numeric" value="${esc(d.balanceDays)}"></div></div>
       </div>
       <div class="modal-foot"><div></div><div style="display:flex;gap:10px;"><button class="btn btn-ghost" data-close="overlay-company">Cancel</button><button class="btn btn-primary" data-action="co-save">Save</button></div></div>
     </div>
@@ -6565,7 +6812,7 @@ async function handleCompanySave(){
   const ok = await saveQuoteSettings(s=>{
     s.company = { ...s.company, name:g('co-name').trim(), email:g('co-email').trim(), address:g('co-address'), phone:g('co-phone').trim(), bank:g('co-bank').trim(), accountNo:g('co-acc').trim(), accountName:g('co-accname').trim() };
     if(coLogoData!=null) s.company.logo = coLogoData;
-    s.defaults = { ...s.defaults, prefix:g('co-prefix').trim(), validDays:Math.max(1,parseInt(g('co-valid'))||14), depositPerPax:numOrNull(g('co-dep'))||0, balanceDays:Math.max(0,parseInt(g('co-bal'))||0), footer:g('co-footer').trim(), estimateNote:g('co-estnote').trim() };
+    s.defaults = { ...s.defaults, prefix:g('co-prefix').trim(), validDays:Math.max(1,parseInt(g('co-valid'))||14), depositPerPax:numOrNull(g('co-dep'))||0, depositMode:(g('co-depmode')==='total'?'total':'pax'), balanceDays:Math.max(0,parseInt(g('co-bal'))||0), footer:g('co-footer').trim(), estimateNote:g('co-estnote').trim() };
   }, { nextNumber: next && next>0 ? Math.floor(next) : null });
   if(ok){ coLogoData = null; closeOverlay('overlay-company'); showToast('Company details saved'); render(); }
 }
@@ -6577,11 +6824,22 @@ function qTermsFor(tplId){
 }
 function newQuoteData(){
   const s = qSettings(); const today = todayYmd();
-  return { customer:{name:'',attn:'',contact:''}, date:today, validUntil:addDaysYmd(today, s.defaults.validDays||14), pic:String(currentUser.username||currentUser.name||''), estimateNote:(s.defaults.estimateNote!=null ? s.defaults.estimateNote : EST_NOTE_DEFAULT), tripName:'', tripType:'', travelDates:'', pax:null, lines:[], remarks:'', depositPerPax:s.defaults.depositPerPax, balanceDays:s.defaults.balanceDays, terms:qTermsFor('') };
+  return { customer:{name:'',attn:'',contact:''}, date:today, validUntil:addDaysYmd(today, s.defaults.validDays||14), pic:String(currentUser.username||currentUser.name||''), estimateNote:(s.defaults.estimateNote!=null ? s.defaults.estimateNote : EST_NOTE_DEFAULT), tripName:'', tripType:'', travelDates:'', pax:null, lines:[], remarks:'', depositPerPax:s.defaults.depositPerPax, depositMode:(s.defaults.depositMode==='total'?'total':'pax'), balanceDays:s.defaults.balanceDays, terms:qTermsFor('') };
+}
+// Deposit can be a price per pax (default) or one total amount. depositPerPax holds the typed number either way.
+function depMode(d){ return d && d.depositMode==='total' ? 'total' : 'pax'; }
+function depTotal(d){ const v = Number(d.depositPerPax)||0; if(v<=0) return null; if(depMode(d)==='total') return v; return d.pax>0 ? v*d.pax : null; }
+function depPlain(d){ return fmt2(Number(d.depositPerPax)||0).replace(/\.00$/,''); }
+function depWords(d){   // for the quote remarks / WhatsApp
+  const v = Number(d.depositPerPax)||0; if(v<=0) return '';
+  if(depMode(d)==='total') return `Deposit RM ${depPlain(d)} (total)`;
+  return `Deposit RM ${depPlain(d)}/pax` + (d.pax>0 ? ` (RM ${fmt2(v*d.pax)})` : '');
 }
 function normQuoteData(d){
   const n = Object.assign(newQuoteData(), d || {});
   n.customer = Object.assign({name:'',attn:'',contact:''}, n.customer||{});
+  if(d && !d.depositMode) n.depositMode = 'pax';   // quotes saved before this option existed were per pax
+  if(n.depositMode!=='total') n.depositMode = 'pax';
   if(typeof n.estimateNote!=='string') n.estimateNote = (qSettings().defaults.estimateNote!=null ? qSettings().defaults.estimateNote : EST_NOTE_DEFAULT);
   n.lines = (n.lines||[]).map(l=>({ code:l.code||'', description:l.description||'', note:l.note||'', kind:l.kind==='est'?'est':'fixed', price:l.price==null?null:Number(l.price), qty:l.qty==null?null:Number(l.qty), per:l.per||'qty' }));
   const t = n.terms || {}; const base = qTermsFor(t.templateId);
@@ -6614,10 +6872,10 @@ function qApplyPreset(i){
   qe.dirty = true; render();
 }
 function qResolve(text, d){
-  return String(text||'').replace(/\{deposit\}/g, String(Number(d.depositPerPax)||0)).replace(/\{days\}/g, String(Number(d.balanceDays)||0)).replace(/\{valid\}/g, longDate(d.validUntil)||'the date stated');
+  return String(text||'').replace(/\{deposit\}( per pax)?/g, (m,pp)=> depMode(d)==='total' ? depPlain(d)+(pp?' in total':'') : depPlain(d)+(pp||'')).replace(/\{days\}/g, String(Number(d.balanceDays)||0)).replace(/\{valid\}/g, longDate(d.validUntil)||'the date stated');
 }
 function qResolveHL(text, d){
-  return esc(String(text||'')).replace(/\{deposit\}/g, `<span class="q-hl">${esc(Number(d.depositPerPax)||0)}</span>`).replace(/\{days\}/g, `<span class="q-hl">${esc(Number(d.balanceDays)||0)}</span>`).replace(/\{valid\}/g, `<span class="q-hl">${esc(longDate(d.validUntil)||'—')}</span>`);
+  return esc(String(text||'')).replace(/\{deposit\}( per pax)?/g, (m,pp)=> `<span class="q-hl">${esc(depPlain(d))}</span>` + (depMode(d)==='total' ? (pp?' in total':'') : (pp||''))).replace(/\{days\}/g, `<span class="q-hl">${esc(Number(d.balanceDays)||0)}</span>`).replace(/\{valid\}/g, `<span class="q-hl">${esc(longDate(d.validUntil)||'—')}</span>`);
 }
 function qSumInner(d){
   const t = qTotals(d);
@@ -6625,7 +6883,7 @@ function qSumInner(d){
   let h = `<b style="font-size:11px;letter-spacing:.5px;color:var(--ink-soft);">SUMMARY</b>`;
   h += `<div class="tot" style="border:0;margin-top:4px;padding:0;"><span>Total</span><span>RM ${fmt2(t.total)}</span></div>`;
   if(t.perPax!=null) h += `<div style="font-size:12px;color:var(--ink-soft);"><span>≈ RM ${fmt2(t.perPax)} per pax</span><span></span></div>`;
-  if(d.depositPerPax>0 && d.pax>0) h += `<div style="font-size:12px;color:var(--ink-soft);"><span>Deposit RM ${fmt2(d.depositPerPax*d.pax)}</span><span></span></div>`;
+  if(depTotal(d)!=null) h += `<div style="font-size:12px;color:var(--ink-soft);"><span>Deposit RM ${fmt2(depTotal(d))}</span><span></span></div>`;
   return h;
 }
 function qNextRev(){
@@ -6660,7 +6918,7 @@ function quoteEditorHTML(){
     <p class="hint" style="font-size:12px;margin-top:6px;">For a discount, type the price as a negative number, e.g. -500. Mark a line <b>Estimate</b> if its price can change (flights, seats, luggage…): it gets a yellow ESTIMATE tag on the quotation and the estimate note is printed under the total. Use ▲ ▼ to change the order.</p>
     ${qTotals(d).hasEst ? `<div class="field" style="margin-top:8px;"><label>Estimate note <span style="font-weight:400;">(printed under the total — leave empty to print nothing; {date} = quotation date)</span></label><textarea data-qf="estimateNote" style="min-height:62px;">${v(d.estimateNote)}</textarea></div>` : ''}
     <div class="q-sec">Payment &amp; remarks</div>
-    <div class="q-g3"><div class="field"><label>Deposit to confirm (RM per pax)</label><input data-qf="depositPerPax" inputmode="decimal" value="${v(d.depositPerPax)}"></div><div class="field"><label>Balance due (days before travel)</label><input data-qf="balanceDays" inputmode="numeric" value="${v(d.balanceDays)}"></div><div class="field"><label>Pay to</label><input value="${esc(s.company.bank)} · ${esc(s.company.accountNo)}" disabled></div></div>
+    <div class="q-g3"><div class="field"><label>Deposit to confirm (RM)</label><div style="display:flex;gap:6px;"><input data-qf="depositPerPax" inputmode="decimal" value="${v(d.depositPerPax)}" style="flex:1;min-width:0;"><select data-qf="depositMode" title="Is the amount per person, or one total?" style="width:98px;"><option value="pax" ${depMode(d)==='pax'?'selected':''}>Per pax</option><option value="total" ${depMode(d)==='total'?'selected':''}>Total</option></select></div></div><div class="field"><label>Balance due (days before travel)</label><input data-qf="balanceDays" inputmode="numeric" value="${v(d.balanceDays)}"></div><div class="field"><label>Pay to</label><input value="${esc(s.company.bank)} · ${esc(s.company.accountNo)}" disabled></div></div>
     <div class="field"><label>Remarks <span style="font-weight:400;">(optional)</span></label><input data-qf="remarks" value="${v(d.remarks)}" placeholder="e.g. Price based on minimum 20 pax"></div>
     <div class="q-sec">Terms &amp; conditions</div>
     <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;"><select data-qf="termsTpl" style="max-width:220px;">${s.terms.templates.map(x=>`<option value="${esc(x.id)}" ${d.terms.templateId===x.id?'selected':''}>${esc(x.name)} terms</option>`).join('')}</select><span class="lib-badge">${d.terms.on.length} of ${s.terms.topics.length} topics on</span><button class="btn btn-sm btn-ghost" data-action="q-terms-toggle">${qe.termsOpen?'Close ▴':'Customise ▾'}</button><span style="font-size:12px;color:var(--ink-soft);margin-left:auto;">${qe.termsOpen?'':'Most quotes need nothing here.'}</span></div>
@@ -6695,7 +6953,7 @@ function qSetField(path, val){
   const v = num.includes(path) ? numOrNull(val) : val;
   if(path.startsWith('customer.')) d.customer[path.slice(9)] = v; else d[path] = v;
   qe.dirty = true;
-  if(['pax','depositPerPax','validUntil','balanceDays'].includes(path)) qRefreshSummary();
+  if(['pax','depositPerPax','depositMode','validUntil','balanceDays'].includes(path)) qRefreshSummary();
 }
 function qRefreshSummary(){
   if(!qe) return; const d = qe.d; const t = qTotals(d);
@@ -6727,7 +6985,7 @@ function qWaFill(d, number, tpl){
     dates:d.travelDates||'', pax:d.pax>0?String(d.pax):'', items:items, total:fmt2(t.total),
     estimate_note: en ? `_* Estimate — ${en}_` : '',
     estimate_section:'', estimate_items:'', airline_section:'', airline_items:'', estimated_total:'',
-    deposit_line: d.depositPerPax>0 ? `Deposit: RM ${fmt2(d.depositPerPax)}/pax to confirm; balance ${Number(d.balanceDays)||0} days before travel.` : '',
+    deposit_line: d.depositPerPax>0 ? (depMode(d)==='total' ? `Deposit: RM ${fmt2(d.depositPerPax)} (total) to confirm; balance ${Number(d.balanceDays)||0} days before travel.` : `Deposit: RM ${fmt2(d.depositPerPax)}/pax to confirm; balance ${Number(d.balanceDays)||0} days before travel.`) : '',
     valid_line: d.validUntil ? `Valid until ${longDate(d.validUntil)}.` : '', pic:d.pic||'', company:co.name||''
   };
   const out = String(tpl||'').split('\n').map(line=>{
@@ -6749,7 +7007,7 @@ const QUOTE_CSS = `*{box-sizing:border-box}body{margin:0;background:#d9dde3;font
 .band{background:#0E346C;color:#fff;padding:28px 40px;display:flex;justify-content:space-between;align-items:center}
 .band img{width:92px;height:auto;border-radius:7px;display:block}.co{display:flex;gap:16px;align-items:center}.co b{font-size:14px}.co div div{font-size:10px;color:#C5D0E4;line-height:1.55}
 .band h1{margin:0 0 8px;font-size:26px;letter-spacing:1px;text-align:right}
-.meta{display:inline-grid;grid-template-columns:auto auto;gap:5px 18px;background:rgba(255,255,255,.10);border-radius:8px;padding:10px 14px;font-size:10.5px;float:right}.meta span{color:#C5D0E4}.meta b{font-weight:700}
+.meta{display:inline-grid;grid-template-columns:auto auto;gap:5px 18px;background:rgba(255,255,255,.10);border-radius:8px;padding:10px 14px;font-size:10.5px;float:right}.meta span{color:#C5D0E4;white-space:nowrap}.meta b{white-space:nowrap}.meta b{font-weight:700}
 .yl{height:5px;background:#FDCC03}.pb{padding:20px 40px 30px}
 .two{display:flex;justify-content:space-between;gap:20px}.two>div:last-child{text-align:right}
 table.t{width:100%;border-collapse:collapse;margin:16px 0 4px}.t th{background:#0E346C;color:#fff;text-align:left;padding:7px 9px;font-size:9.5px;letter-spacing:.4px}.t td{padding:8px 9px;border-bottom:1px solid #E5E9EE;font-size:11.5px}.r{text-align:right!important}
@@ -6772,7 +7030,7 @@ function quoteDocHTML(d, number){
   const topics = s.terms.topics.filter(x=>d.terms.on.includes(x.id));
   const tx = (x, full)=>esc(qResolve(d.terms.overrides[x.id]!=null ? d.terms.overrides[x.id] : (full ? x.full : x.short), d));
   const dep = Number(d.depositPerPax)||0;
-  const depLine = dep>0 ? `Deposit RM ${fmt2(dep).replace(/\.00$/,'')}/pax${d.pax>0?` (RM ${fmt2(dep*d.pax)})`:''} to confirm; balance ${Number(d.balanceDays)||0} days before travel.` : '';
+  const depLine = dep>0 ? `${depWords(d)} to confirm; balance ${Number(d.balanceDays)||0} days before travel.` : '';
   const addr = String(c.address||'').split(/\n/).map(x=>x.trim()).filter(Boolean).join(', ');
   const showNotes = d.terms.showSummary && topics.length, showP2 = d.terms.showFull && topics.length;
   const p1 = `<div class="pg"><div class="band"><div class="co"><img src="${esc(logo)}" alt=""><div><b>${esc(c.name)}</b><div>${esc(addr)}<br>${esc([c.email,c.phone].filter(Boolean).join(' · '))}</div></div></div>
@@ -6824,6 +7082,7 @@ function bindLibraryEvents(app){
   on('[data-lib-sub]', el=>{ libUI.sub = el.dataset.libSub; render(); });
   on('[data-lib-qsub]', el=>{ libUI.qsub = el.dataset.libQsub; render(); });
   on('[data-lib-country]', el=>{ libUI.country = el.dataset.libCountry; render(); });
+  on('[data-lib-ttype]', el=>{ libUI.ttype = el.dataset.libTtype; render(); });
   on('[data-lib-layout]', el=>{ libUI.layout = el.dataset.libLayout; libSetPref('lib_layout', libUI.layout); render(); });
   on('[data-action="lib-toggle-archived"]', ()=>{ libUI.archived = !libUI.archived; libUI.country = 'All'; render(); });
   on('[data-action="lib-add-pack"]', ()=>openPack('new'));

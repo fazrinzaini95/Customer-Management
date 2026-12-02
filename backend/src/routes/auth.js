@@ -73,6 +73,8 @@ router.post('/login', asyncHandler(async (req, res) => {
   const valid = await bcrypt.compare(password, user.password_hash);
   if (!valid) return res.status(401).json({ error: 'Incorrect username or password' });
 
+  // Record the sign-in time for Manage users. Never blocks a login (e.g. if the column has not been added yet).
+  try { await query('UPDATE users SET last_login_at = now() WHERE id = $1', [user.id]); } catch (e) { /* ignore */ }
   res.json({ token: signToken(user), user: publicUser(user) });
 }));
 

@@ -274,7 +274,7 @@ router.post('/:id/ops-status', requireRole('approver', 'admin'), asyncHandler(as
 // editing different passengers at the same time don't overwrite each other.
 // Approvers and admins only (the Operations team), submitted trips only.
 const clStr = z.string().max(300);
-const clFlight = z.object({ id: z.string().max(40), airline: clStr.optional(), ref: clStr.optional(), departure: clStr.optional(), arrival: clStr.optional() });
+const clFlight = z.object({ id: z.string().max(40), airline: clStr.optional(), ref: clStr.optional(), ticketRef: clStr.optional(), departure: clStr.optional(), arrival: clStr.optional() });
 const clPax = z.object({
   hotelId: clStr, roomType: clStr, roomNumber: clStr,
   toId: clStr, toLuggage: clStr, retId: clStr, retLuggage: clStr,

@@ -1028,3 +1028,16 @@ New third tab, **Calendar**, a monthly calendar of trips by date (frontend only,
 - **WhatsApp message:** one list ("(estimate)" after estimate items), `*Total: RM …*`, and new blank `{estimate_note}`. Old blanks `{estimate_section}`, `{estimate_items}`, `{airline_section}`, `{airline_items}`, `{estimated_total}` are now simply empty, so messages saved earlier still work (those lines drop out).
 - Includes #70 (Estimate renamed everywhere; item-list upload: update-only by default, "Replace the whole list" shows how many and which items will be removed).
 - Backend: `routes/quotes.js` (totals count all lines, estimate note), `quoteDefaults.js`. **No SQL.**
+
+## #72 — Round 8: users, library filter, passengers & groups, operations, pop-up, quotation
+- **Manage users → Last login** column (friendly time, exact time on hover, red after 30 days, "—" until the next sign-in).
+- **Library → Trip References:** filter chips **Any type / Open / Private / Not set** (with counts). "Trip type" in a pack is now a dropdown (Not set / Open / Private); older typed values still work and are shown as "(old value)".
+- **Passenger list:** contact no. and **age** (from date of birth; babies in months) under the name; new **Passport no.** column; new compact **Notes** column (2 lines, full text on hover). **IC no. removed** from Add/Edit, the registration link, the upload template, the export and the table (IC numbers already saved are kept in the database but no longer shown).
+- **Family / friends groups:** new **Family / group** + **Group type** on each passenger, **+ Add family / group** window (several people at once, shared group name and contact), colour tag and edge on every row, **All groups** filter and **Group by** view with group totals.
+- **Package amount** can be filled from a preset (price per pax); **Payments & add-ons** has **+ Add from item list** (description and price copied; still editable).
+- **Operations checklist:** **Ticket ref.** on every flight (to and return; shown in flight labels and the Excel export); "Room" placeholder is now **Room No.**; full screen has a **Columns** picker (Room type, ticket refs, Remarks, contact, passport, expiry, age, medical, group, notes, PIC, payment; Show all / Reset; remembered on the browser). New **Room type** (Single/Twin/Double/Triple/Quad/Family/Other).
+- **"Travel Lead" → "Tour Leader"** everywhere (Supplier Readiness, trips list tooltip, Excel export).
+- **Pop-up (top right)** for approvers/admins after sign-in: trips leaving within 30 days that are not Ready (lists status and days left; View trips / Remind me tomorrow).
+- **Quotation:** deposit can be **Per pax** (default) or **Total** (editor, Company details default, summary, PDF remarks, terms blank `{deposit}`, WhatsApp). The "#" in **Quotation #** no longer drops to a second line.
+- Backend: `routes/auth.js`, `users.js`, `bootstrap.js`, `passengers.js`, `trips.js` (ticketRef), `quotes.js` (depositMode), `db/schema.sql`.
+- **New SQL (run once in Supabase, BEFORE uploading the backend files):** `users.last_login_at`, `passengers.group_name`, `passengers.group_type`.

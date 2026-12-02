@@ -57,13 +57,13 @@ router.get('/', asyncHandler(async (req, res) => {
       idNumber: r.id_number, medicalCondition: r.medical_condition, passportNumber: r.passport_number, passportExpiry: r.passport_expiry,
       amount: Number(r.amount), depositAmount: Number(r.deposit_amount), balancePaid: Number(r.balance_paid), payments: Array.isArray(r.payments) ? r.payments : [], addons: Array.isArray(r.addons) ? r.addons : [], addonsTotal: Number(r.addons_total || 0), paymentStatus: r.payment_status,
       ticketPurchaser: r.ticket_purchaser, ticketStatus: r.ticket_status, airline: r.airline, bookingReference: r.booking_reference,
-      picName: r.pic_name || null, notes: r.notes, submittedAt: r.submitted_at, addedAt: r.added_at,
+      picName: r.pic_name || null, notes: r.notes, groupName: r.group_name || '', groupType: r.group_type || '', submittedAt: r.submitted_at, addedAt: r.added_at,
     })),
     holds: holdsRes.rows.map((h) => ({ id: h.id, title: h.title, startDate: h.start_date, endDate: h.end_date, note: h.note || '' })),
     lists: listsRes.rows.map((r) => ({ id: r.id, kind: r.kind, country: r.country, name: r.name, city: r.city, shortName: r.short_name || '' })),
     settings: { ...(settingsRes.rows[0]?.data || {}), runningNumber: is_called ? Number(last_value) : 0, nextNumber },
     users: isAdmin
-      ? usersRes.rows.map((u) => ({ id: u.id, name: u.username || u.name, username: u.username || null, fullName: u.name, initials: u.initials || null, email: u.email, role: u.role, isTemp: u.is_temp, mustChangePassword: !!u.must_change_password, createdAt: u.created_at }))
+      ? usersRes.rows.map((u) => ({ id: u.id, name: u.username || u.name, username: u.username || null, fullName: u.name, initials: u.initials || null, email: u.email, role: u.role, isTemp: u.is_temp, mustChangePassword: !!u.must_change_password, createdAt: u.created_at, lastLoginAt: u.last_login_at || null }))
       : undefined,
   });
 }));

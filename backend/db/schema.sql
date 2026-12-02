@@ -232,3 +232,94 @@ CREATE TABLE IF NOT EXISTS list_items (
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 CREATE UNIQUE INDEX IF NOT EXISTS uq_list_items ON list_items (kind, lower(country), lower(name));
+
+-- Standard trip names: private trips carry a Reference (guest / group name) that is added to the end of the name. Safe to re-run.
+ALTER TABLE trips ADD COLUMN IF NOT EXISTS reference TEXT;
+-- Routes can carry a short name that is used in the standard trip name (e.g. 'Bromo' for 'Surabaya – Bromo – Malang'). Safe to re-run.
+ALTER TABLE list_items ADD COLUMN IF NOT EXISTS short_name TEXT NOT NULL DEFAULT '';
+
+-- Package add-ons (extras / discounts), kept like the payment history.
+-- addons_total = add-ons minus discounts; package total = amount + addons_total.
+ALTER TABLE passengers ADD COLUMN IF NOT EXISTS addons JSONB NOT NULL DEFAULT '[]'::jsonb;
+ALTER TABLE passengers ADD COLUMN IF NOT EXISTS addons_total NUMERIC(12,2) NOT NULL DEFAULT 0;
+
+-- Round 4: usernames + initials + forced password change, and calendar holds. Safe to re-run.
+ALTER TABLE users ADD COLUMN IF NOT EXISTS username TEXT;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS initials TEXT;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS must_change_password BOOLEAN NOT NULL DEFAULT false;
+-- Fill username from the email (before the @), made unique; initials from the name.
+WITH base AS (
+  SELECT id, lower(regexp_replace(split_part(email::text, '@', 1), '[^a-zA-Z0-9._-]', '', 'g')) AS u, created_at FROM users WHERE username IS NULL
+), ranked AS (
+  SELECT id, CASE WHEN u = '' THEN 'user' ELSE u END AS u,
+         ROW_NUMBER() OVER (PARTITION BY CASE WHEN u = '' THEN 'user' ELSE u END ORDER BY created_at) AS rn FROM base
+)
+UPDATE users SET username = CASE WHEN ranked.rn = 1 AND NOT EXISTS (SELECT 1 FROM users x WHERE lower(x.username) = ranked.u) THEN ranked.u ELSE ranked.u || ranked.rn END
+FROM ranked WHERE users.id = ranked.id;
+UPDATE users SET initials = upper(COALESCE(substring(name from '^\s*([A-Za-z])'), '') || COALESCE(substring(name from '^\s*\S+\s+([A-Za-z])'), ''))
+WHERE initials IS NULL;
+CREATE UNIQUE INDEX IF NOT EXISTS uq_users_username ON users (lower(username));
+
+CREATE TABLE IF NOT EXISTS calendar_holds (
+  id         UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  title      TEXT NOT NULL,
+  start_date DATE NOT NULL,
+  end_date   DATE NOT NULL,
+  note       TEXT NOT NULL DEFAULT '',
+  created_by UUID REFERENCES users(id) ON DELETE SET NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+-- ============================================================
+-- Round 5 — Library (Trip References) + Quotations. Safe to re-run.
+-- ============================================================
+CREATE TABLE IF NOT EXISTS library_packs (
+  id         UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  country    TEXT NOT NULL,
+  place      TEXT NOT NULL DEFAULT '',
+  title      TEXT NOT NULL,
+  trip_type  TEXT NOT NULL DEFAULT '',
+  price      NUMERIC(12,2),
+  tags       TEXT NOT NULL DEFAULT '',
+  messages   JSONB NOT NULL DEFAULT '[]'::jsonb,
+  archived   BOOLEAN NOT NULL DEFAULT false,
+  created_by UUID REFERENCES users(id) ON DELETE SET NULL,
+  updated_by UUID REFERENCES users(id) ON DELETE SET NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE TABLE IF NOT EXISTS library_files (
+  id         UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  pack_id    UUID NOT NULL REFERENCES library_packs(id) ON DELETE CASCADE,
+  name       TEXT NOT NULL,
+  mime       TEXT NOT NULL,
+  size       INTEGER NOT NULL DEFAULT 0,
+  thumb      TEXT NOT NULL DEFAULT '',
+  data       TEXT NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS idx_library_files_pack ON library_files (pack_id);
+
+CREATE TABLE IF NOT EXISTS quote_settings (
+  id      INTEGER PRIMARY KEY DEFAULT 1 CHECK (id = 1),
+  data    JSONB NOT NULL DEFAULT '{}'::jsonb,
+  next_no INTEGER NOT NULL DEFAULT 10001
+);
+INSERT INTO quote_settings (id) VALUES (1) ON CONFLICT (id) DO NOTHING;
+
+CREATE TABLE IF NOT EXISTS quote_drafts (
+  id         UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  number     TEXT NOT NULL,
+  customer   TEXT NOT NULL DEFAULT '',
+  package    TEXT NOT NULL DEFAULT '',
+  total      NUMERIC(14,2) NOT NULL DEFAULT 0,
+  data       JSONB NOT NULL DEFAULT '{}'::jsonb,
+  created_by UUID REFERENCES users(id) ON DELETE SET NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+-- Round 8: last sign-in time (Manage users) and passenger family / friends groups.
+ALTER TABLE users ADD COLUMN IF NOT EXISTS last_login_at TIMESTAMPTZ;
+ALTER TABLE passengers ADD COLUMN IF NOT EXISTS group_name TEXT;
+ALTER TABLE passengers ADD COLUMN IF NOT EXISTS group_type TEXT;
