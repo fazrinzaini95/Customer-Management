@@ -267,14 +267,14 @@ router.post('/:id/ops-status', requireRole('approver', 'admin'), asyncHandler(as
 
 // Operations checklist (accommodation / flights / add-ons per passenger).
 // Stored as one JSON document on the trip:
-//   { hotels:[{id,name}], flightsTo:[{id,airline,ref,departure,arrival}],
+//   { hotels:[{id,name,city,checkIn,checkOut}], flightsTo:[{id,airline,ref(=PNR),ticketRef(=Flight no.),route,departure,arrival}],
 //     flightsReturn:[...same], pax:{ <passengerId>: { hotelId, roomType, ... } } }
 // The request is a PATCH: `lists` replaces whichever of the three shared lists
 // are sent, `pax` is merged per passenger and per field — so two people
 // editing different passengers at the same time don't overwrite each other.
 // Approvers and admins only (the Operations team), submitted trips only.
 const clStr = z.string().max(300);
-const clFlight = z.object({ id: z.string().max(40), airline: clStr.optional(), ref: clStr.optional(), ticketRef: clStr.optional(), departure: clStr.optional(), arrival: clStr.optional() });
+const clFlight = z.object({ id: z.string().max(40), airline: clStr.optional(), ref: clStr.optional(), ticketRef: clStr.optional(), route: clStr.optional(), departure: clStr.optional(), arrival: clStr.optional() });
 const clPax = z.object({
   hotelId: clStr, roomType: clStr, roomNumber: clStr,
   toId: clStr, toLuggage: clStr, retId: clStr, retLuggage: clStr,
@@ -284,7 +284,7 @@ const clPax = z.object({
 }).partial();
 const checklistSchema = z.object({
   lists: z.object({
-    hotels: z.array(z.object({ id: z.string().max(40), name: clStr.optional() })).max(60),
+    hotels: z.array(z.object({ id: z.string().max(40), name: clStr.optional(), city: clStr.optional(), checkIn: clStr.optional(), checkOut: clStr.optional() })).max(60),
     flightsTo: z.array(clFlight).max(60),
     flightsReturn: z.array(clFlight).max(60),
   }).partial().optional(),

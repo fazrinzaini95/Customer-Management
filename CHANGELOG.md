@@ -917,3 +917,12 @@ New third tab, **Calendar**, a monthly calendar of trips by date (frontend only,
 - **Passenger list:** approvers and admins get a tick box on every row (and "select all" in the header). Ticking passengers shows a bar: **Move to another trip** / Clear.
 - **Move window:** lists the selected passengers with what each has paid, the package and paid totals, and a menu of trips to move to (cancelled, declined and completed trips are left out). Payments, add-ons, notes, PIC and group move with each passenger; their hotel / room / flight assignments in the old trip's Operations checklist are cleared. Every move is saved in the Activity log ("moved passenger to another trip"); moving back undoes it.
 - Backend: `routes/passengers.js` (`POST /passengers/move`, approver/admin only). **No SQL.**
+
+## #74 — New Operations layout, Supplier Readiness by supplier, rooming list & manifests
+- **Layout:** summary cards (Total / Ready / Pending / Overall readiness), tabs (Passenger list · Flights · Hotels · Rooming · Checklist) and a "Trip setup" side panel (flights with route and PNR, hotels with city, dates and nights, rooming summary). On a narrow screen the panel drops below the table.
+- **Ready:** a passenger is Ready when hotel, room, flight to and flight return are filled in. Self-purchase passengers only need hotel and room. New Status filter (All / Ready / Pending / Hotel, no room) and a Rows box (All / 10 / 25 / 50, default All).
+- **Renamed:** Booking ref → **PNR**, Ticket ref → **Flight no.** (existing values kept). Flights also have a Route (e.g. KUL → SUB); hotels have City, Check-in and Check-out. "Edit trip setup" opens in a window.
+- **Warnings:** red bar "N passengers have a hotel but no room" with a Show them button, per-hotel badges (⚠ without room / ✓ all roomed), and an amber warning when a room has more guests than its type allows.
+- **Exports:** Rooming list per hotel and Flight manifest per flight/PNR (Excapism-bought tickets only) — Excel, PDF (print) or Copy as text.
+- **Supplier Readiness:** grouped by supplier (sortable), with Tour Leader + Summary cards, "Services covered" chips, readiness bar per supplier, Edit to change a supplier's services, "+ Add supplier", "Services to be confirmed" box and "Mark as Ready" (same rule as before).
+- Backend: `routes/trips.js` (accepts route, hotel city and dates). **No SQL.**
