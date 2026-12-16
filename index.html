@@ -2777,7 +2777,7 @@ function passengerRowsHTML(t){
     <tr class="pl-row" data-cust-row="${c.id}" style="${gcol?`box-shadow:inset 4px 0 0 ${gcol};`:''}${isDirty ? 'background:rgba(244,185,60,0.10);' : ''}">
       <td class="pl-no ${isApproverOrAdmin()?'has-sel':''}" data-label="#">${isApproverOrAdmin() ? `<input type="checkbox" data-pl-sel="${esc(c.id)}" ${plSel.has(c.id)?'checked':''} title="Tick to move to another trip"><div style="font-size:10px;margin-top:2px;">${idx+1}</div>` : idx+1}</td>
       <td class="pl-who" data-label="Passenger">
-        <div class="cust-name">${esc(c.name)} ${c.medicalCondition ? `<span class="med-flag" title="${esc(c.medicalCondition)}">⚠</span>` : ''}${groupTagHTML(c)}</div>
+        <div class="cust-name">${esc(c.name)} ${medText(c.medicalCondition) ? `<span class="med-flag" title="${esc(medText(c.medicalCondition))}">⚠</span>` : ''}${groupTagHTML(c)}</div>
         <div class="cust-sub pl-ids"><span>${c.phone ? esc(c.phone) : '—'}</span>${c.dob && ageLabel(c.dob) ? `<span title="Born ${esc(fmtDate(c.dob))}">Age ${esc(ageLabel(c.dob))}</span>` : ''}</div>
       </td>
       <td class="pl-pass" data-label="Passport no.">${c.passportNumber ? `<span class="${pf?'pp-'+pf:''}" title="${pf==='expired'?'Passport expires before the trip':pf==='soon'?'Passport valid for less than 6 months after the trip':''}">${esc(c.passportNumber)}</span>${c.passportExpiry ? `<div class="cust-sub ${pf?'pp-'+pf:''}">exp ${esc(fmtDate(c.passportExpiry))}${pf?' ⚠':''}</div>` : ''}` : '<span class="cust-sub">—</span>'}</td>
@@ -3605,7 +3605,7 @@ function clExtraCell(k, c, r, d, I){
     case 'passport': return `<td class="cl-xt">${c.passportNumber ? esc(c.passportNumber) : dash}</td>`;
     case 'ppExp': return `<td class="cl-xt">${c.passportExpiry ? esc(fmtDate(c.passportExpiry)) : dash}</td>`;
     case 'age': return `<td class="cl-xt">${c.dob ? esc(fmtDate(c.dob)) + (ageLabel(c.dob) ? ' <span class="cust-sub">· ' + esc(ageLabel(c.dob)) + '</span>' : '') : dash}</td>`;
-    case 'medical': return `<td class="cl-xt cl-xw">${c.medicalCondition ? esc(c.medicalCondition) : dash}</td>`;
+    case 'medical': return `<td class="cl-xt cl-xw">${medText(c.medicalCondition) ? esc(medText(c.medicalCondition)) : dash}</td>`;
     case 'group': return `<td class="cl-xt">${c.groupName ? groupTagHTML({ groupName:c.groupName, groupType:c.groupType }).replace('margin-left:6px;','') : dash}</td>`;
     case 'pnotes': return `<td class="cl-xt cl-xw">${c.notes ? esc(c.notes) : dash}</td>`;
     case 'pic': return `<td class="cl-xt">${c.picName ? esc(c.picName) : dash}</td>`;
@@ -5407,6 +5407,8 @@ function pvRealYmd(y,m,d){
   const dt = new Date(Date.UTC(y,m-1,d));
   return dt.getUTCFullYear()===y && dt.getUTCMonth()===m-1 && dt.getUTCDate()===d;
 }
+// "None", "N/A", "nil", "-" in a medical box mean there is nothing to flag.
+function medText(v){ const t = String(v||'').trim(); return /^(none|nil|n\/a|na|no|not applicable|tiada|-+|\.+)$/i.test(t) ? '' : t; }
 function parseDateCell(v){
   if(v==null || String(v).trim()==='') return { iso:'', bad:'' };
   const mk = (y,m,d,raw)=> pvRealYmd(y,m,d) ? { iso:`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`, bad:'' } : { iso:'', bad:String(raw) };
@@ -5473,7 +5475,7 @@ function parseWorkbookFile(file){
             location: loc.country,
             route: routeCell || loc.route,
             ticketPurchaser: map.ticketPurchaser!==undefined ? normTicketPurchaser(r[map.ticketPurchaser]) : '',
-            medicalCondition: map.medicalCondition!==undefined ? String(r[map.medicalCondition]||'').trim() : '',
+            medicalCondition: map.medicalCondition!==undefined ? medText(r[map.medicalCondition]) : '',
             passportNumber: map.passportNumber!==undefined ? String(r[map.passportNumber]||'').trim() : (map.idNumber!==undefined ? String(r[map.idNumber]||'').trim() : ''),   // an old "IC/Passport" column is read as the passport number
             passportExpiry: ppP.iso, passportExpiryBad: ppP.bad,
             idNumber: '',
