@@ -280,21 +280,35 @@ const clPax = z.object({
   toId: clStr, toLuggage: clStr, retId: clStr, retLuggage: clStr,
   addons: z.string().max(2000),
   ticketBy: z.enum(['', 'Excapism', 'Self']),
-  hotelDone: z.boolean(), toDone: z.boolean(), retDone: z.boolean(), addonsDone: z.boolean(),
+  hotelDone: z.boolean(), toDone: z.boolean(), retDone: z.boolean(), addonsDone: z.boolean(), roomed: z.boolean(),
 }).partial();
 const checklistSchema = z.object({
   lists: z.object({
     hotels: z.array(z.object({ id: z.string().max(40), name: clStr.optional(), city: clStr.optional(), checkIn: clStr.optional(), checkOut: clStr.optional() })).max(60),
     flightsTo: z.array(clFlight).max(60),
     flightsReturn: z.array(clFlight).max(60),
+    // Room groups: guests who share a room in every hotel they stay at. rooms = { hotelId: roomNo }, stays = null (all hotels) or [hotelId].
+    roomGroups: z.array(z.object({
+      id: z.string().max(40), name: z.string().max(60), type: z.string().max(30),
+      members: z.array(z.string().max(60)).max(40),
+      rooms: z.record(z.string().max(40), z.string().max(60)),
+      stays: z.array(z.string().max(40)).max(60).nullable(),
+    })).max(200),
   }).partial().optional(),
   pax: z.record(z.string().max(60), clPax).optional(),
   supplier: z.object({
     leadName: z.string().max(120),
     leadContact: z.string().max(60),
+    // Older: one line per service. Kept so old data is still accepted.
     items: z.array(z.object({
       id: z.string().max(40), label: z.string().max(80), supplier: z.string().max(160),
       contact: z.string().max(160), notes: z.string().max(1000), done: z.boolean(),
+    })).max(60),
+    // Current: the services the trip needs, and the suppliers covering them (a service can have several suppliers, each with its own days).
+    services: z.array(z.string().max(80)).max(60),
+    suppliers: z.array(z.object({
+      id: z.string().max(40), name: z.string().max(160), contact: z.string().max(160), notes: z.string().max(1000),
+      services: z.array(z.object({ id: z.string().max(40), label: z.string().max(80), days: z.string().max(80), done: z.boolean() })).max(60),
     })).max(60),
     readiness: z.object({ done: z.boolean(), by: z.string().max(120).optional(), at: z.string().max(40).optional() }),
   }).partial().optional(),
@@ -309,7 +323,8 @@ router.patch('/:id/ops-checklist', requireRole('approver', 'admin'), asyncHandle
       return { status: 400, error: 'The Operations checklist is available once the trip has been submitted' };
     }
     const doc = trip.ops_checklist && typeof trip.ops_checklist === 'object' ? trip.ops_checklist : {};
-    const next = { hotels: doc.hotels || [], flightsTo: doc.flightsTo || [], flightsReturn: doc.flightsReturn || [], pax: doc.pax || {}, supplier: doc.supplier || {} };
+    const next = { hotels: doc.hotels || [], flightsTo: doc.flightsTo || [], flightsReturn: doc.flightsReturn || [], roomGroups: doc.roomGroups, pax: doc.pax || {}, supplier: doc.supplier || {} };
+    if (next.roomGroups === undefined) delete next.roomGroups;
     Object.assign(next, patch.lists || {});
     if (patch.supplier) next.supplier = { ...next.supplier, ...patch.supplier };
     for (const [pid, fields] of Object.entries(patch.pax || {})) {

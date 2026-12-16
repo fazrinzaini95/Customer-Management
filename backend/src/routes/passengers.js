@@ -300,9 +300,14 @@ router.post('/passengers/move', requireRole('approver', 'admin'), asyncHandler(a
     const fromTrip = await query('SELECT id, name, ops_checklist FROM trips WHERE id = $1', [p.trip_id]);
     const ft = fromTrip.rows[0];
     await query('UPDATE passengers SET trip_id = $1 WHERE id = $2', [to.id, p.id]);
-    if (ft && ft.ops_checklist && ft.ops_checklist.pax && ft.ops_checklist.pax[p.id]) {
-      const doc = { ...ft.ops_checklist, pax: { ...ft.ops_checklist.pax } };
+    const inGroup = ft && ft.ops_checklist && Array.isArray(ft.ops_checklist.roomGroups) && ft.ops_checklist.roomGroups.some((g) => (g.members || []).includes(p.id));
+    if (ft && ft.ops_checklist && ((ft.ops_checklist.pax && ft.ops_checklist.pax[p.id]) || inGroup)) {
+      const doc = { ...ft.ops_checklist, pax: { ...(ft.ops_checklist.pax || {}) } };
       delete doc.pax[p.id];
+      if (Array.isArray(doc.roomGroups)) {
+        // the moved guest leaves their room group; an empty group is dropped
+        doc.roomGroups = doc.roomGroups.map((g) => ({ ...g, members: (g.members || []).filter((m) => m !== p.id) })).filter((g) => g.members.length);
+      }
       await query('UPDATE trips SET ops_checklist = $1 WHERE id = $2', [JSON.stringify(doc), ft.id]);
     }
     moved.push(p.id);

@@ -926,3 +926,13 @@ New third tab, **Calendar**, a monthly calendar of trips by date (frontend only,
 - **Exports:** Rooming list per hotel and Flight manifest per flight/PNR (Excapism-bought tickets only) — Excel, PDF (print) or Copy as text.
 - **Supplier Readiness:** grouped by supplier (sortable), with Tour Leader + Summary cards, "Services covered" chips, readiness bar per supplier, Edit to change a supplier's services, "+ Add supplier", "Services to be confirmed" box and "Mark as Ready" (same rule as before).
 - Backend: `routes/trips.js` (accepts route, hotel city and dates). **No SQL.**
+
+## #75 — Room groups, merged checklist, supplier cards
+- **Room groups:** guests who share a room are put in one group (e.g. "Room A: Pax 1 + Pax 2, Twin"). The group follows them through every hotel; you type one room number per hotel. A group can stay at only some hotels.
+- **Rooming tab:** one row per room group, one column per hotel; edit guests / type / stays (✎), delete (✕), "New room group", "Auto-pair unassigned", "Add to…" for guests not in a room, find a guest, and a rooming list (Excel / PDF / Copy) per hotel. Warnings: guests not in a room, room numbers missing, too many guests for the room type, same room number given twice.
+- **Passenger list & checklist (one tab):** the Stay column is now one Room chip ("Room A · Twin · 2/2 stays"); a Status column shows ✓ Ready or what is missing (Needs Room / Flight to / Flight return). The separate Checklist tab is gone. Tick a few guests → **Put in the same room…** in the bulk bar. Quick chips: Needs attention / Ready / Self-purchase / Not in a room.
+- **Old trips:** guests who had the same hotel + room number are turned into room groups automatically (staying at that hotel only). Nothing is deleted.
+- **Big trips (25+ guests):** slim summary line, Trip setup panel can be hidden, flight manifests fold up.
+- **Supplier Readiness:** one card per supplier (name + contact once) with service chips; click a chip to verify. A service can be under several suppliers, each with its own days (e.g. two hotels). Default services in order: Airport transfer, Transportation, Hotel booking, Activity booking, Meal arrangement; add others per trip. "Not covered yet" box, "By service" view with a Day strip, "Mark as Ready" when every service is covered and verified. Old trips are converted automatically.
+- **Move passengers:** a guest moved to another trip also leaves their room group.
+- Backend: `routes/trips.js` (room groups, suppliers/services), `routes/passengers.js`. **No SQL.**

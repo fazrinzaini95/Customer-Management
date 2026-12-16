@@ -664,6 +664,29 @@
   .sup-det td{background:#F9FAFC;padding:6px 10px 12px;} .sup-inner{min-width:700px;}
   @media (max-width:1150px){ .cl-layout{grid-template-columns:1fr;} }
   @media (max-width:900px){ .cl-kpi{grid-template-columns:repeat(2,1fr);} }
+
+  /* Round 11: room groups, status chips, supplier cards */
+  .chip{display:inline-block;border-radius:99px;padding:1px 9px;font-size:11px;font-weight:700;margin:1px 3px 1px 0;white-space:nowrap;} .chip.c-g{background:rgba(46,160,67,.12);color:var(--green);} .chip.c-r{background:rgba(225,85,84,.12);color:var(--coral);} .chip.c-y{background:#FFF1D6;color:#9A6200;} .chip.c-m{background:#EEE9DC;color:var(--ink-soft);}
+  .rg{display:inline-block;border-radius:8px;padding:2px 9px;font-weight:800;font-size:11.5px;color:#fff;white-space:nowrap;} .rgA{background:#3C7DD9;} .rgB{background:#8E5BD0;} .rgC{background:#D9822B;} .rgD{background:#2E9C8A;} .rgE{background:#C2506E;}
+  .cl-st,.cl-st-h{min-width:150px;} .cl-st{padding:4px 8px;}
+  .cl-un{margin-top:12px;background:#FFF8DC;border:1.5px solid #E5B93C;border-radius:10px;padding:8px 12px;font-size:12.5px;} .cl-unp{display:inline-flex;gap:4px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:99px;padding:2px 4px 2px 10px;margin:3px 6px 3px 0;} .cl-unp select{padding:2px 6px;font-size:12px;}
+  .cl-rx{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:4px 0;font-size:13px;}
+  .cl-rg input.rg-no{min-width:90px;max-width:130px;} .cl-rg input.rg-no.is-empty{border-style:dashed;border-color:var(--coral);} .cl-rg td{vertical-align:middle;}
+  .cl-rg-pool{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:4px 12px;max-height:180px;overflow:auto;font-size:13px;} .cl-rg-pool label{display:flex;gap:6px;align-items:center;cursor:pointer;}
+  .sup-svc{display:inline-block;border:1.5px solid var(--line);border-radius:99px;padding:4px 12px;font-size:12.5px;font-weight:700;margin:3px 6px 3px 0;background:#fff;color:var(--ink-soft);cursor:pointer;font-family:inherit;} .sup-svc.p{border-color:#1F5FA8;color:#1F5FA8;} .sup-svc.v{background:rgba(46,160,67,.12);border-color:rgba(46,160,67,.45);color:var(--green);} .sup-svc.x{border-style:dashed;border-color:var(--coral);color:var(--coral);background:#FFF6F3;} .sup-svc.lock{cursor:not-allowed;opacity:.7;}
+  .sup-svc small{background:rgba(15,44,76,.08);border-radius:6px;padding:0 6px;margin-left:6px;font-size:10.5px;font-weight:800;}
+  .sup-card2{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fff;margin-bottom:10px;} .sup-card2 h4{margin:0;font-size:15px;color:var(--navy);}
+  .sup-vw{display:inline-flex;background:#EEF1F5;border-radius:10px;padding:3px;} .sup-vw button{border:0;background:none;padding:5px 14px;border-radius:8px;font:inherit;font-size:13px;font-weight:600;color:var(--ink-soft);cursor:pointer;} .sup-vw button.on{background:#fff;color:var(--navy);box-shadow:0 1px 3px rgba(15,44,76,.15);}
+  .sup-cov{display:flex;gap:3px;} .sup-cov i{display:block;min-width:54px;padding:0 4px;height:22px;border-radius:5px;font-style:normal;font-size:10.5px;font-weight:800;text-align:center;line-height:22px;color:#fff;overflow:hidden;white-space:nowrap;} .sup-cov i.n{background:#fff;color:var(--ink-soft);border:1.5px dashed #C9C2B0;}
+  .sup-c0{background:#3C7DD9;} .sup-c1{background:#8E5BD0;} .sup-c2{background:#D9822B;} .sup-c3{background:#2E9C8A;} .sup-c4{background:#C2506E;}
+
+  .cl-kpi-slim{display:flex;gap:10px;align-items:center;margin:12px 0 8px;border:1px solid var(--line);border-radius:12px;padding:8px 14px;background:#fff;position:sticky;top:0;z-index:6;}
+  .cl-quick{display:inline-flex;gap:6px;flex-wrap:wrap;} .cl-quick button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:4px 12px;font:inherit;font-size:12.5px;font-weight:600;color:var(--ink-soft);cursor:pointer;} .cl-quick button.on{background:var(--navy);color:#fff;border-color:var(--navy);}
+  .cl-layout.no-side{grid-template-columns:1fr;} .cl-sidebtn{margin-right:auto;border:1px dashed #7BA2D8;background:#EFF4FB;color:#1F5FA8;border-radius:8px;font-size:12px !important;padding:4px 10px !important;border-bottom:0 !important;}
+  .cl-sum{cursor:pointer;font-size:12.5px;font-weight:700;color:var(--navy);margin-top:8px;}
+
+  .cl-rg{min-width:820px;} .cl-rg select.cl-in{min-width:92px;} .cl-rg td:nth-last-child(2){min-width:190px;} .cl-rg .cl-bd{display:inline-block;margin:2px 4px 2px 0;white-space:normal;}
+  .sup-svc.x select.cl-in{width:auto;display:inline-block;margin:0 4px;} .sup-svc.x{white-space:normal;}
   /* hotels & flights setup */
   .cl-setup{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-top:12px;}
   .cl-card{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#FAFBFD;}
@@ -1179,6 +1202,7 @@ async function demoFetchInner(path, options = {}){
       if(!c || c.tripId===to.id){ skipped++; return; }
       const from = state.trips.find(x=>x.id===c.tripId);
       if(from && from.opsChecklist && from.opsChecklist.pax) delete from.opsChecklist.pax[c.id];
+      if(from && from.opsChecklist && Array.isArray(from.opsChecklist.roomGroups)) from.opsChecklist.roomGroups = from.opsChecklist.roomGroups.map(g=>({ ...g, members:(g.members||[]).filter(m=>m!==c.id) })).filter(g=>g.members.length);
       logDemoActivity(state, u, 'passenger.moved', 'passenger', c.id, c.name, { fromTripId:c.tripId, fromTrip:from?from.name:'', toTripId:to.id, toTrip:to.name });
       c.tripId = to.id; moved.push(c.id);
     });
@@ -2702,7 +2726,8 @@ async function doMovePassengers(){
     const res = await apiFetch('/passengers/move', { method:'POST', body: JSON.stringify({ passengerIds: ids, toTripId: to }) });
     const fromT = trips.find(x=>x.id===view.tripId), toT = trips.find(x=>x.id===to);
     (res.moved||[]).forEach(id=>{ const c = customers.find(x=>x.id===id); if(c) c.tripId = to;
-      if(fromT && fromT.opsChecklist && fromT.opsChecklist.pax) delete fromT.opsChecklist.pax[id]; });
+      if(fromT && fromT.opsChecklist && fromT.opsChecklist.pax) delete fromT.opsChecklist.pax[id];
+      if(fromT && fromT.opsChecklist && Array.isArray(fromT.opsChecklist.roomGroups)) fromT.opsChecklist.roomGroups = fromT.opsChecklist.roomGroups.map(g=>({ ...g, members:(g.members||[]).filter(m=>m!==id) })).filter(g=>g.members.length); });
     if(fromT) fromT.passengerCount = Math.max(0,(fromT.passengerCount||0)-(res.moved||[]).length);
     if(toT) toT.passengerCount = (toT.passengerCount||0)+(res.moved||[]).length;
     plSel = new Set(); moveTarget = '';
@@ -3563,7 +3588,7 @@ function clSelectRange(t, a, b, on){
   clRefreshTable(clTripOf());
 }
 function clTripOf(){ return trips.find(x=>x.id===view.tripId); }
-let clTab = 'list', clPageSize = 'all', clPage = 1;
+let clTab = 'list', clPageSize = 'all', clPage = 1, clSideHide = false;
 let clFilter = { q:'', hotel:'', to:'', ret:'', prog:'', ticket:'', status:'' }, clSort = { key:'', dir:1 }, clGroup = '', clTripId = null;
 const clLastOps = {};
 const CL_REQ = ['hotelDone','toDone','retDone'];            // always required; Add-ons only when it has a note
@@ -3571,7 +3596,8 @@ const CL_FIELDS = ['hotelId','roomNumber','roomType','toId','toLuggage','retId',
 // Full-screen only: extra columns the team can show / hide (remembered on this browser).
 const CL_ROOM_TYPES = ['Single','Twin','Double','Triple','Quad','Family','Other'];
 const CL_EXTRA = [
-  { k:'roomType', label:'Room type (Twin / Single…)', th:'Room type', def:true, grp:'Checklist' },
+  { k:'roomType', label:'Room type (from the room group)', th:'Room type', def:true, grp:'Checklist' },
+  { k:'roomNos', label:'Room numbers (every hotel)', th:'Room numbers', def:true, grp:'Checklist' },
   { k:'toTicket', label:'Flight no. / PNR — flight to', th:'Flight no. / PNR (to)', def:true, grp:'Checklist' },
   { k:'retTicket', label:'Flight no. / PNR — flight return', th:'Flight no. / PNR (return)', def:true, grp:'Checklist' },
   { k:'rem', label:'Remarks', th:'Remarks', def:true, grp:'Checklist' },
@@ -3597,7 +3623,8 @@ function clColsMenuHTML(){
 function clExtraCell(k, c, r, d, I){
   const dash = '<span class="cust-sub">—</span>';
   switch(k){
-    case 'roomType': return `<td class="cl-sec"><select class="cl-in ${r.roomType?'':'is-empty'}" style="min-width:96px;max-width:130px;" data-cl-field="roomType" data-pid="${esc(c.id)}" ${isApproverOrAdmin()?'':'disabled'} aria-label="Room type"><option value="">—</option>${CL_ROOM_TYPES.map(x=>`<option ${r.roomType===x?'selected':''}>${x}</option>`).join('')}${r.roomType && !CL_ROOM_TYPES.includes(r.roomType) ? `<option selected>${esc(r.roomType)}</option>` : ''}</select></td>`;
+    case 'roomType': { const g = clGroupOf(d, c.id); return `<td class="cl-xt">${g && g.type ? esc(g.type) : dash}</td>`; }
+    case 'roomNos': { const g = clGroupOf(d, c.id); return `<td class="cl-xt cl-xw">${g ? esc(clStaysOf(d, g).map(h=>(h.name||'Hotel') + ' ' + ((g.rooms||{})[h.id]||'—')).join(' · ')) : dash}</td>`; }
     case 'toTicket': { const f = I.fTo(r.toId); return `<td class="cl-xt">${f && (f.ticketRef||f.ref) ? esc([f.ticketRef, f.ref ? 'PNR ' + f.ref : ''].filter(Boolean).join(' · ')) : dash}</td>`; }
     case 'retTicket': { const f = I.fRet(r.retId); return `<td class="cl-xt">${f && (f.ticketRef||f.ref) ? esc([f.ticketRef, f.ref ? 'PNR ' + f.ref : ''].filter(Boolean).join(' · ')) : dash}</td>`; }
     case 'rem': return `<td class="cl-sec cl-rem"><input class="cl-in" data-cl-field="addons" data-pid="${esc(c.id)}" value="${esc(r.addons||'')}" placeholder="Remarks" aria-label="Remarks" ${isApproverOrAdmin()?'':'disabled'}></td>`;
@@ -3614,13 +3641,45 @@ function clExtraCell(k, c, r, d, I){
   return '<td></td>';
 }
 // A tick box can only be ticked once its details are filled in.
-function clCanTick(r, k){ r = r||{}; if(k==='hotelDone') return !!(r.hotelId && String(r.roomNumber||'').trim()); if(k==='toDone') return !!r.toId; if(k==='retDone') return !!r.retId; return true; }
-const CL_NEED = { hotelDone:'Pick a hotel and fill in the room number first', toDone:'Pick the flight first', retDone:'Pick the return flight first' };
+function clCanTick(r, k){ r = r||{}; if(k==='hotelDone') return !!r.roomed; if(k==='toDone') return !!r.toId; if(k==='retDone') return !!r.retId; return true; }
+const CL_NEED = { hotelDone:'Put the guest in a room group, with a room number in every hotel, first', toDone:'Pick the flight first', retDone:'Pick the return flight first' };
 function clDoc(t){
   const d = t.opsChecklist || (t.opsChecklist = {});
   d.hotels = d.hotels || []; d.flightsTo = d.flightsTo || []; d.flightsReturn = d.flightsReturn || []; d.pax = d.pax || {};
+  if(!Array.isArray(d.roomGroups)) clMigrateRooms(t, d);
   return d;
 }
+// ---- Room groups: guests who share a room for the whole trip. One room number per hotel. ----
+// { id, name:'Room A', type:'Twin', members:[passengerId], rooms:{ [hotelId]: '101' }, stays: null (all hotels) | [hotelId] }
+function clGroupLetter(i){ let n = i, out = ''; do{ out = String.fromCharCode(65 + n % 26) + out; n = Math.floor(n / 26) - 1; }while(n >= 0); return out; }
+function clNextGroupName(d){ let i = 0; while(d.roomGroups.some(g=>g.name === 'Room ' + clGroupLetter(i))) i++; return 'Room ' + clGroupLetter(i); }
+// Older trips stored one hotel + room per passenger: guests sharing a hotel and room number become one room group.
+function clMigrateRooms(t, d){
+  const groups = [], idx = new Map();
+  Object.entries(d.pax || {}).forEach(([pid, r])=>{
+    const no = String(r.roomNumber||'').trim(); if(!r.hotelId || !no) return;
+    const key = r.hotelId + '|' + no.toLowerCase();
+    let g = idx.get(key);
+    if(!g){ g = { id: clNewId('g'), name:'', type: r.roomType || '', members:[], rooms:{ [r.hotelId]: no }, stays:[r.hotelId] }; idx.set(key, g); groups.push(g); }
+    g.members.push(pid); if(!g.type && r.roomType) g.type = r.roomType;
+  });
+  groups.forEach((g,i)=>{ g.name = 'Room ' + clGroupLetter(i); });
+  d.roomGroups = groups;
+  if(groups.length && typeof isApproverOrAdmin === 'function' && isApproverOrAdmin()){ clQueueList(t, 'roomGroups'); clRecompute(t); }
+}
+const clStaysOf = (d, g) => Array.isArray(g.stays) ? d.hotels.filter(h=>g.stays.includes(h.id)) : d.hotels;
+const clGroupOf = (d, pid) => d.roomGroups.find(g=>g.members.includes(pid)) || null;
+function clGroupRoomed(d, g){ const hs = clStaysOf(d, g); return hs.length > 0 && hs.every(h=>String((g.rooms||{})[h.id]||'').trim()); }
+// Each passenger carries a saved flag "roomed" (their room group has a room number in every hotel they stay at). The tick boxes and Ready use it.
+function clRecompute(t){
+  const d = clDoc(t), patch = {}, ids = new Set(Object.keys(d.pax)); d.roomGroups.forEach(g=>g.members.forEach(id=>ids.add(id)));
+  ids.forEach(pid=>{
+    const g = clGroupOf(d, pid), roomed = !!(g && clGroupRoomed(d, g)), r = d.pax[pid] || (d.pax[pid] = {});
+    if(!!r.roomed !== roomed){ r.roomed = roomed; patch[pid] = { roomed }; if(!roomed && r.hotelDone){ r.hotelDone = false; patch[pid].hotelDone = false; } }
+  });
+  if(Object.keys(patch).length && isApproverOrAdmin()) clQueue(t.id, { pax: patch });
+}
+function clSaveGroups(t){ clRecompute(t); clQueueList(t, 'roomGroups'); }
 function clPaxList(t){ return customers.filter(c=>c.tripId===t.id && paxCounted(c)); }
 function clReqKeys(r){ return CL_REQ; }
 function clPaxComplete(r){ r = r || {}; return clReqKeys(r).every(k=>r[k]); }
@@ -3628,7 +3687,7 @@ function clPaxOf(t){ return (t.opsChecklist && t.opsChecklist.pax) || {}; }
 // How many details have been filled in (hotel, room, flights, luggage, notes) across the whole trip.
 function clFilledCount(t){
   const px = clPaxOf(t); let n = 0;
-  clPaxList(t).forEach(c=>{ const r = px[c.id] || {}; CL_FIELDS.forEach(k=>{ if(String(r[k]||'').trim()) n++; }); });
+  const dd = clDoc(t); clPaxList(t).forEach(c=>{ const r = px[c.id] || {}; CL_FIELDS.forEach(k=>{ if(String(r[k]||'').trim()) n++; }); if(clGroupOf(dd, c.id)) n++; });
   return n;
 }
 function clAllReady(t){ const px = clPaxList(t), d = clPaxOf(t); return px.length>0 && px.every(c=>clPaxComplete(d[c.id])); }
@@ -3733,26 +3792,28 @@ function clRowInfo(t){
   const d = clDoc(t);
   const hotel = id => d.hotels.find(h=>h.id===id), fTo = id => d.flightsTo.find(f=>f.id===id), fRet = id => d.flightsReturn.find(f=>f.id===id);
   return { d, hotel, fTo, fRet,
-    hotelName: r => { const h = hotel(r.hotelId); return h ? clHotelLabel(h) : ''; },
+    roomName: c => { const g = clGroupOf(d, c.id); return g ? g.name : ''; },
     toName: r => { const f = fTo(r.toId); return f ? clFlightLabel(f) : ''; },
     retName: r => { const f = fRet(r.retId); return f ? clFlightLabel(f) : ''; } };
 }
 function clVisible(t){
   const I = clRowInfo(t), q = clFilter.q.trim().toLowerCase();
   const sortVal = {
-    name: c=>(c.name||'').toLowerCase(), hotel: c=>I.hotelName(I.d.pax[c.id]||{}).toLowerCase(), room: c=>String((I.d.pax[c.id]||{}).roomNumber||'').toLowerCase(),
+    name: c=>(c.name||'').toLowerCase(), hotel: c=>I.roomName(c).toLowerCase(), room: c=>I.roomName(c).toLowerCase(),
     to: c=>I.toName(I.d.pax[c.id]||{}).toLowerCase(), ret: c=>I.retName(I.d.pax[c.id]||{}).toLowerCase(),
     prog: c=>{ const r = I.d.pax[c.id]||{}, k = clReqKeys(r); return k.filter(x=>r[x]).length / k.length; },
     ticket: c=>clTicketOf(c, I.d.pax[c.id]||{}).toLowerCase()
   };
   let rows = clPaxList(t).filter(c=>{
     const r = I.d.pax[c.id] || {};
-    if(q && !((c.name||'').toLowerCase().includes(q) || String(r.roomNumber||'').toLowerCase().includes(q) || I.hotelName(r).toLowerCase().includes(q))) return false;
-    for(const [f,fld] of [['hotel','hotelId'],['to','toId'],['ret','retId']]){
+    const grp = clGroupOf(I.d, c.id);
+    if(q && !((c.name||'').toLowerCase().includes(q) || (grp && (grp.name.toLowerCase().includes(q) || Object.values(grp.rooms||{}).some(x=>String(x).toLowerCase().includes(q)))))) return false;
+    if(clFilter.hotel === '_none'){ if(grp) return false; } else if(clFilter.hotel && (!grp || grp.id !== clFilter.hotel)) return false;
+    for(const [f,fld] of [['to','toId'],['ret','retId']]){
       if(clFilter[f] === '_none'){ if(r[fld]) return false; } else if(clFilter[f] && r[fld] !== clFilter[f]) return false;
     }
     if(clFilter.ticket){ const tv = clTicketOf(c, r); if(clFilter.ticket==='_none' ? tv : tv !== clFilter.ticket) return false; }
-    if(clFilter.status){ const rd = clIsReady(c, r), nr = !!(r.hotelId && !String(r.roomNumber||'').trim());
+    if(clFilter.status){ const rd = clIsReady(c, r), nr = !grp;
       if(clFilter.status==='ready' && !rd) return false; if(clFilter.status==='pending' && rd) return false; if(clFilter.status==='noroom' && !nr) return false; }
     const comp = clPaxComplete(r);
     if(clFilter.prog==='done' && !comp) return false;
@@ -3769,14 +3830,13 @@ function clVisible(t){
   let groups = null;
   if(clGroup){
     const label = c => { const r = I.d.pax[c.id] || {};
-      if(clGroup==='hotel') return I.hotelName(r) || '';
-      if(clGroup==='room') return r.roomNumber ? 'Room ' + r.roomNumber + (I.hotelName(r) ? ' · ' + I.hotelName(r) : '') : '';
+      if(clGroup==='hotel') return I.roomName(c) || '';
       if(clGroup==='to') return I.toName(r) || '';
       if(clGroup==='ret') return I.retName(r) || '';
       if(clGroup==='ticket') return CL_TK_LABEL[clTicketOf(c, r)];
       if(clGroup==='prog') return clPaxComplete(r) ? 'Complete' : 'Incomplete';
       return ''; };
-    const noneLabel = { hotel:'No hotel assigned', room:'No room number', to:'No flight to assigned', ret:'No return flight assigned', prog:'', ticket:'Not set' }[clGroup];
+    const noneLabel = { hotel:'Not in a room group', room:'Not in a room group', to:'No flight to assigned', ret:'No return flight assigned', prog:'', ticket:'Not set' }[clGroup];
     const m = new Map();
     rows.forEach(c=>{ const l = label(c) || noneLabel; if(!m.has(l)) m.set(l, []); m.get(l).push(c); });
     groups = [...m.entries()].sort((a,b)=>{ const an = a[0]===noneLabel, bn = b[0]===noneLabel; if(an!==bn) return an ? 1 : -1; return a[0].localeCompare(b[0], undefined, {numeric:true}); })
@@ -3786,6 +3846,17 @@ function clVisible(t){
 }
 function clSelectedVisible(t){ return clVisible(t).rows.filter(c=>clSel.has(c.id)).map(c=>c.id); }
 
+function clRoomChipHTML(t, c){
+  const d = clDoc(t), g = clGroupOf(d, c.id);
+  if(!g) return '<span class="chip c-r" title="Not in a room group yet">Not assigned</span>';
+  const hs = clStaysOf(d, g), n = hs.filter(h=>String((g.rooms||{})[h.id]||'').trim()).length;
+  const col = clGroupColor(d, g);
+  return `<span class="rg ${col}" title="${esc(hs.map(h=>clHotelLabel(h) + ': ' + ((g.rooms||{})[h.id] || '—')).join('\n'))}">${esc(g.name)}</span> <span class="cust-sub">${esc(g.type || 'type?')} · ${n}/${hs.length} stays</span>`;
+}
+function clGroupColor(d, g){ const i = Math.max(0, d.roomGroups.indexOf(g)); return 'rg' + ['A','B','C','D','E'][i % 5]; }
+function clStatusChips(c, r){
+  const m = clMissing(c, r); return m.length ? m.map(x=>`<span class="chip c-r">Needs ${x}</span>`).join('') : '<span class="chip c-g">✓ Ready</span>';
+}
 function clTableHTML(t){
   const { rows, groups, I } = clVisible(t), d = I.d, all = clPaxList(t), can = isApproverOrAdmin(), dis = can ? '' : 'disabled';
   if(!all.length) return '<div class="cl-empty">No passengers yet — add passengers first, then they appear here.</div>';
@@ -3800,7 +3871,7 @@ function clTableHTML(t){
   const sel = (f,c,r,arr,lab,item) => `<select class="cl-in ${r[f]?'':'is-empty'}" ${item&&(item.departure||item.arrival)?`title="${esc(clFlightLabel(item))}${item.arrival?' → '+esc(clFmtDT(item.arrival)):''}"`:''} data-cl-field="${f}" data-pid="${esc(c.id)}" ${dis}>${opts(arr,r[f],lab)}</select>`;
   const selCount = rows.filter(c=>clSel.has(c.id)).length;
   const selAll = `<th class="cl-sel"><input type="checkbox" class="cl-box" data-cl-selall ${selCount===rows.length?'checked':''} ${can?'':'disabled'} aria-label="Select all shown" title="Select everyone shown"></th>`;
-  const head = `<tr>${selAll}${sortTh('name','Passenger','cl-name')}${sortTh('ticket','Ticket by','cl-tk-h')}${secHead('hotelDone','Stay','hotel')}${secHead('toDone','Flight to','to')}${secHead('retDone','Flight return','ret')}${clFull ? clExtraCols().map(x=>`<th class="cl-sec-h cl-rem-h">${esc(x.th)}</th>`).join('') : ''}</tr>`;
+  const head = `<tr>${selAll}${sortTh('name','Passenger','cl-name')}${sortTh('ticket','Ticket by','cl-tk-h')}${secHead('hotelDone','Room','hotel')}${secHead('toDone','Flight to','to')}${secHead('retDone','Flight return','ret')}<th class="cl-st-h">Status</th>${clFull ? clExtraCols().map(x=>`<th class="cl-sec-h cl-rem-h">${esc(x.th)}</th>`).join('') : ''}</tr>`;
   const flightSub = f => { if(!f || !(f.departure || f.arrival)) return '';
     const dep = clFmtDT(f.departure), same = f.departure && f.arrival && String(f.departure).slice(0,10)===String(f.arrival).slice(0,10);
     const arr = f.arrival ? (same ? new Date(f.arrival).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',hour12:false}) : clFmtDT(f.arrival)) : '';
@@ -3814,16 +3885,17 @@ function clTableHTML(t){
     return `<tr class="${comp?'cl-complete':''} ${clSel.has(c.id)?'cl-picked':''}">${selTd}
       <td class="cl-name"><span class="cl-nm">${esc(c.name)}</span> <span class="cl-n ${comp?'ok':''}">${comp?'✓ ':''}${n}/${keys.length}</span></td>
       <td class="cl-tk"><select class="cl-in cl-tksel tk-${(clTicketOf(c,r)||'none').toLowerCase()}" data-cl-field="ticketBy" data-pid="${esc(c.id)}" ${dis} aria-label="Who buys the ticket"><option value="" ${clTicketOf(c,r)===''?'selected':''}>—</option><option value="Excapism" ${clTicketOf(c,r)==='Excapism'?'selected':''}>Excapism</option><option value="Self" ${clTicketOf(c,r)==='Self'?'selected':''}>Self</option></select></td>
-      ${optTd('hotelDone',c,r, sel('hotelId',c,r,d.hotels,clHotelLabel) + inp('roomNumber',c,r,'Room No.','class-x="w-room"'))}
+      ${optTd('hotelDone',c,r, clRoomChipHTML(t, c))}
       ${optTd('toDone',c,r, sel('toId',c,r,d.flightsTo,clFlightShort,to) + inp('toLuggage',c,r,'Luggage'))}
       ${optTd('retDone',c,r, sel('retId',c,r,d.flightsReturn,clFlightShort,rt) + inp('retLuggage',c,r,'Luggage'))}
+      <td class="cl-st">${clStatusChips(c, r)}</td>
       ${clFull ? clExtraCols().map(x=>clExtraCell(x.k, c, r, d, I)).join('') : ''}</tr>`; };
   let body;
   if(groups){
     body = groups.map(g=>{
       const ids = g.list.map(c=>c.id), allSel = ids.every(id=>clSel.has(id));
       const doneN = g.list.filter(c=>clPaxComplete(d.pax[c.id])).length;
-      return `<tr class="cl-grp"><td class="cl-sel"><input type="checkbox" class="cl-box" data-cl-selgrp="${esc(ids.join(','))}" ${allSel?'checked':''} ${can?'':'disabled'} title="Select this group"></td><td colspan="${6 + (clFull ? clExtraCols().length : 0)}"><b>${esc(g.name)}</b><span class="cl-gcount">${g.list.length} pax · ${doneN} complete</span></td></tr>` + g.list.map(rowHTML).join('');
+      return `<tr class="cl-grp"><td class="cl-sel"><input type="checkbox" class="cl-box" data-cl-selgrp="${esc(ids.join(','))}" ${allSel?'checked':''} ${can?'':'disabled'} title="Select this group"></td><td colspan="${7 + (clFull ? clExtraCols().length : 0)}"><b>${esc(g.name)}</b><span class="cl-gcount">${g.list.length} pax · ${doneN} complete</span></td></tr>` + g.list.map(rowHTML).join('');
     }).join('');
   } else body = shown.map(rowHTML).join('');
   const pager = paged ? `<div class="cl-pager"><span>Showing ${(clPage-1)*per+1}–${Math.min(clPage*per, rows.length)} of ${rows.length}</span><button type="button" class="btn btn-ghost btn-sm" data-cl-page="-1" ${clPage<=1?'disabled':''}>‹ Prev</button><span>Page ${clPage} / ${pages}</span><button type="button" class="btn btn-ghost btn-sm" data-cl-page="1" ${clPage>=pages?'disabled':''}>Next ›</button></div>` : '';
@@ -3844,17 +3916,18 @@ function clControlsHTML(t){
   const extra = [clFilter.hotel, clFilter.to, clFilter.ret, clFilter.ticket].filter(Boolean).length;
   const seg = [['','Everyone'],['todo','To do'],['done','Done']].map(([v,l])=>`<button type="button" class="${clFilter.prog===v?'on':''}" data-cl-prog="${v}">${l}</button>`).join('');
   return `<div class="cl-filter">
-      <input type="search" class="cl-in cl-search" id="cl-q" placeholder="🔍  Search name, room or hotel" value="${esc(clFilter.q)}">
+      <input type="search" class="cl-in cl-search" id="cl-q" placeholder="🔍  Search name or room" value="${esc(clFilter.q)}">
+      <span class="cl-quick">${[['pending','Needs attention'],['ready','Ready'],['self','Self-purchase'],['noroom','Not in a room']].map(([k,l])=>`<button type="button" class="${(k==='self'?clFilter.ticket==='Self':clFilter.status===k)?'on':''}" data-cl-quick="${k}">${l}</button>`).join('')}</span>
       <span class="cl-seg">${seg}</span>
-      <label class="cl-grpby">Status <select class="cl-in" id="cl-status">${[['','All'],['ready','Ready'],['pending','Pending'],['noroom','Hotel, no room']].map(([v,l])=>`<option value="${v}" ${clFilter.status===v?'selected':''}>${l}</option>`).join('')}</select></label>
+      <label class="cl-grpby">Status <select class="cl-in" id="cl-status">${[['','All'],['ready','Ready'],['pending','Pending'],['noroom','Not in a room']].map(([v,l])=>`<option value="${v}" ${clFilter.status===v?'selected':''}>${l}</option>`).join('')}</select></label>
       <label class="cl-grpby">Rows <select class="cl-in" id="cl-pagesize">${[['all','All'],['10','10'],['25','25'],['50','50']].map(([v,l])=>`<option value="${v}" ${String(clPageSize)===v?'selected':''}>${l}</option>`).join('')}</select></label>
-      <label class="cl-grpby">Group by <select class="cl-in" id="cl-group"><option value="">None</option>${[['hotel','Hotel'],['room','Room number'],['to','Flight to'],['ret','Flight return'],['ticket','Ticket (who buys)'],['prog','Completion']].map(([v,l])=>`<option value="${v}" ${clGroup===v?'selected':''}>${l}</option>`).join('')}</select></label>
+      <label class="cl-grpby">Group by <select class="cl-in" id="cl-group"><option value="">None</option>${[['hotel','Room group'],['to','Flight to'],['ret','Flight return'],['ticket','Ticket (who buys)'],['prog','Completion']].map(([v,l])=>`<option value="${v}" ${clGroup===v?'selected':''}>${l}</option>`).join('')}</select></label>
       <button type="button" class="btn btn-ghost btn-sm" data-cl-more aria-expanded="${clMore||extra>0}">Filters${extra?` <span class="cl-badge">${extra}</span>`:''} ${clMore||extra>0?'▴':'▾'}</button>
       <button type="button" class="cl-link" id="cl-reset-link" data-cl-reset ${clFilterActive()?'':'hidden'}>Reset</button>
       <span class="cl-selinfo" id="cl-selinfo" ${clSelectedVisible(t).length?'':'hidden'}>${clSelectedVisible(t).length} of ${clVisible(t).rows.length} selected</span>
     </div>
     <div class="cl-more ${clMore||extra>0?'open':''}">
-      <label>Hotel <select class="cl-in" data-cl-filter="hotel">${selOpt(d.hotels, clFilter.hotel, clHotelLabel)}</select></label>
+      <label>Room group <select class="cl-in" data-cl-filter="hotel">${selOpt(d.roomGroups, clFilter.hotel, g=>g.name + (g.type ? ' · ' + g.type : ''))}</select></label>
       <label>Flight to <select class="cl-in" data-cl-filter="to">${selOpt(d.flightsTo, clFilter.to, clFlightLabel)}</select></label>
       <label>Return <select class="cl-in" data-cl-filter="ret">${selOpt(d.flightsReturn, clFilter.ret, clFlightLabel)}</select></label>
       <label>Ticket <select class="cl-in" data-cl-filter="ticket"><option value="">All</option><option value="Excapism" ${clFilter.ticket==='Excapism'?'selected':''}>Excapism buys</option><option value="Self" ${clFilter.ticket==='Self'?'selected':''}>Self-purchase</option><option value="_none" ${clFilter.ticket==='_none'?'selected':''}>Not set</option></select></label>
@@ -3871,14 +3944,13 @@ function clBulkHTML(t){
     <div class="cl-bk-top"><span class="cl-bk-count"><b id="cl-selcount">0</b> selected</span><button type="button" class="cl-bk-clear" data-cl-clearsel>Clear</button></div>
     <div class="cl-bk-row">
       <span class="cl-bk-lab">Assign</span>
-      <select data-cl-bulk="hotelId"><option value="">Hotel…</option>${lst(d.hotels, clHotelLabel)}</select>
       <select data-cl-bulk="toId"><option value="">Flight to…</option>${lst(d.flightsTo, clFlightLabel)}</select>
       <select data-cl-bulk="retId"><option value="">Return flight…</option>${lst(d.flightsReturn, clFlightLabel)}</select>
       <select data-cl-bulk="ticketBy"><option value="">Ticket by…</option><option value="Excapism">Excapism buys</option><option value="Self">Self-purchase</option><option value="_clear">Not set</option></select>
     </div>
     <div class="cl-bk-row">
       <span class="cl-bk-lab">Set</span>
-      <input id="cl-b-roomNumber" placeholder="Room no.">
+      <button type="button" class="cl-bk-apply" data-cl-pairroom style="background:#fff;">🛏 Put in the same room…</button>
       <input id="cl-b-toLuggage" placeholder="Luggage (to)">
       <input id="cl-b-retLuggage" placeholder="Luggage (return)">
       <button type="button" class="cl-bk-apply" data-cl-bulk-apply>Apply</button>
@@ -3892,18 +3964,18 @@ function clBulkHTML(t){
 // ---------------------------------------------------------------
 const CL_CAP = { Single:1, Twin:2, Double:2, Triple:3, Quad:4 };
 function clIsSelf(c, r){ return clTicketOf(c, r||{}) === 'Self'; }
-function clIsReady(c, r){ r = r || {}; if(!r.hotelId || !String(r.roomNumber||'').trim()) return false; return clIsSelf(c, r) || !!(r.toId && r.retId); }
+function clIsReady(c, r){ r = r || {}; if(!r.roomed) return false; return clIsSelf(c, r) || !!(r.toId && r.retId); }
 function clMissing(c, r){
   r = r || {}; const m = [];
-  if(!r.hotelId) m.push('Hotel'); if(!String(r.roomNumber||'').trim()) m.push('Room');
+  if(!r.roomed) m.push('Room');
   if(!clIsSelf(c, r)){ if(!r.toId) m.push('Flight to'); if(!r.retId) m.push('Flight return'); }
   return m;
 }
 function clStats(t){
-  const px = clPaxList(t), d = clPaxOf(t); let ready = 0, noRoom = [];
-  px.forEach(c=>{ const r = d[c.id] || {}; if(clIsReady(c, r)) ready++; if(r.hotelId && !String(r.roomNumber||'').trim()) noRoom.push(c); });
+  const px = clPaxList(t), d = clPaxOf(t), dd = clDoc(t); let ready = 0; const noRoom = [];
+  px.forEach(c=>{ const r = d[c.id] || {}; if(clIsReady(c, r)) ready++; if(!clGroupOf(dd, c.id)) noRoom.push(c); });
   const total = px.length;
-  return { total, ready, pending: total - ready, pct: total ? Math.round(ready / total * 100) : 0, noRoom };
+  return { total, ready, pending: total - ready, pct: total ? Math.round(ready / total * 100) : 0, noRoom, incomplete: dd.roomGroups.filter(g=>g.members.some(id=>px.some(c=>c.id===id)) && !clGroupRoomed(dd, g)).length };
 }
 function clNights(h){
   if(!h || !h.checkIn || !h.checkOut) return 0;
@@ -3915,25 +3987,32 @@ function clHotelDates(h){
   const n = clNights(h);
   return (h.checkIn ? fmtDate(h.checkIn) : '?') + ' → ' + (h.checkOut ? fmtDate(h.checkOut) : '?') + (n ? ` · ${n} night${n>1?'s':''}` : '');
 }
-// Rooms of one hotel: passengers sharing the same room number. Capacity comes from the room type (Twin = 2 …).
+// Rooms of one hotel, worked out from the room groups. Capacity comes from the room type (Twin = 2 …).
 function clRooms(t, hotelId){
-  const d = clDoc(t), rooms = new Map(); const unroomed = [];
-  clPaxList(t).forEach(c=>{
-    const r = d.pax[c.id] || {}; if(r.hotelId !== hotelId) return;
-    const no = String(r.roomNumber||'').trim();
-    if(!no){ unroomed.push(c); return; }
-    if(!rooms.has(no)) rooms.set(no, { room: no, type:'', guests:[], notes:[] });
-    const rm = rooms.get(no); rm.guests.push(c); if(!rm.type && r.roomType) rm.type = r.roomType; if(r.addons) rm.notes.push(r.addons);
+  const d = clDoc(t), cmap = new Map(clPaxList(t).map(c=>[c.id, c])), rooms = [], unroomed = [];
+  d.roomGroups.forEach(g=>{
+    if(!clStaysOf(d, g).some(h=>h.id === hotelId)) return;
+    const guests = g.members.map(id=>cmap.get(id)).filter(Boolean); if(!guests.length) return;
+    const no = String((g.rooms||{})[hotelId] || '').trim();
+    if(!no){ guests.forEach(c=>unroomed.push(c)); return; }
+    const cap = CL_CAP[g.type] || 0;
+    rooms.push({ gid: g.id, name: g.name, room: no, type: g.type || '', guests, notes: guests.map(c=>(d.pax[c.id]||{}).addons).filter(Boolean), cap,
+      over: cap && guests.length > cap ? guests.length - cap : 0, spare: cap && guests.length < cap ? cap - guests.length : 0 });
   });
-  const list = [...rooms.values()].sort((a,b)=>a.room.localeCompare(b.room, undefined, {numeric:true})).map(rm=>{
-    const cap = CL_CAP[rm.type] || 0;
-    return { ...rm, cap, over: cap && rm.guests.length > cap ? rm.guests.length - cap : 0, spare: cap && rm.guests.length < cap ? cap - rm.guests.length : 0 };
-  });
-  return { rooms: list, unroomed };
+  clPaxList(t).forEach(c=>{ if(!clGroupOf(d, c.id)) unroomed.push(c); });
+  rooms.sort((a,b)=>a.room.localeCompare(b.room, undefined, {numeric:true}));
+  return { rooms, unroomed };
 }
 function clOverRooms(t){
-  const out = [];
-  clDoc(t).hotels.forEach(h=>{ clRooms(t, h.id).rooms.forEach(rm=>{ if(rm.over) out.push({ hotel: h, ...rm }); }); });
+  const d = clDoc(t), ids = new Set(clPaxList(t).map(c=>c.id)), out = [];
+  d.roomGroups.forEach(g=>{ const n = g.members.filter(id=>ids.has(id)).length, cap = CL_CAP[g.type] || 0; if(cap && n > cap) out.push({ group: g, n, cap }); });
+  return out;
+}
+// Two groups given the same room number in the same hotel.
+function clDupRooms(t){
+  const d = clDoc(t), seen = new Map(), out = [];
+  d.roomGroups.forEach(g=>clStaysOf(d, g).forEach(h=>{ const no = String((g.rooms||{})[h.id]||'').trim().toLowerCase(); if(!no) return; const k = h.id + '|' + no;
+    if(seen.has(k)) out.push({ hotel: h, room: (g.rooms||{})[h.id], a: seen.get(k), b: g }); else seen.set(k, g); }));
   return out;
 }
 function clPaxInFlight(t, key, fid){
@@ -3943,19 +4022,22 @@ function clPaxInFlight(t, key, fid){
 
 function clKpiHTML(t){
   const s = clStats(t);
+  if(s.total >= 25) return `<div class="cl-kpi-slim"><b>${s.total} pax</b><span class="chip c-g">${s.ready} ready</span><span class="chip c-y">${s.pending} pending</span><span class="cl-kbar" style="flex:1;margin:0;"><i style="width:${s.pct}%"></i></span><b>${s.pct}%</b></div>`;
   return `<div class="cl-kpi"><div class="cl-kcard"><span class="k-l">Total passengers</span><b>${s.total}</b></div>
     <div class="cl-kcard ok"><span class="k-l">Ready</span><b>${s.ready}</b></div>
     <div class="cl-kcard warn"><span class="k-l">Pending</span><b>${s.pending}</b></div>
     <div class="cl-kcard wide"><span class="k-l">Overall readiness</span><b>${s.pct}%</b><div class="cl-kbar"><i style="width:${s.pct}%"></i></div></div></div>`;
 }
 function clBannerHTML(t){
-  const s = clStats(t), over = clOverRooms(t); let h = '';
-  if(s.noRoom.length) h += `<div class="cl-warnbar" id="cl-nr-banner"><span><b>⚠ ${s.noRoom.length} passenger${s.noRoom.length>1?'s have':' has'} a hotel but no room.</b> Fill in the room number so the rooming list is complete.</span><button type="button" class="btn btn-ghost btn-sm" data-cl-shownoroom>Show them</button></div>`;
-  over.forEach(o=>{ h += `<div class="cl-warnbar amber"><span><b>⚠ Room ${esc(o.room)}${o.hotel.name?' ('+esc(o.hotel.name)+')':''}</b> is a ${esc(o.type)} room but has ${o.guests.length} guests.</span></div>`; });
+  const s = clStats(t), over = clOverRooms(t), dup = clDupRooms(t); let h = '';
+  if(s.noRoom.length) h += `<div class="cl-warnbar" id="cl-nr-banner"><span><b>⚠ ${s.noRoom.length} passenger${s.noRoom.length>1?'s are':' is'} not in a room group.</b> Open the Rooming tab, or tick them and press “Put in the same room”.</span><button type="button" class="btn btn-ghost btn-sm" data-cl-shownoroom>Show them</button></div>`;
+  if(s.incomplete) h += `<div class="cl-warnbar"><span><b>⚠ ${s.incomplete} room group${s.incomplete>1?'s are':' is'} missing a room number</b> in at least one hotel.</span><button type="button" class="btn btn-ghost btn-sm" data-cl-gotoroom>Open Rooming</button></div>`;
+  over.forEach(o=>{ h += `<div class="cl-warnbar amber"><span><b>⚠ ${esc(o.group.name)}</b> is a ${esc(o.group.type)} room but has ${o.n} guests.</span></div>`; });
+  dup.forEach(o=>{ h += `<div class="cl-warnbar amber"><span><b>⚠ Room ${esc(o.room)} at ${esc(clHotelLabel(o.hotel))}</b> is given to both ${esc(o.a.name)} and ${esc(o.b.name)}.</span></div>`; });
   return h;
 }
 function clHotelBadge(t, h){
-  const u = clRooms(t, h.id).unroomed.length, n = clPaxList(t).filter(c=>(clDoc(t).pax[c.id]||{}).hotelId === h.id).length;
+  const rr = clRooms(t, h.id), u = rr.unroomed.length, n = u + rr.rooms.reduce((x,r)=>x+r.guests.length, 0);
   if(!n) return '<span class="cl-bd mute">no guests yet</span>';
   return u ? `<span class="cl-bd bad">⚠ ${u} without room</span>` : '<span class="cl-bd good">✓ all roomed</span>';
 }
@@ -3964,18 +4046,19 @@ function clSideHTML(t){
   const fl = (arr, dir, key) => arr.map(f=>`<div class="cl-sd-i"><b>${dir}</b> ${esc([f.airline, f.ticketRef].filter(Boolean).join(' ') || '(flight)')}<div class="cl-sd-s">${f.route ? esc(f.route) + ' · ' : ''}${f.departure ? esc(clFmtDT(f.departure)) + ' · ' : ''}${f.ref ? 'PNR <b>' + esc(f.ref) + '</b> · ' : ''}${clPaxInFlight(t, key, f.id).length} pax</div></div>`).join('');
   const flights = fl(d.flightsTo, 'To', 'flightsTo') + fl(d.flightsReturn, 'Return', 'flightsReturn');
   const hotels = d.hotels.map(h=>`<div class="cl-sd-i"><b>${esc(clHotelLabel(h))}</b>${h.city ? ' · ' + esc(h.city) : ''}<div class="cl-sd-s">${esc(clHotelDates(h)) || 'No dates yet'}</div>${clHotelBadge(t, h)}</div>`).join('');
-  const types = {}; let roomsN = 0;
-  d.hotels.forEach(h=>clRooms(t, h.id).rooms.forEach(rm=>{ roomsN++; const k = rm.type || 'Type not set'; types[k] = (types[k]||0) + 1; }));
-  const rooming = roomsN ? Object.entries(types).map(([k,n])=>`<span class="cl-chip2">${esc(k)} × ${n}</span>`).join('') + `<div class="cl-sd-s">${roomsN} room${roomsN>1?'s':''} in total</div>` : '<div class="cl-sd-s">No rooms yet.</div>';
-  return `<div class="cl-sd-h"><h4>Trip setup</h4>${can?'<button type="button" class="btn btn-ghost btn-sm" data-cl-setup>✎ Edit</button>':''}</div>
+  const types = {}; const px = new Set(clPaxList(t).map(c=>c.id)); const live = d.roomGroups.filter(g=>g.members.some(id=>px.has(id)));
+  live.forEach(g=>{ const k = g.type || 'Type not set'; types[k] = (types[k]||0) + 1; });
+  const okN = live.filter(g=>clGroupRoomed(d, g)).length;
+  const rooming = live.length ? Object.entries(types).map(([k,n])=>`<span class="cl-chip2">${esc(k)} × ${n}</span>`).join('') + `<div class="cl-sd-s">${live.length} room group${live.length>1?'s':''} · ${okN} with room numbers in every hotel</div>` : '<div class="cl-sd-s">No room groups yet.</div>';
+  return `<div class="cl-sd-h"><h4>Trip setup</h4><span>${can?'<button type="button" class="btn btn-ghost btn-sm" data-cl-setup>✎ Edit</button> ':''}<button type="button" class="btn btn-ghost btn-sm" data-cl-sidehide title="Hide this panel so the table is wider">Hide</button></span></div>
     <div class="cl-sd-sec"><h5>Flights</h5>${flights || '<div class="cl-sd-s">No flights yet.</div>'}</div>
     <div class="cl-sd-sec"><h5>Hotels &amp; stay</h5>${hotels || '<div class="cl-sd-s">No hotels yet.</div>'}</div>
     <div class="cl-sd-sec"><h5>Rooming summary</h5>${rooming}</div>`;
 }
-const CL_TABS = [['list','Passenger list'],['flights','Flights'],['hotels','Hotels'],['rooming','Rooming'],['checklist','Checklist']];
+const CL_TABS = [['list','Passenger list & checklist'],['rooming','Rooming'],['flights','Flights'],['hotels','Hotels']];
 function clTabsHTML(t){
   const d = clDoc(t), cnt = { flights: d.flightsTo.length + d.flightsReturn.length, hotels: d.hotels.length };
-  return `<div class="cl-tabs" role="tablist">${CL_TABS.map(([k,l])=>`<button type="button" role="tab" class="${clTab===k?'on':''}" data-cl-tab="${k}">${l}${cnt[k]!==undefined?` <span class="cl-tabn">${cnt[k]}</span>`:''}</button>`).join('')}</div>`;
+  return `<div class="cl-tabs" role="tablist">${clSideHide ? '<button type="button" class="cl-sidebtn" data-cl-sidehide>⟨ Show trip setup</button>' : ''}${CL_TABS.map(([k,l])=>`<button type="button" role="tab" class="${clTab===k?'on':''}" data-cl-tab="${k}">${l}${cnt[k]!==undefined?` <span class="cl-tabn">${cnt[k]}</span>`:''}</button>`).join('')}</div>`;
 }
 const clExpBtns = (attr) => `<span class="cl-exps"><button type="button" class="btn btn-ghost btn-sm" ${attr} data-fmt="xlsx">⬇ Excel</button><button type="button" class="btn btn-ghost btn-sm" ${attr} data-fmt="pdf">🖨 PDF</button><button type="button" class="btn btn-ghost btn-sm" ${attr} data-fmt="txt">⧉ Copy as text</button></span>`;
 
@@ -3988,7 +4071,7 @@ function clFlightsTabHTML(t){
       const all = clPaxInFlight(t, key, f.id), ex = all.filter(c=>!clIsSelf(c, d.pax[c.id]||{})), self = all.length - ex.length;
       h += `<div class="cl-fcard"><div class="cl-fc-h"><div><b>${esc([f.airline, f.ticketRef].filter(Boolean).join(' ') || '(flight)')}</b> ${f.route?`<span class="cl-chip2">${esc(f.route)}</span>`:''}${f.ref?` <span class="cl-chip2">PNR ${esc(f.ref)}</span>`:'<span class="cl-bd bad">No PNR yet</span>'}
         <div class="cl-sd-s">${f.departure ? esc(clFmtDT(f.departure)) : 'No time yet'}${f.arrival ? ' → ' + esc(clFmtDT(f.arrival)) : ''} · ${all.length} passenger${all.length===1?'':'s'}${self?` (${self} self-purchase, not in the manifest)`:''}</div></div>${ex.length ? clExpBtns(`data-cl-mexp data-fid="${esc(f.id)}" data-key="${key}"`) : ''}</div>
-        ${ex.length ? `<table class="cl-mini"><thead><tr><th>#</th><th>Name as per passport</th><th>Passport no.</th><th>DOB</th><th>Contact</th></tr></thead><tbody>${ex.map((c,i)=>`<tr><td>${i+1}</td><td>${esc(c.name)}</td><td>${esc(c.passportNumber||'—')}</td><td>${c.dob?esc(fmtDate(c.dob)):'—'}</td><td>${esc(c.phone||'—')}</td></tr>`).join('')}</tbody></table>` : '<p class="hint" style="margin:6px 0 0;">No Excapism-bought passengers on this flight yet.</p>'}</div>`;
+        ${ex.length ? `<details ${ex.length<=12?'open':''}><summary class="cl-sum">Manifest — ${ex.length} passenger${ex.length>1?'s':''}</summary><table class="cl-mini"><thead><tr><th>#</th><th>Name as per passport</th><th>Passport no.</th><th>DOB</th><th>Contact</th></tr></thead><tbody>${ex.map((c,i)=>`<tr><td>${i+1}</td><td>${esc(c.name)}</td><td>${esc(c.passportNumber||'—')}</td><td>${c.dob?esc(fmtDate(c.dob)):'—'}</td><td>${esc(c.phone||'—')}</td></tr>`).join('')}</tbody></table></details>` : '<p class="hint" style="margin:6px 0 0;">No Excapism-bought passengers on this flight yet.</p>'}</div>`;
     });
   });
   return h;
@@ -4003,27 +4086,93 @@ function clHotelsTabHTML(t){
   }).join('');
 }
 function clRoomingTabHTML(t){
-  const d = clDoc(t); if(!d.hotels.length) return '<p class="hint">No hotels yet — add them in Edit trip setup.</p>';
-  return d.hotels.map(h=>{
-    const { rooms, unroomed } = clRooms(t, h.id);
-    return `<div class="cl-fcard"><div class="cl-fc-h"><div><b>${esc(clHotelLabel(h))}</b>${h.city?` <span class="cl-chip2">${esc(h.city)}</span>`:''} ${clHotelBadge(t, h)}
-      <div class="cl-sd-s">${esc(clHotelDates(h)) || 'No dates yet'}</div></div>${rooms.length ? clExpBtns(`data-cl-rexp data-hid="${esc(h.id)}"`) : ''}</div>
-      ${rooms.length ? `<table class="cl-mini"><thead><tr><th>Room</th><th>Type</th><th>Guests (as per passport)</th><th>Notes</th></tr></thead><tbody>${rooms.map(rm=>`<tr class="${rm.over?'over':''}"><td><b>${esc(rm.room)}</b></td><td>${esc(rm.type||'—')}</td><td>${rm.guests.map(c=>esc(c.name)).join('<br>')}${rm.spare?`<div class="cl-sd-s">${rm.spare} bed${rm.spare>1?'s':''} unassigned</div>`:''}${rm.over?`<div class="cl-sd-s" style="color:var(--coral);">⚠ ${rm.over} too many for a ${esc(rm.type)} room</div>`:''}</td><td>${esc(rm.notes.join('; '))||'—'}</td></tr>`).join('')}</tbody></table>` : '<p class="hint" style="margin:6px 0 0;">No rooms filled in yet.</p>'}
-      ${unroomed.length ? `<p class="cl-nr-list"><b>Without a room:</b> ${unroomed.map(c=>esc(c.name)).join(', ')}</p>` : ''}</div>`;
+  const d = clDoc(t), can = isApproverOrAdmin(), dis = can ? '' : 'disabled';
+  const ids = new Set(clPaxList(t).map(c=>c.id)), cmap = new Map(clPaxList(t).map(c=>[c.id, c]));
+  if(!d.hotels.length) return '<p class="hint">Add the hotels first (Edit trip setup), then group the guests into rooms here.</p>';
+  const over = new Set(clOverRooms(t).map(o=>o.group.id));
+  const groups = d.roomGroups.filter(g=>g.members.some(id=>ids.has(id)));
+  const unassigned = clPaxList(t).filter(c=>!clGroupOf(d, c.id));
+  const head = d.hotels.map((h,i)=>`<th>${'①②③④⑤⑥⑦⑧⑨⑩'[i] || (i+1)} ${esc(clHotelLabel(h))}<div class="cl-sd-s" style="text-transform:none;font-weight:500;">${esc([h.city, clHotelDates(h)].filter(Boolean).join(' · '))}</div></th>`).join('');
+  const typeSel = g => `<select class="cl-in" data-rg-type data-gid="${esc(g.id)}" ${dis}><option value="">—</option>${CL_ROOM_TYPES.map(x=>`<option ${g.type===x?'selected':''}>${x}</option>`).join('')}</select>`;
+  const rows = groups.map(g=>{
+    const stays = clStaysOf(d, g), names = g.members.map(id=>cmap.get(id)).filter(Boolean).map(c=>esc(c.name)).join(' · ');
+    const cells = d.hotels.map(h=> stays.includes(h) ? `<td><input class="cl-in rg-no ${String((g.rooms||{})[h.id]||'').trim()?'':'is-empty'}" data-rg-room data-gid="${esc(g.id)}" data-hid="${esc(h.id)}" value="${esc((g.rooms||{})[h.id]||'')}" placeholder="room no." ${dis}></td>` : '<td class="cust-sub">not staying</td>').join('');
+    const miss = stays.filter(h=>!String((g.rooms||{})[h.id]||'').trim());
+    const flags = (miss.length ? `<span class="cl-bd bad">⚠ no room at ${esc(miss.map(h=>clHotelLabel(h)).join(', '))}</span>` : '') + (over.has(g.id) ? '<span class="cl-bd bad">Too many guests</span>' : '') + (Array.isArray(g.stays) ? '<span class="cl-bd mute">some stays only</span>' : '');
+    return `<tr data-gid="${esc(g.id)}"><td><span class="rg ${clGroupColor(d, g)}">${esc(g.name)}</span></td><td>${typeSel(g)}</td><td>${names}</td>${cells}<td>${flags}</td><td>${can?`<button type="button" class="btn btn-ghost btn-sm" data-rg-edit="${esc(g.id)}" title="Edit guests, type and stays">✎</button> <button type="button" class="cl-x" data-rg-del="${esc(g.id)}" title="Delete this room group">✕</button>`:''}</td></tr>`;
   }).join('');
+  const un = unassigned.length ? `<div class="cl-un"><b>Not in a room (${unassigned.length}):</b> ${unassigned.map(c=>`<span class="cl-unp">${esc(c.name)}${can && groups.length ? ` <select class="cl-in" data-rg-addto data-pid="${esc(c.id)}" aria-label="Add ${esc(c.name)} to a room group"><option value="">Add to…</option>${groups.map(g=>`<option value="${esc(g.id)}">${esc(g.name)}</option>`).join('')}</select>` : ''}</span>`).join('')}</div>` : '';
+  const exps = d.hotels.map(h=>`<div class="cl-rx"><b>${esc(clHotelLabel(h))}</b> rooming list ${clExpBtns(`data-cl-rexp data-hid="${esc(h.id)}"`)}</div>`).join('');
+  return `<div class="cl-fcard"><div class="cl-fc-h"><div class="cl-exps">${can?'<button type="button" class="btn btn-gold btn-sm" data-rg-new>＋ New room group</button><button type="button" class="btn btn-ghost btn-sm" data-rg-auto title="Pairs the guests who are not in a room yet, 2 by 2 (family / group members first)">⚡ Auto-pair unassigned</button>':''}<input type="search" class="cl-in" id="rg-find" placeholder="🔍 Find a guest" style="max-width:180px;"></div></div>
+    ${groups.length ? `<div class="cl-scroll"><table class="cl-mini cl-rg"><thead><tr><th>Group</th><th>Type</th><th>Guests (as per passport)</th>${head}<th></th><th></th></tr></thead><tbody>${rows}</tbody></table></div>` : '<p class="hint" style="margin:10px 0 0;">No room groups yet. Use “New room group”, or “Auto-pair unassigned”.</p>'}
+    ${un}</div><div class="cl-fcard">${exps}</div>`;
 }
-function clChecklistTabHTML(t){
-  const d = clDoc(t), px = clPaxList(t); if(!px.length) return '<p class="hint">No passengers yet.</p>';
-  const rows = px.map(c=>({ c, m: clMissing(c, d.pax[c.id]) })).sort((a,b)=>b.m.length - a.m.length || (a.c.name||'').localeCompare(b.c.name||''));
-  const todo = rows.filter(x=>x.m.length);
-  return `<p class="hint" style="margin:0 0 8px;">${todo.length ? `<b>${todo.length}</b> passenger${todo.length>1?'s':''} still need something.` : '🎉 Everyone has a hotel, room and flights.'} Self-purchase passengers only need a hotel and room.</p>
-    <table class="cl-mini"><thead><tr><th>Passenger</th><th>Ticket by</th><th>Still needed</th></tr></thead><tbody>${rows.map(({c,m})=>`<tr><td>${esc(c.name)}</td><td>${esc(CL_TK_LABEL[clTicketOf(c, d.pax[c.id]||{})])}</td><td>${m.length ? m.map(x=>`<span class="cl-bd bad">${x}</span>`).join(' ') : '<span class="cl-bd good">✓ Ready</span>'}</td></tr>`).join('')}</tbody></table>`;
+// ---- window: create / edit a room group ----
+let clRg = null;
+function clRgModalHTML(t){
+  const d = clDoc(t), m = clRg, g = m.gid ? d.roomGroups.find(x=>x.id===m.gid) : null;
+  const px = clPaxList(t), pool = px.filter(c=>m.members.has(c.id) || !clGroupOf(d, c.id));
+  const stays = m.stays;   // null = every hotel
+  const hasStay = h => !stays || stays.has(h.id);
+  return `<div class="cl-modal-bg" id="cl-rg-bg"><div class="cl-modal" style="max-width:640px;" role="dialog" aria-label="Room group"><div class="cl-modal-h"><h3>${g ? 'Edit ' + esc(g.name) : 'Put in the same room'}</h3></div>
+    <p class="hint" style="margin:4px 0 10px;">The guests share this room in every hotel they stay at. Type the room number for each hotel (you can also do it later in the Rooming tab).</p>
+    <div class="cl-lrow cl-flight"><label>Group name<input id="rg-name" value="${esc(m.name)}"></label><label>Room type<select id="rg-type" class="cl-in"><option value="">Auto (by number of guests)</option>${CL_ROOM_TYPES.map(x=>`<option ${m.type===x?'selected':''}>${x}</option>`).join('')}</select></label></div>
+    <div class="cl-sd-sec"><h5>Guests</h5><div class="cl-rg-pool">${pool.length ? pool.map(c=>{ const og = clGroupOf(d, c.id); return `<label><input type="checkbox" data-rgm-pick="${esc(c.id)}" ${m.members.has(c.id)?'checked':''}> ${esc(c.name)}${og && og.id!==m.gid ? ` <span class="cust-sub">(now in ${esc(og.name)} — will move)</span>` : ''}</label>`; }).join('') : '<span class="hint">Everyone is already in a room.</span>'}</div></div>
+    ${selectedInOther(t, m) }
+    <div class="cl-sd-sec"><h5>Hotels &amp; room numbers</h5>${d.hotels.length ? d.hotels.map(h=>`<div class="cl-lrow"><label style="flex:0 0 22px;"><input type="checkbox" data-rgs-pick="${esc(h.id)}" ${hasStay(h)?'checked':''} title="Staying at this hotel"></label><span style="flex:1;font-size:13px;"><b>${esc(clHotelLabel(h))}</b> <span class="cust-sub">${esc(clHotelDates(h))}</span></span><input data-rgr-hotel="${esc(h.id)}" value="${esc((m.rooms||{})[h.id]||'')}" placeholder="Room no." style="max-width:140px;"></div>`).join('') : '<p class="hint">No hotels yet — add them in Edit trip setup.</p>'}<p class="hint" style="margin:2px 0 0;">Untick a hotel if this group only stays at some of them.</p></div>
+    <div class="row" style="display:flex;justify-content:flex-end;gap:10px;margin-top:12px;"><button type="button" class="btn btn-ghost btn-sm" data-rg-cancel>Cancel</button><button type="button" class="btn btn-gold btn-sm" data-rg-save>${g ? 'Save' : 'Create room group'}</button></div></div></div>`;
+}
+function selectedInOther(){ return ''; }
+function clRgOpen(t, opts){
+  const d = clDoc(t), g = opts.gid ? d.roomGroups.find(x=>x.id===opts.gid) : null;
+  clRg = g ? { gid:g.id, name:g.name, type:g.type||'', members:new Set(g.members), stays: Array.isArray(g.stays) ? new Set(g.stays) : null, rooms:{ ...(g.rooms||{}) } }
+           : { gid:'', name: clNextGroupName(d), type:'', members:new Set(opts.members||[]), stays:null, rooms:{} };
+  document.getElementById('cl-rg-host').innerHTML = clRgModalHTML(t);
+}
+function clRgClose(){ clRg = null; const h = document.getElementById('cl-rg-host'); if(h) h.innerHTML = ''; }
+function clRgSave(t){
+  const d = clDoc(t), m = clRg; if(!m) return;
+  const members = [...document.querySelectorAll('#cl-rg-host [data-rgm-pick]')].filter(x=>x.checked).map(x=>x.dataset.rgmPick);
+  if(!members.length){ showToast('Tick at least one guest'); return; }
+  const picked = [...document.querySelectorAll('#cl-rg-host [data-rgs-pick]')], all = picked.length && picked.every(x=>x.checked);
+  const stays = all || !picked.length ? null : picked.filter(x=>x.checked).map(x=>x.dataset.rgsPick);
+  const rooms = {}; document.querySelectorAll('#cl-rg-host [data-rgr-hotel]').forEach(x=>{ const v = x.value.trim(); if(v) rooms[x.dataset.rgrHotel] = v; });
+  const name = (document.getElementById('rg-name').value || '').trim() || clNextGroupName(d);
+  let type = document.getElementById('rg-type').value; if(!type) type = ({1:'Single',2:'Twin',3:'Triple',4:'Quad'})[members.length] || '';
+  d.roomGroups.forEach(g=>{ if(g.id!==m.gid) g.members = g.members.filter(id=>!members.includes(id)); });
+  let g = m.gid ? d.roomGroups.find(x=>x.id===m.gid) : null;
+  if(!g){ g = { id: clNewId('g'), name, type, members:[], rooms:{}, stays:null }; d.roomGroups.push(g); }
+  Object.assign(g, { name, type, members, rooms, stays });
+  d.roomGroups = d.roomGroups.filter(x=>x.members.length);
+  clSaveGroups(t); clRgClose(); clAfterRooming(t);
+}
+function clAutoPair(t){
+  const d = clDoc(t), un = clPaxList(t).filter(c=>!clGroupOf(d, c.id)).sort((a,b)=>String(a.groupName||'~').localeCompare(String(b.groupName||'~')) || (a.name||'').localeCompare(b.name||''));
+  if(!un.length){ showToast('Everyone is already in a room'); return; }
+  let n = 0; for(let i=0;i<un.length;i+=2){ const ms = un.slice(i, i+2).map(c=>c.id); d.roomGroups.push({ id: clNewId('g'), name: clNextGroupName(d), type: ms.length===2 ? 'Twin' : 'Single', members: ms, rooms:{}, stays:null }); n++; }
+  clSaveGroups(t); clAfterRooming(t); showToast(`Created ${n} room group${n>1?'s':''} — please check the pairs`);
+}
+// After any room change: refresh the cards / warnings and the visible tab.
+function clAfterRooming(t){
+  clRefreshFrame(t);
+  const body = document.getElementById('cl-tabbody-host');
+  if(body && clTab === 'rooming') body.innerHTML = clRoomingTabHTML(t);
+  else if(clTab === 'list'){ clRefreshTable(t); }
+  clAfterChange(t);
+}
+let clRoomTimer = null;
+function clDeferRoomingRefresh(t, tries){
+  clearTimeout(clRoomTimer);
+  clRoomTimer = setTimeout(()=>{
+    if(document.querySelector(':active') && (tries||0) < 20){ clDeferRoomingRefresh(t, (tries||0)+1); return; }
+    const a = document.activeElement; if(a && a.matches && a.matches('#cl-tabbody-host input,#cl-tabbody-host select') && a.matches('[data-rg-room]')){ clDeferRoomingRefresh(t, 30); return; }
+    if(clTab === 'rooming' && document.getElementById('cl-tabbody-host')) document.getElementById('cl-tabbody-host').innerHTML = clRoomingTabHTML(t);
+  }, 150);
 }
 function clTabBodyHTML(t){
   if(clTab==='flights') return clFlightsTabHTML(t);
   if(clTab==='hotels') return clHotelsTabHTML(t);
   if(clTab==='rooming') return clRoomingTabHTML(t);
-  if(clTab==='checklist') return clChecklistTabHTML(t);
   return `<div id="cl-ctl-host">${clControlsHTML(t)}</div><div id="cl-table-host">${clTableHTML(t)}</div>`;
 }
 // Refresh everything around the table (cards, side panel, warning bar, tab counts, read-only tabs) — none of it holds an input.
@@ -4035,7 +4184,7 @@ function clRefreshFrame(t){
     if(el.dataset.h === undefined){ const tmp = document.createElement('div'); tmp.innerHTML = html; if(tmp.innerHTML === el.innerHTML){ el.dataset.h = html; return; } }
     el.innerHTML = html; el.dataset.h = html; };
   put('cl-kpi-host', clKpiHTML(t)); put('cl-banner-host', clBannerHTML(t)); put('cl-side-host', clSideHTML(t)); put('cl-tabs-host', clTabsHTML(t));
-  if(clTab !== 'list') put('cl-tabbody-host', clTabBodyHTML(t));
+  if(clTab !== 'list' && clTab !== 'rooming') put('cl-tabbody-host', clTabBodyHTML(t));   // Rooming holds inputs: it is refreshed on blur instead
 }
 
 // ---- exports: rooming list per hotel, flight manifest per flight (Excel / PDF / copy as text) ----
@@ -4081,7 +4230,7 @@ async function clOutput(fmt, t, o){
 }
 
 function clBlockHTML(t){
-  if(clTripId !== t.id){ clTripId = t.id; clFilter = { q:'', hotel:'', to:'', ret:'', prog:'', ticket:'', status:'' }; clPage = 1; clSort = { key:'', dir:1 }; clGroup = ''; clMore = false; clSel.clear(); }
+  if(clTripId !== t.id){ clTripId = t.id; clFilter = { q:'', hotel:'', to:'', ret:'', prog:'', ticket:'', status:'' }; clPage = 1; clSort = { key:'', dir:1 }; clGroup = ''; clMore = false; clSel.clear(); clRg = null; clTab = 'list'; }
   clLastOps[t.id] = opsKey(t);
   const pr = clProgress(t);
   const prog = pr.total ? `${pr.done} of ${pr.total} done` : 'no passengers yet';
@@ -4094,9 +4243,9 @@ function clBlockHTML(t){
     </div>` : '';
   const head = `<div class="cl-head"><button type="button" class="cl-toggle" data-cl-toggle aria-expanded="${clOpen}"><span class="cl-caret">${clOpen?'▾':'▸'}</span> Operations checklist <span class="cl-prog" id="cl-prog">${prog}</span><span class="cl-meter" aria-hidden="true"><i id="cl-meter-i" style="width:${pct}%"></i></span></button>${tools}</div>`;
   if(!clOpen) return `<div class="cl-wrap" id="ops-cl">${head}</div>`;
-  return `<div class="cl-wrap ${clFull?'full':''}" id="ops-cl">${head}<div id="cl-setup-host">${clSetup?clSetupWinHTML(t):''}</div>
+  return `<div class="cl-wrap ${clFull?'full':''}" id="ops-cl">${head}<div id="cl-setup-host">${clSetup?clSetupWinHTML(t):''}</div><div id="cl-rg-host">${clRg ? clRgModalHTML(t) : ''}</div>
     <div id="cl-kpi-host">${clKpiHTML(t)}</div><div id="cl-banner-host">${clBannerHTML(t)}</div>
-    <div class="cl-layout"><div class="cl-main"><div id="cl-tabs-host">${clTabsHTML(t)}</div><div id="cl-tabbody-host">${clTabBodyHTML(t)}</div></div><aside class="cl-side" id="cl-side-host">${clSideHTML(t)}</aside></div>
+    <div class="cl-layout ${clSideHide?'no-side':''}"><div class="cl-main"><div id="cl-tabs-host">${clTabsHTML(t)}</div><div id="cl-tabbody-host">${clTabBodyHTML(t)}</div></div><aside class="cl-side" id="cl-side-host" ${clSideHide?'hidden':''}>${clSideHTML(t)}</aside></div>
     ${clTab==='list' ? clBulkHTML(t) : ''}</div>`;
 }
 function clRefreshTable(t){
@@ -4178,6 +4327,20 @@ function bindChecklist(){
     if(q('[data-cl-setup]')){ clSetup = !clSetup; render(); return; }
     if((b = q('[data-cl-tab]'))){ clTab = b.dataset.clTab; clRefreshFrameTabs(t); return; }
     if(q('[data-cl-shownoroom]')){ clTab = 'list'; clFilter.status = 'noroom'; clPage = 1; render(); return; }
+    if(q('[data-cl-sidehide]')){ clSideHide = !clSideHide; clRefreshFrameTabs(t); return; }
+    if((b = q('[data-cl-quick]'))){ const k = b.dataset.clQuick; clPage = 1; clTab = 'list'; clFilter.status = clFilter.status===k ? '' : (k==='self' ? clFilter.status : k); if(k==='self') clFilter.ticket = clFilter.ticket==='Self' ? '' : 'Self'; clRefreshControls(t); clRefreshTable(t); return; }
+    if(q('[data-cl-gotoroom]')){ clTab = 'rooming'; clRefreshFrameTabs(t); return; }
+    if(q('[data-rg-cancel]')){ clRgClose(); return; }
+    if(q('[data-rg-save]')){ clRgSave(t); return; }
+    if(q('[data-rg-new]')){ if(can) clRgOpen(t, {}); return; }
+    if(q('[data-rg-auto]')){ if(can) clAutoPair(t); return; }
+    if(q('[data-cl-pairroom]')){ const ids = clSelectedVisible(t); if(!ids.length){ showToast('Tick the guests first'); return; } clRgOpen(t, { members: ids }); return; }
+    if((b = q('[data-rg-edit]'))){ if(can) clRgOpen(t, { gid: b.dataset.rgEdit }); return; }
+    if((b = q('[data-rg-del]'))){
+      if(!can) return; const d = clDoc(t), g = d.roomGroups.find(x=>x.id===b.dataset.rgDel); if(!g) return;
+      if(!confirm('Delete ' + g.name + '? Its guests will become "not assigned".')) return;
+      d.roomGroups = d.roomGroups.filter(x=>x!==g); clSaveGroups(t); clAfterRooming(t); return;
+    }
     if((b = q('[data-cl-page]'))){ clPage += Number(b.dataset.clPage); clRefreshTable(t); return; }
     if((b = q('[data-cl-rexp]'))){ clOutput(b.dataset.fmt, t, clRoomingData(t, b.dataset.hid)); return; }
     if((b = q('[data-cl-mexp]'))){ clOutput(b.dataset.fmt, t, clManifestData(t, b.dataset.key, b.dataset.fid)); return; }
@@ -4213,10 +4376,10 @@ function bindChecklist(){
       const ids = clSelectedVisible(t);
       if(!ids.length){ showToast('Tick the passengers first'); return; }
       const fields = {};
-      ['roomNumber','toLuggage','retLuggage'].forEach(k=>{ const el = document.getElementById('cl-b-'+k); if(el && el.value.trim()) fields[k] = el.value.trim(); });
+      ['toLuggage','retLuggage'].forEach(k=>{ const el = document.getElementById('cl-b-'+k); if(el && el.value.trim()) fields[k] = el.value.trim(); });
       if(!Object.keys(fields).length){ showToast('Fill in at least one box to apply'); return; }
       clSetPax(t, ids, fields);
-      ['roomNumber','toLuggage','retLuggage'].forEach(k=>{ const el = document.getElementById('cl-b-'+k); if(el) el.value = ''; });
+      ['toLuggage','retLuggage'].forEach(k=>{ const el = document.getElementById('cl-b-'+k); if(el) el.value = ''; });
       showToast('Updated ' + ids.length + ' passenger' + (ids.length>1?'s':''));
       clRefreshTable(t); clAfterChange(t); return;
     }
@@ -4224,6 +4387,7 @@ function bindChecklist(){
       const key = b.dataset.clAdd, d = clDoc(t);
       d[key].push(key==='hotels' ? { id: clNewId('h'), name:'', city:'', checkIn:'', checkOut:'' } : { id: clNewId('f'), airline:'', ref:'', ticketRef:'', route:'', departure:'', arrival:'' });
       clQueueList(t, key);
+      if(key==='hotels') clRecompute(t);
       document.getElementById('cl-setup-host').innerHTML = clSetupWinHTML(t);
       const last = document.querySelectorAll(`#cl-setup-host [data-cl-list="${key}"]`); const target = last[last.length - (key==='hotels' ? 4 : 6)]; if(target) target.focus();
       clRefreshControls(t, true); clRefreshTable(t); return;
@@ -4235,12 +4399,16 @@ function bindChecklist(){
       const field = key==='hotels' ? 'hotelId' : key==='flightsTo' ? 'toId' : 'retId';
       const affected = Object.keys(d.pax).filter(pid=>d.pax[pid][field]===id);
       clQueueList(t, key); if(affected.length) clSetPax(t, affected, { [field]: '' });
+      if(key==='hotels'){ d.roomGroups.forEach(g=>{ if(g.rooms) delete g.rooms[id]; if(Array.isArray(g.stays)) g.stays = g.stays.filter(x=>x!==id); }); clSaveGroups(t); }
       document.getElementById('cl-setup-host').innerHTML = clSetupWinHTML(t); clRefreshControls(t, true); clRefreshTable(t); clAfterChange(t);
     }
   });
   root.addEventListener('change', e=>{
     const el = e.target;
     if(el.matches('[data-cl-filter]')){ clPage = 1; clFilter[el.dataset.clFilter] = el.value; clRefreshTable(t); clRefreshControls(t); return; }
+    if(el.matches('[data-rg-type]')){ if(!can) return; const g = clDoc(t).roomGroups.find(x=>x.id===el.dataset.gid); if(g){ g.type = el.value; clSaveGroups(t); clAfterRooming(t); } return; }
+    if(el.matches('[data-rg-addto]')){ if(!can || !el.value) return; const d = clDoc(t), g = d.roomGroups.find(x=>x.id===el.value); if(g){ g.members.push(el.dataset.pid); clSaveGroups(t); clAfterRooming(t); } return; }
+    if(el.matches('[data-rg-room]')){ clDeferRoomingRefresh(t); return; }
     if(el.id==='cl-status'){ clPage = 1; clFilter.status = el.value; clRefreshTable(t); clRefreshControls(t); return; }
     if(el.id==='cl-pagesize'){ clPageSize = el.value; clPage = 1; clRefreshTable(t); return; }
     if(el.id==='cl-group'){ clGroup = el.value; clRefreshTable(t); clRefreshControls(t); return; }
@@ -4269,6 +4437,9 @@ function bindChecklist(){
   });
   root.addEventListener('input', e=>{
     const el = e.target;
+    if(el.matches('[data-rg-room]')){ if(!can) return; const g = clDoc(t).roomGroups.find(x=>x.id===el.dataset.gid); if(!g) return; g.rooms = g.rooms || {}; g.rooms[el.dataset.hid] = el.value; clSaveGroups(t); clRefreshFrame(t); clAfterChange(t, false);
+      const cell = el; cell.classList.toggle('is-empty', !el.value.trim()); return; }
+    if(el.id==='rg-find'){ const q = el.value.trim().toLowerCase(); document.querySelectorAll('.cl-rg tbody tr').forEach(tr=>{ tr.style.display = !q || tr.textContent.toLowerCase().includes(q) ? '' : 'none'; }); return; }
     if(el.id==='cl-q'){ clPage = 1; clFilter.q = el.value; const rl = document.getElementById('cl-reset-link'); if(rl) rl.hidden = !clFilterActive(); clRefreshTable(t); return; }
     if(!can) return;
     if(el.matches('input[data-cl-field]')){
@@ -4281,7 +4452,7 @@ function bindChecklist(){
     }
   });
 }
-document.addEventListener('keydown', e=>{ if(e.key==='Escape'){ if(clSetup && document.getElementById('cl-setup-host')){ clSetup = false; render(); } else if(clFull){ clFull = false; render(); } } });
+document.addEventListener('keydown', e=>{ if(e.key==='Escape'){ if(clRg){ clRgClose(); } else if(clSetup && document.getElementById('cl-setup-host')){ clSetup = false; render(); } else if(clFull){ clFull = false; render(); } } });
 // Drag across passenger names to select several at once; Shift+↑/↓ extends the selection from the keyboard.
 document.addEventListener('mousedown', e=>{
   const cell = e.target.closest && e.target.closest('.cl-table td.cl-name, .cl-table td.cl-sel');
@@ -4315,170 +4486,201 @@ document.addEventListener('keydown', e=>{
 // Stored inside the trip's opsChecklist.supplier and saved through the same debounced PATCH.
 // ---------------------------------------------------------------
 let supOpen = false;
-const SUP_DEFAULTS = ['Checkpoint customer','Airport transfer','Activity booking','Hotel booking','Transportation','Meal arrangement','Travel documents'];
+const SUP_DEFAULTS = ['Airport transfer','Transportation','Hotel booking','Activity booking','Meal arrangement'];
 function supReadyDone(t){ const s = (t.opsChecklist||{}).supplier; return !!(s && s.readiness && s.readiness.done); }
+const supKey = n => String(n||'').trim().toLowerCase();
+// Model: s.services = the services this trip needs (in order); s.suppliers = [{ id, name, contact, notes, services:[{ id, label, days, done }] }].
+// A service can sit under several suppliers (e.g. two hotels on different days). Older trips (one line per service) are converted on first open.
 function supDoc(t){
   const d = clDoc(t), s = d.supplier || (d.supplier = {});
-  if(!Array.isArray(s.items)) s.items = SUP_DEFAULTS.map(label=>({ id: clNewId('s'), label, supplier:'', contact:'', notes:'', done:false }));
   s.leadName = s.leadName || ''; s.leadContact = s.leadContact || ''; s.readiness = s.readiness || { done:false };
+  if(!Array.isArray(s.suppliers) || !Array.isArray(s.services)){
+    s.suppliers = []; s.services = [];
+    if(Array.isArray(s.items)){
+      const by = new Map();
+      s.items.forEach(it=>{
+        const label = String(it.label||'').trim(); if(!label) return;
+        if(!s.services.includes(label)) s.services.push(label);
+        const k = supKey(it.supplier); if(!k) return;
+        if(!by.has(k)) by.set(k, { id: clNewId('p'), name: String(it.supplier).trim(), contact:'', notes:'', services:[] });
+        const sp = by.get(k), c = String(it.contact||'').trim();
+        if(c && !sp.contact) sp.contact = c; else if(c && sp.contact !== c) sp.notes += (sp.notes ? ' · ' : '') + label + ': ' + c;
+        if(it.notes) sp.notes += (sp.notes ? ' · ' : '') + it.notes;
+        sp.services.push({ id: it.id || clNewId('v'), label, days:'', done: !!it.done });
+      });
+      s.suppliers = [...by.values()];
+      if(s.suppliers.length && isApproverOrAdmin()) supQueue(t);
+    } else s.services = SUP_DEFAULTS.slice();
+  }
   return s;
 }
-const supItemOk = it => !!(String(it.supplier||'').trim() && String(it.contact||'').trim());
-const supAllDone = s => s.items.length > 0 && s.items.every(i=>i.done);
-function supQueue(t){ const s = supDoc(t); clQueue(t.id, { supplier: { leadName:s.leadName, leadContact:s.leadContact, items:s.items.map(i=>({ ...i })), readiness:{ ...s.readiness } } }); }
-function supRowHTML(it, can){
-  const lock = !it.done && !supItemOk(it);
-  return `<tr data-sup-row="${esc(it.id)}">
-    <td class="sup-c"><input type="checkbox" class="cl-chk ${lock?'is-locked':''}" data-sup-done ${it.done?'checked':''} ${!can||lock?'disabled':''} title="${lock?'Fill in the supplier and contact first':it.done?'Verified':'Mark as verified'}" aria-label="Verified: ${esc(it.label)}"></td>
-    <td><input class="cl-in sup-label" data-sup-f="label" value="${esc(it.label)}" ${can?'':'disabled'} title="Click to rename" aria-label="Checkpoint name"></td>
-    <td><input class="cl-in" data-sup-f="supplier" value="${esc(it.supplier)}" placeholder="Supplier / person" ${can?'':'disabled'}></td>
-    <td><input class="cl-in" data-sup-f="contact" value="${esc(it.contact)}" placeholder="Phone / email" ${can?'':'disabled'}></td>
-    <td><input class="cl-in" data-sup-f="notes" value="${esc(it.notes)}" placeholder="Notes" ${can?'':'disabled'}></td>
-    <td class="sup-c">${can?'<button type="button" class="cl-x" data-sup-del title="Remove this checkpoint">✕</button>':''}</td></tr>`;
+const supOk = sp => !!(String(sp.name||'').trim() && String(sp.contact||'').trim());
+const supEntries = s => s.suppliers.flatMap(sp=>sp.services.map(v=>({ sp, v })));
+const supCovered = (s, label) => s.suppliers.some(sp=>sp.services.some(v=>v.label===label));
+const supUncovered = s => s.services.filter(l=>!supCovered(s, l));
+function supAllDone(s){ const e = supEntries(s); return s.services.length > 0 && e.length > 0 && supUncovered(s).length === 0 && e.every(x=>x.v.done); }
+function supCounts(s){ const e = supEntries(s); return { done: e.filter(x=>x.v.done).length, total: e.length + supUncovered(s).length }; }
+function supQueue(t){ const s = supDoc(t); clQueue(t.id, { supplier: { leadName:s.leadName, leadContact:s.leadContact, services: s.services.slice(), suppliers: s.suppliers.map(p=>({ ...p, services: p.services.map(v=>({ ...v })) })), readiness:{ ...s.readiness } } }); }
+function supTripDays(t){ const a = tripStartYmd(t), b = tripEndYmd(t); if(!a || !b) return 0; const n = Math.round((new Date(b+'T00:00:00') - new Date(a+'T00:00:00')) / 86400000) + 1; return n > 0 && n <= 31 ? n : 0; }
+// "Day 1 & 5", "Day 2–3", "1,3-4", "All days" -> [numbers], or null for the whole trip.
+function supParseDays(txt){
+  const x = String(txt||'').toLowerCase().replace(/day/g,'').replace(/\band\b|&|;|\//g, ',').trim();
+  if(!x || /^all/.test(x) || /^whole/.test(x)) return null;
+  const out = new Set();
+  x.split(',').forEach(tok=>{ tok = tok.trim(); const r = /^(\d+)\s*(?:-|–|—|to)\s*(\d+)$/.exec(tok); if(r){ for(let i=+r[1]; i<=+r[2] && i<=60; i++) out.add(i); } else if(/^\d+$/.test(tok)) out.add(+tok); });
+  return out.size ? [...out].sort((a,b)=>a-b) : null;
 }
+function supRanges(nums){ const out = []; let a = null, b = null; nums.forEach(n=>{ if(a === null){ a = b = n; } else if(n === b + 1){ b = n; } else { out.push(a === b ? 'Day ' + a : `Day ${a}–${b}`); a = b = n; } }); if(a !== null) out.push(a === b ? 'Day ' + a : `Day ${a}–${b}`); return out.join(', '); }
 function supHeadMeta(t){
-  const s = supDoc(t), n = s.items.filter(i=>i.done).length;
-  return { text: `${n} of ${s.items.length} verified`, pill: s.readiness.done ? '<span class="pill s-Ready">✓ Readiness confirmed</span>' : '<span class="pill s-Ongoing"><span class="bang">!</span> Readiness Check pending</span>' };
+  const s = supDoc(t), c = supCounts(s);
+  return { text: `${c.done} of ${c.total} verified`, pill: s.readiness.done ? '<span class="pill s-Ready">✓ Readiness confirmed</span>' : '<span class="pill s-Ongoing"><span class="bang">!</span> Readiness Check pending</span>' };
 }
-// ---- grouped by supplier: one line per supplier, expand it to edit its services ----
-let supSortDir = 1; const supExpand = new Set();
-const supKey = n => String(n||'').trim().toLowerCase();
-function supGroups(t){
-  const s = supDoc(t), m = new Map();
-  s.items.forEach(it=>{ const k = supKey(it.supplier); if(!m.has(k)) m.set(k, { key:k, name:String(it.supplier||'').trim(), items:[] }); m.get(k).items.push(it); });
-  return [...m.values()].sort((a,b)=>{ if(!a.key !== !b.key) return a.key ? -1 : 1; return a.name.localeCompare(b.name) * supSortDir; });
+let supView = 'sup', supM = null;
+function supChipHTML(sp, v, can){
+  const lock = !v.done && !supOk(sp);
+  return `<button type="button" class="sup-svc ${v.done?'v':'p'} ${lock?'lock':''}" data-sup-chip="${esc(sp.id)}:${esc(v.id)}" ${can?'':'disabled'} title="${lock?'Fill in the supplier name and contact first':v.done?'Verified — click to undo':'Click to mark as verified'}">${v.done?'✓ ':''}${esc(v.label)}${v.days?`<small>${esc(v.days)}</small>`:''}</button>`;
 }
-function supGroupHeadHTML(g, can){
-  const ok = g.items.filter(i=>i.done).length, n = g.items.length, pct = Math.round(ok / n * 100), open = supExpand.has(g.key);
-  const chips = g.items.map(i=>`<span class="sup-chip ${i.done?'ok':''}">${i.done?'✓ ':''}${esc(i.label)}</span>`).join('');
-  const contact = (g.items.find(i=>String(i.contact||'').trim()) || {}).contact || '';
-  return `<tr class="sup-grp ${open?'open':''}" data-sup-grp="${esc(g.key)}"><td class="sup-c"><button type="button" class="cl-x sup-caret" data-sup-expand="${esc(g.key)}" aria-label="Show services" aria-expanded="${open}">${open?'▾':'▸'}</button></td>
-    <td><b>${g.name ? esc(g.name) : '<i>No supplier yet</i>'}</b></td><td>${chips}</td><td>${contact ? esc(contact) : '<span class="cust-sub">—</span>'}</td>
-    <td style="white-space:nowrap;"><span class="sup-bar"><i style="width:${pct}%"></i></span>${ok}/${n}</td><td>${can ? `<button type="button" class="btn btn-ghost btn-sm" data-sup-expand="${esc(g.key)}">${open?'Close':'Edit'}</button>` : ''}</td></tr>`;
+function supCardHTML(sp, can){
+  const ok = sp.services.filter(v=>v.done).length, n = sp.services.length, pct = n ? Math.round(ok / n * 100) : 0;
+  return `<div class="sup-card2" data-sup-card="${esc(sp.id)}"><div class="cl-fc-h"><div><h4>${esc(sp.name) || '<i>Unnamed supplier</i>'}</h4><span class="cust-sub">${sp.contact ? '📞 ' + esc(sp.contact) : '<b style="color:var(--coral);">No contact yet</b>'}${sp.notes ? ' · ' + esc(sp.notes) : ''}</span></div>
+    <div class="cl-exps"><span class="chip c-y">${ok} of ${n} verified</span><span class="sup-bar"><i style="width:${pct}%"></i></span>${can?`<button type="button" class="btn btn-ghost btn-sm" data-sup-edit="${esc(sp.id)}">✎ Edit</button><button type="button" class="cl-x" data-sup-delsp="${esc(sp.id)}" title="Delete this supplier">✕</button>`:''}</div></div>
+    <div style="margin-top:6px;">${sp.services.map(v=>supChipHTML(sp, v, can)).join('') || '<span class="hint">No services ticked for this supplier.</span>'}</div></div>`;
 }
-function supGroupDetailHTML(g, can){
-  return `<tr class="sup-det" data-sup-det="${esc(g.key)}"><td colspan="6"><table class="cl-table sup-table sup-inner"><thead><tr><th class="sup-c">✓</th><th>Service</th><th>Supplier / name</th><th>Contact</th><th>Notes</th><th></th></tr></thead>
-    <tbody>${g.items.map(i=>supRowHTML(i, can)).join('')}</tbody></table>${can ? `<button type="button" class="btn btn-ghost btn-sm" data-sup-addsvc="${esc(g.key)}" style="margin-top:6px;">＋ Add service</button>` : ''}</td></tr>`;
-}
-function supSummaryHTML(t){
-  const s = supDoc(t), names = new Set(s.items.map(i=>supKey(i.supplier)).filter(Boolean)), ok = s.items.filter(i=>i.done).length, n = s.items.length;
-  return `<div class="sup-sum"><div>Total suppliers<b>${names.size}</b></div><div>Services verified<b>${ok}/${n}</b></div><div>Readiness<b>${n ? Math.round(ok / n * 100) : 0}%</b></div></div>`;
-}
-function supPendingHTML(t){
-  const s = supDoc(t), left = s.items.filter(i=>!i.done);
-  return left.length ? `<b>Services to be confirmed (${left.length}):</b> ${left.map(i=>esc(i.label) + (i.supplier ? ' <span class="cust-sub">(' + esc(i.supplier) + ')</span>' : '')).join(' · ')}` : '✓ All services are verified.';
+function supByServiceHTML(t){
+  const s = supDoc(t), n = supTripDays(t);
+  const rows = s.services.map(label=>{
+    const ent = s.suppliers.map((sp,i)=>({ sp, i, v: sp.services.find(v=>v.label===label) })).filter(x=>x.v);
+    const days = ent.map(x=>({ ...x, set: supParseDays(x.v.days) }));
+    let strip = '', note = '';
+    if(n){
+      const cells = []; let miss = [];
+      for(let d=1; d<=n; d++){ const hit = days.find(x=>!x.set || x.set.includes(d)); cells.push(hit ? `<i class="sup-c${hit.i % 5}" title="${esc(hit.sp.name)}">${esc(String(hit.sp.name).split(/\s+/)[0].slice(0,9) || '?')}</i>` : '<i class="n" title="No supplier">—</i>'); if(!hit) miss.push(d); }
+      strip = `<div class="sup-cov">${cells.join('')}</div>`;
+      if(ent.length && days.some(x=>x.set) && miss.length) note = `<span class="chip c-y">${esc(supRanges(miss))} not covered</span>`;
+    } else strip = ent.map(x=>`${esc(x.sp.name)}${x.v.days ? ' (' + esc(x.v.days) + ')' : ''}`).join(' · ') || '—';
+    const ok = ent.filter(x=>x.v.done).length;
+    const st = !ent.length ? '<span class="chip c-r">⚠ no supplier</span>' : `<span class="chip ${ok===ent.length?'c-g':'c-y'}">${ok===ent.length?'✓ verified':ok+' of '+ent.length+' verified'}</span>`;
+    return `<tr><td><b>${esc(label)}</b></td><td>${strip}</td><td>${st}${note}</td></tr>`;
+  }).join('');
+  return `<div class="cl-scroll"><table class="cl-mini"><thead><tr><th>Service</th><th>${n ? Array.from({length:n},(_,i)=>'Day ' + (i+1)).join(' · ') : 'Suppliers'}</th><th>Status</th></tr></thead><tbody>${rows || '<tr><td colspan="3" class="hint">No services.</td></tr>'}</tbody></table></div>
+    <p class="hint" style="margin:8px 0 0;">Read-only. Days are only checked for suppliers that have days filled in; a day with no supplier shows “—”. Change things from the supplier cards.</p>`;
 }
 function supBodyHTML(t){
-  const s = supDoc(t), can = isApproverOrAdmin(), rd = s.readiness, all = supAllDone(s);
-  const by = rd.done && rd.by ? `Ticked by ${esc(rd.by)}${rd.at ? ' · ' + esc(new Date(rd.at).toLocaleString('en-GB',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:false})) : ''} · untick to reopen` : (all ? 'All services verified — tick to confirm' : 'Tick once all services are verified');
-  const groups = supGroups(t);
+  const s = supDoc(t), can = isApproverOrAdmin(), rd = s.readiness, all = supAllDone(s), c = supCounts(s), un = supUncovered(s);
+  const by = rd.done && rd.by ? `Ticked by ${esc(rd.by)}${rd.at ? ' · ' + esc(new Date(rd.at).toLocaleString('en-GB',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:false})) : ''} · untick to reopen` : (all ? 'All services verified — tick to confirm' : 'Tick once every service is covered and verified');
+  const left = supEntries(s).filter(x=>!x.v.done).length + un.length;
+  const cards = s.suppliers.map(sp=>supCardHTML(sp, can)).join('') || '<p class="hint">No suppliers yet — add one below.</p>';
+  const unHTML = un.length ? `<div class="sup-card2" style="border-color:var(--coral);background:#FFF9F7;"><b style="color:var(--coral);">⚠ Not covered yet (${un.length})</b><div style="margin-top:6px;">${un.map(l=>`<span class="sup-svc x" style="cursor:default;">${esc(l)}${can ? ` <select class="cl-in" data-sup-assign="${esc(l)}" style="padding:1px 4px;font-size:12px;"><option value="">＋ assign to…</option>${s.suppliers.map(sp=>`<option value="${esc(sp.id)}">${esc(sp.name)||'(unnamed)'}</option>`).join('')}</select> <button type="button" class="cl-x" data-sup-rmsvc="${esc(l)}" title="This trip doesn't need this service">✕</button>` : ''}</span>`).join('')}</div><span class="hint" style="margin:4px 0 0;">Assign it to a supplier, or press ✕ if this trip doesn't need it.</span></div>` : '';
   return `<div class="sup-top"><div class="sup-card"><h4>Tour Leader</h4><div class="sup-lead"><label>Name<input class="cl-in" data-sup-lead="leadName" value="${esc(s.leadName)}" placeholder="Name" ${can?'':'disabled'}></label>
       <label>Contact<input class="cl-in" data-sup-lead="leadContact" value="${esc(s.leadContact)}" placeholder="Phone" ${can?'':'disabled'}></label></div></div>
-      <div class="sup-card"><h4>Summary</h4><div id="sup-sum">${supSummaryHTML(t)}</div></div></div>
-    <div class="cl-scroll"><table class="cl-table sup-table sup-main"><thead><tr><th class="sup-c"></th><th class="cl-sortable" data-sup-sort title="Click to sort">Supplier <span class="cl-arrow">${supSortDir>0?'▲':'▼'}</span></th><th>Services covered</th><th>Contact</th><th>Readiness</th><th></th></tr></thead>
-      <tbody id="sup-rows">${groups.map(g=>supGroupHeadHTML(g, can) + (supExpand.has(g.key) ? supGroupDetailHTML(g, can) : '')).join('') || '<tr><td colspan="6" class="hint">No suppliers yet — add one below.</td></tr>'}</tbody></table></div>
-    <div class="sup-foot">${can?'<button type="button" class="btn btn-ghost btn-sm" data-sup-add>＋ Add supplier</button>':''}
-      <span class="hint" style="margin:0;">Services are grouped by the supplier name you type — spell it the same way. Click <b>Edit</b> on a supplier to change its services. A tick stays locked until the supplier and contact are filled in.</span></div>
-    <div class="sup-pend ${all?'ok':''}" id="sup-pend">${supPendingHTML(t)}</div>
-    <div class="sup-foot"><label class="sup-ready ${rd.done?'ok':''}" id="sup-ready"><input type="checkbox" class="cl-chk" data-sup-ready ${rd.done?'checked':''} ${!can||(!rd.done&&!all)?'disabled':''}> <b>Mark as Ready</b> <span class="hint" id="sup-ready-note" style="margin:0;">${by}</span></label></div>`;
+      <div class="sup-card"><h4>Summary</h4><div class="sup-sum"><div>Suppliers<b>${s.suppliers.length}</b></div><div>Services verified<b>${c.done}/${c.total}</b></div><div>Readiness<b>${c.total ? Math.round(c.done / c.total * 100) : 0}%</b></div></div></div></div>
+    <div class="cl-head" style="margin:6px 0 8px;"><div class="sup-vw"><button type="button" class="${supView==='sup'?'on':''}" data-sup-view="sup">By supplier</button><button type="button" class="${supView==='svc'?'on':''}" data-sup-view="svc">By service</button></div>${can?'<button type="button" class="btn btn-gold btn-sm" data-sup-add>＋ Add supplier</button>':''}</div>
+    ${supView==='svc' ? supByServiceHTML(t) : `<p class="hint" style="margin:0 0 8px;">Click a service to mark it verified (green ✓). The small tag is the days it applies to.</p>${cards}`}
+    ${unHTML}
+    <div class="sup-foot"><span class="hint" style="margin:0;">“Mark as Ready” unlocks when every service is covered and every one is verified.${left ? ` <b>${left} left.</b>` : ''}</span>
+      <label class="sup-ready ${rd.done?'ok':''}" id="sup-ready"><input type="checkbox" class="cl-chk" data-sup-ready ${rd.done?'checked':''} ${!can||(!rd.done&&!all)?'disabled':''}> <b>Mark as Ready</b> <span class="hint" id="sup-ready-note" style="margin:0;">${by}</span></label></div>
+    <div id="sup-modal-host">${supM ? supModalHTML(t) : ''}</div>`;
 }
 function supBlockHTML(t){
   const m = supHeadMeta(t);
   return `<div class="cl-wrap sup-wrap" id="ops-sup"><div class="cl-head"><button type="button" class="cl-toggle" data-sup-toggle aria-expanded="${supOpen}"><span class="cl-caret">${supOpen?'▾':'▸'}</span> Supplier Readiness <span class="cl-prog" id="sup-prog">${m.text}</span></button><span id="sup-pill">${m.pill}</span></div>${supOpen ? `<div id="sup-body">${supBodyHTML(t)}</div>` : ''}</div>`;
 }
-// Refresh just the bits that depend on the ticks (locks, counts, pill, readiness box) without touching the inputs.
-function supSync(t){
-  const s = supDoc(t), can = isApproverOrAdmin(), m = supHeadMeta(t);
-  const p = document.getElementById('sup-prog'); if(p) p.textContent = m.text;
-  const pl = document.getElementById('sup-pill'); if(pl) pl.innerHTML = m.pill;
-  s.items.forEach(it=>{
-    const tr = document.querySelector(`#sup-rows tr[data-sup-row="${it.id}"]`); const cb = tr && tr.querySelector('[data-sup-done]'); if(!cb) return;
-    const lock = !it.done && !supItemOk(it);
-    cb.checked = !!it.done; cb.disabled = !can || lock; cb.classList.toggle('is-locked', lock);
-    cb.title = lock ? 'Fill in the supplier and contact first' : it.done ? 'Verified' : 'Mark as verified';
-  });
-  const all = supAllDone(s), rb = document.querySelector('[data-sup-ready]');
-  if(rb){ rb.checked = !!s.readiness.done; rb.disabled = !can || (!s.readiness.done && !all); }
-  const lab = document.getElementById('sup-ready'); if(lab) lab.classList.toggle('ok', !!s.readiness.done);
-  const sm = document.getElementById('sup-sum'); if(sm) sm.innerHTML = supSummaryHTML(t);
-  const pe = document.getElementById('sup-pend'); if(pe){ pe.innerHTML = supPendingHTML(t); pe.classList.toggle('ok', all); }
-  const gm = new Map(supGroups(t).map(g=>[g.key, g]));
-  document.querySelectorAll('#sup-rows tr.sup-grp').forEach(tr=>{ const g = gm.get(tr.dataset.supGrp); if(g) tr.outerHTML = supGroupHeadHTML(g, can); });
-  const note = document.getElementById('sup-ready-note');
-  if(note){ const rd = s.readiness; note.textContent = rd.done && rd.by ? `Ticked by ${rd.by}${rd.at ? ' · ' + new Date(rd.at).toLocaleString('en-GB',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:false}) : ''} · untick to reopen` : (all ? 'All services verified — tick to confirm' : 'Tick once all services are verified'); }
+function supModalHTML(t){
+  const s = supDoc(t), m = supM, n = supTripDays(t);
+  const dl = ['All days'].concat(Array.from({length:n},(_,i)=>'Day ' + (i+1))).map(x=>`<option value="${x}">`).join('');
+  return `<div class="cl-modal-bg"><div class="cl-modal" style="max-width:680px;" role="dialog" aria-label="Supplier"><div class="cl-modal-h"><h3>${m.id ? 'Edit supplier' : 'Add supplier'}</h3></div>
+    <div class="cl-lrow cl-flight"><label>Supplier name<input id="sm-name" value="${esc(m.name)}" placeholder="e.g. Bromo Trans &amp; Tours"></label><label>Contact (phone / email)<input id="sm-contact" value="${esc(m.contact)}" placeholder="+62 …"></label></div>
+    <div class="cl-sd-sec"><h5>Services this supplier covers</h5>
+      <table class="cl-mini"><thead><tr><th></th><th>Service</th><th>Days it applies to <span class="cust-sub" style="text-transform:none;">(blank = whole trip)</span></th></tr></thead><tbody>${s.services.map(l=>{ const r = m.rows[l] || { on:false, days:'' }; const others = s.suppliers.filter(sp=>sp.id!==m.id && sp.services.some(v=>v.label===l)); return `<tr><td><input type="checkbox" data-sm-on="${esc(l)}" ${r.on?'checked':''}></td><td><b>${esc(l)}</b>${others.length?` <span class="cust-sub">(also with ${esc(others.map(o=>o.name).join(', '))})</span>`:''}</td><td><input class="cl-in" list="sm-days" data-sm-days="${esc(l)}" value="${esc(r.days)}" placeholder="All days" style="min-width:150px;"></td></tr>`; }).join('')}</tbody></table><datalist id="sm-days">${dl}</datalist>
+      <div class="cl-lrow" style="margin-top:6px;"><input id="sm-newsvc" list="sm-svc-dl" placeholder="Add another service…" style="max-width:240px;"><datalist id="sm-svc-dl"><option value="Checkpoint customer"><option value="Travel documents"></datalist><button type="button" class="btn btn-ghost btn-sm" data-sm-addsvc>＋ Add</button></div></div>
+    <label style="display:block;margin-top:8px;font-size:12px;font-weight:600;color:var(--navy);">Notes<input id="sm-notes" class="cl-in" style="width:100%;font-weight:400;" value="${esc(m.notes)}" placeholder="Driver, meeting point, special arrangements…"></label>
+    <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:12px;"><button type="button" class="btn btn-ghost btn-sm" data-sm-cancel>Cancel</button><button type="button" class="btn btn-gold btn-sm" data-sm-save>Save supplier</button></div></div></div>`;
 }
-// Rebuild the supplier table (e.g. after a supplier name changed and the service moves to another group), keeping the cursor.
+function supModalRead(){
+  if(!supM) return; const g = id => document.getElementById(id);
+  if(g('sm-name')){ supM.name = g('sm-name').value; supM.contact = g('sm-contact').value; supM.notes = g('sm-notes').value; }
+  document.querySelectorAll('[data-sm-on]').forEach(el=>{ const l = el.dataset.smOn; supM.rows[l] = supM.rows[l] || { on:false, days:'' }; supM.rows[l].on = el.checked; });
+  document.querySelectorAll('[data-sm-days]').forEach(el=>{ const l = el.dataset.smDays; supM.rows[l] = supM.rows[l] || { on:false, days:'' }; supM.rows[l].days = el.value; });
+}
+function supOpenModal(t, id){
+  const s = supDoc(t), sp = id ? s.suppliers.find(x=>x.id===id) : null; const rows = {};
+  s.services.forEach(l=>{ const v = sp ? sp.services.find(x=>x.label===l) : null; rows[l] = { on: sp ? !!v : SUP_DEFAULTS.includes(l), days: v ? (v.days||'') : '' }; });
+  supM = sp ? { id:sp.id, name:sp.name, contact:sp.contact, notes:sp.notes||'', rows } : { id:'', name:'', contact:'', notes:'', rows };
+  supRerender(t);
+}
+function supSaveModal(t){
+  supModalRead(); const s = supDoc(t), m = supM; if(!m) return;
+  if(!m.name.trim()){ showToast('Type the supplier name'); return; }
+  let sp = m.id ? s.suppliers.find(x=>x.id===m.id) : null;
+  if(!sp){ sp = { id: clNewId('p'), name:'', contact:'', notes:'', services:[] }; s.suppliers.push(sp); }
+  sp.name = m.name.trim(); sp.contact = m.contact.trim(); sp.notes = m.notes.trim();
+  const keep = [];
+  s.services.forEach(l=>{ const r = m.rows[l]; if(!r || !r.on) return; const old = sp.services.find(v=>v.label===l); keep.push(old ? Object.assign(old, { days: r.days.trim() }) : { id: clNewId('v'), label:l, days: r.days.trim(), done:false }); });
+  sp.services = keep;
+  if(!supOk(sp)) sp.services.forEach(v=>{ v.done = false; });
+  if(s.readiness.done && !supAllDone(s)) s.readiness = { done:false };
+  supM = null; supQueue(t); supRerender(t); clAfterChange(t);
+}
+// Rebuild the supplier section (keeps the Tour Leader box focus untouched while typing).
 function supRerender(t){
   const host = document.getElementById('sup-body'); if(!host) return;
-  const a = document.activeElement, row = a && a.closest && a.closest('tr[data-sup-row]'), f = a && a.dataset && (a.dataset.supF || a.dataset.supLead);
-  const keep = row && f && a.dataset.supF ? { id: row.dataset.supRow, f } : null, pos = keep && a.selectionStart != null ? a.selectionStart : null;
-  host.innerHTML = supBodyHTML(t); supSync(t);
-  if(keep){ const el = document.querySelector(`#sup-rows tr[data-sup-row="${keep.id}"] [data-sup-f="${keep.f}"]`); if(el){ el.focus(); try{ if(pos != null) el.setSelectionRange(pos, pos); }catch(_){} } }
+  host.innerHTML = supBodyHTML(t);
+  const m = supHeadMeta(t); const p = document.getElementById('sup-prog'); if(p) p.textContent = m.text; const pl = document.getElementById('sup-pill'); if(pl) pl.innerHTML = m.pill;
 }
-let supRrTimer = null;
-function supDeferRerender(t, tries){
-  clearTimeout(supRrTimer);
-  supRrTimer = setTimeout(()=>{
-    if(document.querySelector(':active') && (tries||0) < 20){ supDeferRerender(t, (tries||0)+1); return; }
-    if(document.getElementById('sup-body')) supRerender(t);
-  }, 150);
-}
+const supSync = supRerender;
 function bindSupplier(){
   const root = document.getElementById('ops-sup'); if(!root) return;
   const t = trips.find(x=>x.id===view.tripId); if(!t) return;
   const can = isApproverOrAdmin();
   root.addEventListener('click', e=>{
-    if(e.target.closest('[data-sup-toggle]')){ supOpen = !supOpen; render(); return; }
-    if(e.target.closest('[data-sup-sort]')){ supSortDir = -supSortDir; supRerender(t); return; }
-    const exp = e.target.closest('[data-sup-expand]');
-    if(exp){ if(!can) return; const k = exp.dataset.supExpand; supExpand.has(k) ? supExpand.delete(k) : supExpand.add(k); supRerender(t); return; }
+    const q = x => e.target.closest(x);
+    if(q('[data-sup-toggle]')){ supOpen = !supOpen; render(); return; }
+    let b;
+    if((b = q('[data-sup-view]'))){ supView = b.dataset.supView; supRerender(t); return; }
     if(!can) return;
     const s = supDoc(t);
-    const asv = e.target.closest('[data-sup-addsvc]');
-    if(asv){
-      const k = asv.dataset.supAddsvc, g = supGroups(t).find(x=>x.key===k);
-      s.items.push({ id: clNewId('s'), label:'New service', supplier: g ? g.name : '', contact: g && g.items[0] ? g.items[0].contact : '', notes:'', done:false });
-      s.readiness.done = false; supQueue(t); supExpand.add(k); supRerender(t); clAfterChange(t);
-      const labs = document.querySelectorAll('.sup-det[data-sup-det="' + k.replace(/"/g,'') + '"] .sup-label'); const l = labs[labs.length-1]; if(l){ l.focus(); l.select(); } return;
+    if(q('[data-sup-add]')){ supOpenModal(t, ''); return; }
+    if((b = q('[data-sup-edit]'))){ supOpenModal(t, b.dataset.supEdit); return; }
+    if(q('[data-sm-cancel]')){ supM = null; supRerender(t); return; }
+    if(q('[data-sm-save]')){ supSaveModal(t); return; }
+    if(q('[data-sm-addsvc]')){
+      supModalRead(); const el = document.getElementById('sm-newsvc'), l = (el.value||'').trim();
+      if(!l) return; if(!s.services.includes(l)){ s.services.push(l); supQueue(t); }
+      supM.rows[l] = { on:true, days:'' }; supRerender(t); return;
     }
-    if(e.target.closest('[data-sup-add]')){
-      s.items.push({ id: clNewId('s'), label:'New service', supplier:'', contact:'', notes:'', done:false });
-      s.readiness.done = false; supQueue(t); supExpand.add('');
-      supRerender(t); clAfterChange(t);
-      const labs = document.querySelectorAll('.sup-det[data-sup-det=""] .sup-label'); const l = labs[labs.length-1]; if(l){ l.focus(); l.select(); } return;
+    if((b = q('[data-sup-delsp]'))){
+      const sp = s.suppliers.find(x=>x.id===b.dataset.supDelsp); if(!sp) return;
+      if(!confirm('Delete "' + (sp.name || 'this supplier') + '" and its services from this trip?')) return;
+      s.suppliers = s.suppliers.filter(x=>x!==sp); if(s.readiness.done && !supAllDone(s)) s.readiness = { done:false };
+      supQueue(t); supRerender(t); clAfterChange(t); return;
     }
-    const del = e.target.closest('[data-sup-del]');
-    if(del){
-      const id = del.closest('tr').dataset.supRow, it = s.items.find(x=>x.id===id);
-      if(!confirm('Remove "' + (it ? it.label : 'this service') + '" from this trip\'s checklist?')) return;
-      s.items = s.items.filter(x=>x.id!==id); supQueue(t);
-      supRerender(t); clAfterChange(t);
+    if((b = q('[data-sup-rmsvc]'))){
+      const l = b.dataset.supRmsvc; if(!confirm('Remove "' + l + '" from this trip? (It is not needed.)')) return;
+      s.services = s.services.filter(x=>x!==l); if(s.readiness.done && !supAllDone(s)) s.readiness = { done:false };
+      supQueue(t); supRerender(t); clAfterChange(t); return;
+    }
+    if((b = q('[data-sup-chip]'))){
+      const [pid, vid] = b.dataset.supChip.split(':'), sp = s.suppliers.find(x=>x.id===pid), v = sp && sp.services.find(x=>x.id===vid); if(!v) return;
+      if(!v.done && !supOk(sp)){ showToast('Fill in the supplier name and contact first (Edit)'); return; }
+      v.done = !v.done; if(!v.done) s.readiness = { done:false };
+      supQueue(t); supRerender(t); clAfterChange(t); return;
     }
   });
   root.addEventListener('input', e=>{
     const el = e.target; if(!can) return; const s = supDoc(t);
-    if(el.matches('[data-sup-lead]')){ s[el.dataset.supLead] = el.value; supQueue(t); return; }
-    if(el.matches('[data-sup-f]')){
-      const it = s.items.find(x=>x.id===el.closest('tr').dataset.supRow); if(!it) return;
-      if(el.dataset.supF==='supplier'){ const was = supKey(it.supplier); if(supExpand.has(was)) supExpand.add(supKey(el.value)); }
-      it[el.dataset.supF] = el.value;
-      if(it.done && !supItemOk(it)){ it.done = false; s.readiness.done = false; }   // details removed: the tick goes too
-      supQueue(t); supSync(t); clAfterChange(t, false);
-    }
+    if(el.matches('[data-sup-lead]')){ s[el.dataset.supLead] = el.value; supQueue(t); }
   });
   root.addEventListener('change', e=>{
     const el = e.target; if(!can) return; const s = supDoc(t);
-    if(el.matches('[data-sup-f="supplier"]')){ supDeferRerender(t); return; }
-    if(el.matches('[data-sup-done]')){
-      const it = s.items.find(x=>x.id===el.closest('tr').dataset.supRow); if(!it) return;
-      if(el.checked && !supItemOk(it)){ el.checked = false; showToast('Fill in the supplier and contact first'); return; }
-      it.done = el.checked; if(!it.done) s.readiness.done = false;
-      supQueue(t); supSync(t); clAfterChange(t); return;
+    if(el.matches('[data-sup-assign]')){
+      if(!el.value) return; const sp = s.suppliers.find(x=>x.id===el.value), l = el.dataset.supAssign;
+      if(sp && !sp.services.some(v=>v.label===l)) sp.services.push({ id: clNewId('v'), label:l, days:'', done:false });
+      supQueue(t); supRerender(t); clAfterChange(t); return;
     }
     if(el.matches('[data-sup-ready]')){
-      if(el.checked && !supAllDone(s)){ el.checked = false; showToast('Verify every checkpoint first'); return; }
+      if(el.checked && !supAllDone(s)){ el.checked = false; showToast('Cover and verify every service first'); return; }
       s.readiness = el.checked ? { done:true, by: (currentUser && currentUser.name) || '', at: new Date().toISOString() } : { done:false };
-      supQueue(t); supSync(t); clAfterChange(t);
+      supQueue(t); supRerender(t); clAfterChange(t);
     }
   });
 }
@@ -4489,18 +4691,19 @@ async function clExportXlsx(t){
   const { rows, I } = clVisible(t), d = I.d, picked = rows.filter(c=>clSel.has(c.id)), list = picked.length ? picked : rows;
   if(!list.length){ showToast('Nothing to export'); return; }
   const flight = (f) => f ? { name: clFlightShort(f), time: [clFmtDT(f.departure), f.arrival ? '→ ' + clFmtDT(f.arrival) : ''].filter(Boolean).join(' ') } : { name:'', time:'' };
-  const data = list.map((c,i)=>{ const r = d.pax[c.id] || {}, h = I.hotel(r.hotelId), a = flight(I.fTo(r.toId)), b = flight(I.fRet(r.retId)), n = CL_REQ.filter(k=>r[k]).length;
-    return { '#': i+1, 'Passenger': c.name || '', 'Contact': c.phone || '', 'Ticket by': CL_TK_LABEL[clTicketOf(c, r)], 'Hotel': h ? clHotelLabel(h) : '', 'Room': r.roomNumber || '',
+  const data = list.map((c,i)=>{ const r = d.pax[c.id] || {}, a = flight(I.fTo(r.toId)), b = flight(I.fRet(r.retId)), n = CL_REQ.filter(k=>r[k]).length;
+    return { '#': i+1, 'Passenger': c.name || '', 'Contact': c.phone || '', 'Ticket by': CL_TK_LABEL[clTicketOf(c, r)], 'Room group': (clGroupOf(d, c.id)||{}).name || '', 'Room numbers': (()=>{ const g = clGroupOf(d, c.id); return g ? clStaysOf(d, g).map(x=>(x.name||'Hotel') + ' ' + ((g.rooms||{})[x.id]||'—')).join(' / ') : ''; })(),
       'Flight to': a.name, 'Flight to time': a.time, 'Luggage (to)': r.toLuggage || '', 'Flight return': b.name, 'Flight return time': b.time, 'Luggage (return)': r.retLuggage || '',
-      'Room type': r.roomType || '', 'Flight no. (to)': (I.fTo(r.toId)||{}).ticketRef || '', 'PNR (to)': (I.fTo(r.toId)||{}).ref || '', 'Flight no. (return)': (I.fRet(r.retId)||{}).ticketRef || '', 'PNR (return)': (I.fRet(r.retId)||{}).ref || '', 'Ready': clIsReady(c, r) ? 'Yes' : 'No', 'Remarks': r.addons || '', 'Stay done': r.hotelDone ? 'Yes' : 'No', 'Flight to done': r.toDone ? 'Yes' : 'No', 'Return done': r.retDone ? 'Yes' : 'No', 'Complete': n===CL_REQ.length ? 'Yes' : `${n}/${CL_REQ.length}` }; });
+      'Room type': (clGroupOf(d, c.id)||{}).type || '', 'Flight no. (to)': (I.fTo(r.toId)||{}).ticketRef || '', 'PNR (to)': (I.fTo(r.toId)||{}).ref || '', 'Flight no. (return)': (I.fRet(r.retId)||{}).ticketRef || '', 'PNR (return)': (I.fRet(r.retId)||{}).ref || '', 'Ready': clIsReady(c, r) ? 'Yes' : 'No', 'Remarks': r.addons || '', 'Stay done': r.hotelDone ? 'Yes' : 'No', 'Flight to done': r.toDone ? 'Yes' : 'No', 'Return done': r.retDone ? 'Yes' : 'No', 'Complete': n===CL_REQ.length ? 'Yes' : `${n}/${CL_REQ.length}` }; });
   const ws = XLSX.utils.json_to_sheet(data);
   ws['!cols'] = [{wch:4},{wch:28},{wch:14},{wch:14},{wch:22},{wch:8},{wch:18},{wch:24},{wch:10},{wch:18},{wch:24},{wch:10},{wch:12},{wch:12},{wch:14},{wch:14},{wch:8},{wch:34},{wch:10},{wch:12},{wch:12},{wch:10}];
   const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Passengers');
   const s = supDoc(t);
-  const sup = [{ 'Checkpoint':'Tour Leader', 'Supplier / name': s.leadName, 'Contact': s.leadContact, 'Notes':'', 'Verified':'' }]
-    .concat(s.items.map(i=>({ 'Checkpoint': i.label, 'Supplier / name': i.supplier, 'Contact': i.contact, 'Notes': i.notes, 'Verified': i.done ? 'Yes' : 'No' })))
-    .concat([{ 'Checkpoint':'Readiness Check', 'Supplier / name': s.readiness.done ? 'Confirmed' : 'Pending', 'Contact': s.readiness.by || '', 'Notes': s.readiness.at ? new Date(s.readiness.at).toLocaleString('en-GB') : '', 'Verified': s.readiness.done ? 'Yes' : 'No' }]);
-  const ws2 = XLSX.utils.json_to_sheet(sup); ws2['!cols'] = [{wch:22},{wch:26},{wch:22},{wch:40},{wch:10}];
+  const sup = [{ 'Supplier':'Tour Leader', 'Contact': s.leadContact, 'Service':'', 'Days':'', 'Verified':'', 'Notes': s.leadName }];
+  s.suppliers.forEach(sp=>{ if(!sp.services.length) sup.push({ 'Supplier': sp.name, 'Contact': sp.contact, 'Service':'', 'Days':'', 'Verified':'', 'Notes': sp.notes }); sp.services.forEach(v=>sup.push({ 'Supplier': sp.name, 'Contact': sp.contact, 'Service': v.label, 'Days': v.days || 'All days', 'Verified': v.done ? 'Yes' : 'No', 'Notes': sp.notes })); });
+  supUncovered(s).forEach(l=>sup.push({ 'Supplier':'(no supplier yet)', 'Contact':'', 'Service': l, 'Days':'', 'Verified':'No', 'Notes':'' }));
+  sup.push({ 'Supplier':'Readiness Check', 'Contact': s.readiness.by || '', 'Service':'', 'Days':'', 'Verified': s.readiness.done ? 'Yes' : 'No', 'Notes': s.readiness.at ? new Date(s.readiness.at).toLocaleString('en-GB') : '' });
+  const ws2 = XLSX.utils.json_to_sheet(sup); ws2['!cols'] = [{wch:26},{wch:22},{wch:22},{wch:14},{wch:10},{wch:40}];
   XLSX.utils.book_append_sheet(wb, ws2, 'Supplier Readiness');
   const safe = (t.name||'trip').replace(/[^a-z0-9]+/gi,'_').replace(/^_+|_+$/g,'');
   try{ XLSX.writeFile(wb, `${tripCode(t)}_${safe}_operations.xlsx`); showToast(picked.length ? `Exporting ${picked.length} selected passenger${picked.length>1?'s':''}…` : 'Operations checklist downloading…'); }
