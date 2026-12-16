@@ -2,7 +2,7 @@ const router = require('express').Router();
 const { z } = require('zod');
 const { query, logActivity } = require('../db');
 const { asyncHandler } = require('../middleware/errorHandler');
-const { requireAuth } = require('../middleware/auth');
+const { requireAuth, requireRole } = require('../middleware/auth');
 
 router.use(requireAuth);
 
@@ -276,6 +276,42 @@ router.put('/passengers/:id/ticket-status', asyncHandler(async (req, res) => {
 // Delete is open to User/Approver/Admin (any authenticated role) —
 // unlike trips, which stay admin-only. requireAuth (applied to the whole
 // router above) is the only gate needed here.
+// Move passengers keyed into the wrong trip. Payments, add-ons, notes, group and PIC travel with the passenger
+// (they are stored on the passenger). Hotel / room / flight assignments in the OLD trip's Operations checklist are
+// cleared, because they point at that trip's hotels and flights. Approvers and admins only.
+const moveSchema = z.object({
+  passengerIds: z.array(z.string().max(60)).min(1).max(300),
+  toTripId: z.string().max(60),
+});
+router.post('/passengers/move', requireRole('approver', 'admin'), asyncHandler(async (req, res) => {
+  const d = moveSchema.parse(req.body);
+  const dest = await query('SELECT id, name, status, ops_status FROM trips WHERE id = $1', [d.toTripId]);
+  const to = dest.rows[0];
+  if (!to) return res.status(404).json({ error: 'The trip you are moving to was not found' });
+  if (['Declined', 'Cancelled', 'Completed'].includes(to.status) || ['Completed', 'Rejected'].includes(to.ops_status)) {
+    return res.status(409).json({ error: 'You cannot move passengers into a trip that is cancelled, declined or completed' });
+  }
+  const moved = [];
+  let skipped = 0;
+  for (const id of [...new Set(d.passengerIds)]) {
+    const cur = await query('SELECT id, name, trip_id FROM passengers WHERE id = $1', [id]);
+    const p = cur.rows[0];
+    if (!p || p.trip_id === to.id) { skipped++; continue; }
+    const fromTrip = await query('SELECT id, name, ops_checklist FROM trips WHERE id = $1', [p.trip_id]);
+    const ft = fromTrip.rows[0];
+    await query('UPDATE passengers SET trip_id = $1 WHERE id = $2', [to.id, p.id]);
+    if (ft && ft.ops_checklist && ft.ops_checklist.pax && ft.ops_checklist.pax[p.id]) {
+      const doc = { ...ft.ops_checklist, pax: { ...ft.ops_checklist.pax } };
+      delete doc.pax[p.id];
+      await query('UPDATE trips SET ops_checklist = $1 WHERE id = $2', [JSON.stringify(doc), ft.id]);
+    }
+    moved.push(p.id);
+    logActivity({ actor: req.user, action: 'passenger.moved', entityType: 'passenger', entityId: p.id, entityLabel: p.name,
+      details: { fromTripId: p.trip_id, fromTrip: ft ? ft.name : '', toTripId: to.id, toTrip: to.name } });
+  }
+  res.json({ moved, skipped, toTripId: to.id, toTripName: to.name });
+}));
+
 router.delete('/passengers/:id', asyncHandler(async (req, res) => {
   // A passenger with any money recorded can't be deleted — cancel them instead so
   // the payment history (and any refund) stays on record.

@@ -166,7 +166,8 @@
   .pl-ids .pp-soon{color:#B7791F;font-weight:600;} .pl-ids .pp-expired{color:var(--coral);font-weight:700;}
   .grp-tag{display:inline-block;font-size:10px;font-weight:800;border-radius:99px;padding:1px 8px;margin-left:6px;vertical-align:middle;letter-spacing:.2px;}
   .pl-pass{white-space:nowrap;font-size:12.5px;} .pl-pass .pp-soon{color:#B7791F;font-weight:600;} .pl-pass .pp-expired{color:var(--coral);font-weight:700;}
-  @media (max-width:760px){ .pl-table tr.pl-row td.pl-notes{grid-column:1 / -1;width:auto;max-width:none;} }
+  .pl-selbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#E8F0FB;border:1.5px solid #9DB8E0;border-radius:10px;padding:7px 12px;margin:0 0 10px;font-size:13px;}
+  @media (max-width:760px){ .pl-table tr.pl-row td.has-sel{display:block;grid-column:1 / -1;} .pl-table tr.pl-row td.pl-notes{grid-column:1 / -1;width:auto;max-width:none;} }
   .pl-notes{width:170px;max-width:170px;} .pl-note-txt{font-size:12px;color:var(--ink-soft);line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word;}
   .pl-grp td{background:var(--paper-dim);font-size:12.5px;padding:7px 12px;border-top:2px solid var(--line);}
   .pl-grpbar{display:inline-flex;gap:6px;align-items:center;margin-left:auto;}
@@ -1129,6 +1130,23 @@ async function demoFetchInner(path, options = {}){
     persistDemo();
     return c;
   }
+  if(path==='/passengers/move' && method==='POST'){
+    const u = requireRoleIn('approver','admin');
+    const to = state.trips.find(x=>x.id===body.toTripId);
+    if(!to) fail(404,'The trip you are moving to was not found');
+    if(['Declined','Cancelled','Completed'].includes(to.status) || ['Completed','Rejected'].includes(to.opsStatus)) fail(409,'You cannot move passengers into a trip that is cancelled, declined or completed');
+    const moved=[]; let skipped=0;
+    [...new Set(body.passengerIds||[])].forEach(id=>{
+      const c = state.passengers.find(x=>x.id===id);
+      if(!c || c.tripId===to.id){ skipped++; return; }
+      const from = state.trips.find(x=>x.id===c.tripId);
+      if(from && from.opsChecklist && from.opsChecklist.pax) delete from.opsChecklist.pax[c.id];
+      logDemoActivity(state, u, 'passenger.moved', 'passenger', c.id, c.name, { fromTripId:c.tripId, fromTrip:from?from.name:'', toTripId:to.id, toTrip:to.name });
+      c.tripId = to.id; moved.push(c.id);
+    });
+    persistDemo();
+    return { moved, skipped, toTripId:to.id, toTripName:to.name };
+  }
   if((m=path.match(/^\/trips\/([^/]+)\/pricing$/)) && method==='PUT'){
     const u = requireAuthed();
     const ids = body.ids||[]; const out=[];
@@ -1443,6 +1461,8 @@ let tripListSort = { col:null, dir:'asc' };     // same, for the trip list-view 
 let pendingPassengerEdits = {}; // { [passengerId]: { paymentStatus?, ticketStatus? } } — draft dropdown values not yet saved
 let passengerStatusFilter = 'All'; // status chip above the passenger table
 let passengerGroupFilter = 'All'; // 'All' | '' (no group) | a group name
+let plSel = new Set();            // passengers ticked for "Move to another trip"
+let moveTarget = '';
 let passengerGroupBy = false;     // gather each family / group under one header
 let passengerFilterKeyword = ''; // live keyword filter for the passenger table
 let numberSettings = { prefix:'EXC', includeYear:true, padding:3, runningNumber:0, nextNumber:1 }; // from GET /settings
@@ -2126,7 +2146,7 @@ function bindDashboardEvents(app){
     render();
   });
   app.querySelectorAll('[data-dash-open-trip]').forEach(el=>el.addEventListener('click', ()=>{
-    view.mode = 'detail'; view.tripId = el.dataset.dashOpenTrip; view.returnTo = 'dashboard'; passengerFilterKeyword = ''; passengerStatusFilter='All'; passengerGroupFilter='All'; render();
+    view.mode = 'detail'; view.tripId = el.dataset.dashOpenTrip; view.returnTo = 'dashboard'; passengerFilterKeyword = ''; passengerStatusFilter='All'; passengerGroupFilter='All'; plSel = new Set(); render();
   }));
 
   // Chart tooltip: value first, then what it is, then context. textContent only.
@@ -2398,7 +2418,7 @@ function bindCalendarEvents(app){
   const openHold = app.querySelector('[data-action="open-hold"]');
   if(openHold) openHold.addEventListener('click', ()=>{ editingHoldId = 'new'; render(); openOverlay('overlay-hold'); });
   app.querySelectorAll('[data-cal-trip]').forEach(el=>el.addEventListener('click', ()=>{
-    view.mode = 'detail'; view.tripId = el.dataset.calTrip; view.returnTo = 'calendar'; passengerFilterKeyword = ''; passengerStatusFilter='All'; passengerGroupFilter='All'; render();
+    view.mode = 'detail'; view.tripId = el.dataset.calTrip; view.returnTo = 'calendar'; passengerFilterKeyword = ''; passengerStatusFilter='All'; passengerGroupFilter='All'; plSel = new Set(); render();
   }));
 }
 
@@ -2614,6 +2634,45 @@ function ageLabel(dob){
   if(y<2){ let mo = (n.getFullYear()-d.getFullYear())*12 + n.getMonth()-d.getMonth(); if(n.getDate()<d.getDate()) mo--; return Math.max(0,mo)+' mth'+(mo===1?'':'s'); }
   return y+' yrs';
 }
+function moveTargets(fromTripId){
+  return trips.filter(x=>x.id!==fromTripId && !['Declined','Cancelled','Completed'].includes(x.status) && !['Completed','Rejected'].includes(tripOpsStatus(x)))
+    .sort((a,b)=>String(ymd(a.startDate)).localeCompare(String(ymd(b.startDate))));
+}
+function moveModal(){
+  const t = trips.find(x=>x.id===view.tripId);
+  if(!t || !plSel.size) return '<div class="overlay" id="overlay-move"></div>';
+  const sel = customers.filter(c=>plSel.has(c.id));
+  const paid = sel.reduce((n,c)=>n+paidOf(c),0), pk = sel.reduce((n,c)=>n+pkgOf(c),0);
+  const targets = moveTargets(t.id);
+  return `<div class="overlay" id="overlay-move"><div class="modal" style="max-width:620px;">
+    <div class="modal-head"><h3>Move ${sel.length} passenger${sel.length===1?'':'s'} to another trip</h3><button class="modal-close" data-close="overlay-move">✕</button></div>
+    <div class="modal-body">
+      <p class="hint" style="margin:0 0 8px;">From: <b>${esc(tripCode(t))} · ${esc(t.name)}</b> (${esc(fmtDate(t.startDate))})</p>
+      <div style="max-height:150px;overflow:auto;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;font-size:13px;margin-bottom:8px;">${sel.map(c=>`<div style="display:flex;justify-content:space-between;gap:10px;padding:2px 0;"><span>${esc(c.name)}${c.groupName?` <span class="cust-sub">· ${esc(c.groupName)}</span>`:''}</span><span class="cust-sub">Paid RM ${fmt2(paidOf(c))}</span></div>`).join('')}</div>
+      <p class="hint" style="margin:0 0 10px;">Package total RM ${fmt2(pk)} · Paid RM ${fmt2(paid)}</p>
+      <div class="field"><label>Move to</label><select id="mv-target"><option value="">Choose the correct trip…</option>${targets.map(x=>`<option value="${esc(x.id)}" ${moveTarget===x.id?'selected':''}>${esc(tripCode(x))} · ${esc(x.name)} · ${esc(fmtDate(x.startDate))}</option>`).join('')}</select></div>
+      <div class="hl" style="margin-top:10px;background:#FFF1D6;border:1.5px solid #E5B93C;border-radius:8px;padding:8px 12px;font-size:12.5px;line-height:1.45;"><b>What happens:</b> payments, add-ons, notes, PIC and group move with each passenger. Their hotel, room and flight assignments in this trip's Operations checklist are cleared — assign them again in the new trip. The move is saved in the Activity log; to undo it, move them back.</div>
+    </div>
+    <div class="modal-foot"><span></span><div style="display:flex;gap:10px;"><button class="btn btn-ghost" data-close="overlay-move">Cancel</button><button class="btn btn-primary" data-pl-move-go>Move ${sel.length} passenger${sel.length===1?'':'s'}</button></div></div>
+  </div></div>`;
+}
+async function doMovePassengers(){
+  const to = document.getElementById('mv-target').value;
+  if(!to){ showToast('Please choose the trip to move them to'); return; }
+  const ids = [...plSel]; const btn = document.querySelector('[data-pl-move-go]'); if(btn){ btn.disabled = true; btn.textContent = 'Moving…'; }
+  try{
+    const res = await apiFetch('/passengers/move', { method:'POST', body: JSON.stringify({ passengerIds: ids, toTripId: to }) });
+    const fromT = trips.find(x=>x.id===view.tripId), toT = trips.find(x=>x.id===to);
+    (res.moved||[]).forEach(id=>{ const c = customers.find(x=>x.id===id); if(c) c.tripId = to;
+      if(fromT && fromT.opsChecklist && fromT.opsChecklist.pax) delete fromT.opsChecklist.pax[id]; });
+    if(fromT) fromT.passengerCount = Math.max(0,(fromT.passengerCount||0)-(res.moved||[]).length);
+    if(toT) toT.passengerCount = (toT.passengerCount||0)+(res.moved||[]).length;
+    plSel = new Set(); moveTarget = '';
+    closeOverlay('overlay-move');
+    showToast(`${(res.moved||[]).length} passenger${(res.moved||[]).length===1?'':'s'} moved to ${res.toTripName}`);
+    render();
+  }catch(e){ showToast(e.message||'Could not move the passengers'); if(btn){ btn.disabled = false; btn.textContent = 'Move'; } }
+}
 function passengerRowsHTML(t){
   const showTicketCols = ticketColsTrip(t);
   const colCount = 10;
@@ -2678,7 +2737,7 @@ function passengerRowsHTML(t){
     const gcol = c.groupName ? groupColor(c.groupName) : '';
     return grpHead + `
     <tr class="pl-row" data-cust-row="${c.id}" style="${gcol?`box-shadow:inset 4px 0 0 ${gcol};`:''}${isDirty ? 'background:rgba(244,185,60,0.10);' : ''}">
-      <td class="pl-no" data-label="#">${idx+1}</td>
+      <td class="pl-no ${isApproverOrAdmin()?'has-sel':''}" data-label="#">${isApproverOrAdmin() ? `<input type="checkbox" data-pl-sel="${esc(c.id)}" ${plSel.has(c.id)?'checked':''} title="Tick to move to another trip"><div style="font-size:10px;margin-top:2px;">${idx+1}</div>` : idx+1}</td>
       <td class="pl-who" data-label="Passenger">
         <div class="cust-name">${esc(c.name)} ${c.medicalCondition ? `<span class="med-flag" title="${esc(c.medicalCondition)}">⚠</span>` : ''}${groupTagHTML(c)}</div>
         <div class="cust-sub pl-ids"><span>${c.phone ? esc(c.phone) : '—'}</span>${c.dob && ageLabel(c.dob) ? `<span title="Born ${esc(fmtDate(c.dob))}">Age ${esc(ageLabel(c.dob))}</span>` : ''}</div>
@@ -2775,9 +2834,10 @@ function detailHTML(){
       ${statusChips}
       ${tripGroupNames(t.id).length ? `<span class="pl-grpbar"><select id="pl-group-filter" class="status-select" title="Show one family / group"><option value="All" ${passengerGroupFilter==='All'?'selected':''}>All groups</option>${tripGroupNames(t.id).map(g=>`<option value="${esc(g)}" ${passengerGroupFilter===g?'selected':''}>${esc(g)}</option>`).join('')}<option value="" ${passengerGroupFilter===''?'selected':''}>No group</option></select><button class="chip ${passengerGroupBy?'active':''}" data-pl-groupby title="Gather each family / group under one header">${passengerGroupBy?'Grouped':'Group by'}</button></span>` : ''}
     </div>
+    ${plSel.size && isApproverOrAdmin() ? `<div class="pl-selbar" style="margin:10px 16px 0;"><b>${plSel.size} selected</b><button type="button" class="btn btn-sm btn-primary" data-pl-move>Move to another trip</button><button type="button" class="btn btn-sm btn-ghost" data-pl-selclear>Clear</button></div>` : ''}
     <div style="overflow-x:auto;">
       <table class="pl-table">
-        <thead><tr><th class="pl-no">#</th>${sortHeader('Passenger','name',passengerSort)}${sortHeader('Passport no.','passport',passengerSort)}<th>Notes</th>${sortHeader('Package','amount',passengerSort)}${sortHeader('Paid','paid',passengerSort)}${sortHeader('Balance','balanceAmount',passengerSort)}${sortHeader('Status','paymentStatus',passengerSort)}${ticketHeaderCells}${sortHeader('PIC','pic',passengerSort)}<th></th></tr></thead>
+        <thead><tr><th class="pl-no">${isApproverOrAdmin() ? `<input type="checkbox" data-pl-selall title="Select all shown" ${custByTrip(t.id).length && custByTrip(t.id).every(c=>plSel.has(c.id))?'checked':''}>` : '#'}</th>${sortHeader('Passenger','name',passengerSort)}${sortHeader('Passport no.','passport',passengerSort)}<th>Notes</th>${sortHeader('Package','amount',passengerSort)}${sortHeader('Paid','paid',passengerSort)}${sortHeader('Balance','balanceAmount',passengerSort)}${sortHeader('Status','paymentStatus',passengerSort)}${ticketHeaderCells}${sortHeader('PIC','pic',passengerSort)}<th></th></tr></thead>
         <tbody id="passenger-tbody">${rows}</tbody>
       </table>
     </div>
@@ -2788,7 +2848,7 @@ function detailHTML(){
    Modals
    ========================================================= */
 function modalsHTML(){
-  return tripModal() + holdModal() + customerModal() + groupAddModal() + paymentsModal() + addonsModal() + opsReasonModal() + uploadModal() + pricingModal();
+  return tripModal() + holdModal() + customerModal() + groupAddModal() + moveModal() + paymentsModal() + addonsModal() + opsReasonModal() + uploadModal() + pricingModal();
 }
 
 /* =========================================================
@@ -2983,6 +3043,7 @@ const ACTIVITY_LABELS = {
   'passenger.pricing_bulk_set': 'set package prices for',
   'passenger.ticket_status_changed': 'updated ticket status for',
   'passenger.deleted': 'removed passenger',
+  'passenger.moved': 'moved passenger to another trip',
   'user.created': 'created account for',
   'user.role_changed': 'changed role for',
   'user.updated': 'edited account of',
@@ -5368,7 +5429,7 @@ function bindEvents(){
   const openApprovals = app.querySelector('[data-action="open-approvals"]');
   if(openApprovals) openApprovals.addEventListener('click', ()=>{
     view = { mode:'list', tripId:null, search:'', statusFilter:'All', opsFilter:'Action', typeFilter:'All', layout:view.layout };
-    passengerFilterKeyword=''; passengerStatusFilter='All'; passengerGroupFilter='All';
+    passengerFilterKeyword=''; passengerStatusFilter='All'; passengerGroupFilter='All'; plSel = new Set();
     render();
   });
 
@@ -5414,10 +5475,10 @@ function bindEvents(){
   if(applyNextNumberBtn) applyNextNumberBtn.addEventListener('click', handleApplyNextNumber);
 
   app.querySelectorAll('[data-open-trip]').forEach(el=>{
-    el.addEventListener('click', ()=>{ view.mode='detail'; view.tripId = el.dataset.openTrip; view.returnTo = null; passengerFilterKeyword=''; passengerStatusFilter='All'; passengerGroupFilter='All'; render(); });
+    el.addEventListener('click', ()=>{ view.mode='detail'; view.tripId = el.dataset.openTrip; view.returnTo = null; passengerFilterKeyword=''; passengerStatusFilter='All'; passengerGroupFilter='All'; plSel = new Set(); render(); });
   });
   const back = app.querySelector('[data-action="back-to-list"]');
-  if(back) back.addEventListener('click', ()=>{ view.mode = view.returnTo || 'list'; view.returnTo = null; passengerFilterKeyword=''; passengerStatusFilter='All'; passengerGroupFilter='All'; render(); });
+  if(back) back.addEventListener('click', ()=>{ view.mode = view.returnTo || 'list'; view.returnTo = null; passengerFilterKeyword=''; passengerStatusFilter='All'; passengerGroupFilter='All'; plSel = new Set(); render(); });
 
   const searchInput = app.querySelector('#search-input');
   if(searchInput){
@@ -5548,6 +5609,12 @@ function bindEvents(){
   if(passengerFilterInput){
     passengerFilterInput.addEventListener('input', ()=>{ passengerFilterKeyword = passengerFilterInput.value; renderPassengerTableOnly(); });
     document.querySelectorAll('[data-pl-status]').forEach(b=>b.addEventListener('click', ()=>{ passengerStatusFilter = b.dataset.plStatus; render(); }));
+    document.querySelectorAll('[data-pl-sel]').forEach(b=>b.addEventListener('change', ()=>{ b.checked ? plSel.add(b.dataset.plSel) : plSel.delete(b.dataset.plSel); render(); }));
+    document.querySelectorAll('[data-pl-selall]').forEach(b=>b.addEventListener('change', ()=>{ const ids = [...document.querySelectorAll('[data-pl-sel]')].map(x=>x.dataset.plSel); ids.forEach(id=>b.checked ? plSel.add(id) : plSel.delete(id)); render(); }));
+    document.querySelectorAll('[data-pl-selclear]').forEach(b=>b.addEventListener('click', ()=>{ plSel = new Set(); render(); }));
+    document.querySelectorAll('[data-pl-move]').forEach(b=>b.addEventListener('click', ()=>{ render(); openOverlay('overlay-move'); }));
+    document.querySelectorAll('[data-pl-move-go]').forEach(b=>b.addEventListener('click', doMovePassengers));
+    const mvt = document.getElementById('mv-target'); if(mvt) mvt.addEventListener('change', ()=>{ moveTarget = mvt.value; });
     const gf = document.getElementById('pl-group-filter'); if(gf) gf.addEventListener('change', ()=>{ passengerGroupFilter = gf.value; render(); });
     document.querySelectorAll('[data-pl-groupby]').forEach(b=>b.addEventListener('click', ()=>{ passengerGroupBy = !passengerGroupBy; render(); }));
   }
@@ -5656,7 +5723,7 @@ function renderListOnly(){
     // — otherwise trip cards/rows shown after typing a search become
     // unclickable (they exist in the DOM but nothing is listening).
     newGrid.querySelectorAll('[data-open-trip]').forEach(el=>{
-      el.addEventListener('click', ()=>{ view.mode='detail'; view.tripId = el.dataset.openTrip; view.returnTo = null; passengerFilterKeyword=''; passengerStatusFilter='All'; passengerGroupFilter='All'; render(); });
+      el.addEventListener('click', ()=>{ view.mode='detail'; view.tripId = el.dataset.openTrip; view.returnTo = null; passengerFilterKeyword=''; passengerStatusFilter='All'; passengerGroupFilter='All'; plSel = new Set(); render(); });
     });
     newGrid.querySelectorAll('[data-action="open-new-trip"]').forEach(btn=>{
       btn.addEventListener('click', ()=>{ editingTripId=null; render(); openOverlay('overlay-trip'); });
